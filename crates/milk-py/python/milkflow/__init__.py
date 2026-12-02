@@ -444,6 +444,7 @@ def flowmap(
         ``"blue"``, ``"green"``, ``"amber"``, ``"purple"``,
         ``"graphite"``), ``direction_colours`` (bool, with split
         directions), ``corners`` (``"round"``, ``"mitre"``, ``"smooth"``, ``"bevel"``),
+        ``fade`` (0 to 0.9: the thinner width classes fade towards the paper),
         ``corner_radius`` (px, >= 0), ``place_shape`` (``"circle"``,
         ``"square"``), ``rail_width`` (px, > 0), ``rail_gap`` (px, >= 0),
         ``max_rails`` (>= 1), ``lines`` (``"auto"``: draw one line per

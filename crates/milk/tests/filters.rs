@@ -490,6 +490,40 @@ fn new_outputs_and_options() {
 
 /// The pinned layout: nodes where they are, the boundary kept, every piece
 /// along one of the eight directions unless the segment is drawn straight.
+/// `fade` leaves the widest class alone, lightens the thinner ones in the
+/// SVG and the TikZ figure, and changes nothing else when it is 0.
+#[test]
+fn fade_lightens_the_thinner_classes() {
+    let input = r#"{"nodes":[{"id":"a","x":0,"y":0},{"id":"b","x":10,"y":3},{"id":"c","x":4,"y":9},{"id":"d","x":12,"y":12},{"id":"e","x":-3,"y":7}],
+        "flows":[{"origin":"a","destination":"b","value":500},{"origin":"b","destination":"c","value":40},{"origin":"c","destination":"d","value":3},
+                 {"origin":"a","destination":"e","value":2},{"origin":"e","destination":"c","value":20},{"origin":"a","destination":"d","value":1}]}"#;
+    let run = |style: &str| {
+        json(
+            &pipeline::run_json(input, &format!(r#"{{"k":0,"tikz":true,"style":{style}}}"#))
+                .unwrap(),
+        )
+    };
+    let (plain, zero, faded) = (run("{}"), run(r#"{"fade":0}"#), run(r#"{"fade":0.6}"#));
+    assert_eq!(plain["svg"], zero["svg"]);
+    assert_eq!(plain["tikz"], zero["tikz"]);
+    let colours = |v: &serde_json::Value| {
+        let svg = v["svg"].as_str().unwrap().to_string();
+        let mut seen: Vec<String> = svg
+            .split("stroke=\"#")
+            .skip(1)
+            .map(|t| t[..6].to_string())
+            .collect();
+        seen.sort();
+        seen.dedup();
+        seen.len()
+    };
+    assert!(colours(&faded) > colours(&plain));
+    assert!(faded["svg"].as_str().unwrap().contains("#C9372C"));
+    assert!(faded["tikz"].as_str().unwrap().contains("milkflowfade0"));
+    assert!(!plain["tikz"].as_str().unwrap().contains("milkflowfade"));
+    assert!(pipeline::run_json(input, r#"{"style":{"fade":1.5}}"#).is_err());
+}
+
 /// With `orthogonal`, a pinned layout has horizontal and vertical pieces
 /// alone, and bevelled corners keep the ends of every path.
 #[test]

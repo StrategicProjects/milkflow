@@ -10,7 +10,7 @@
 //!                 [--tikz [picture|standalone]] [--tikz-width CM] [--tikz-font PT]
 //!                 [--palette red|blue|green|amber|purple|graphite]
 //!                 [--direction-colours] [--corners round|mitre|smooth|bevel]
-//!                 [--corner-radius PX] [--place-shape circle|square]
+//!                 [--corner-radius PX] [--fade X] [--place-shape circle|square]
 //!                 [--rail-width PX] [--rail-gap PX] [--max-rails N]
 //!                 [--lines auto|off] [--max-categories N]
 //!                 [--filter top_k|dominant|disparity|largest|share|threshold]
@@ -63,6 +63,8 @@
 //! `--corner-radius` needs `--corners smooth`; `--rail-width`, `--rail-gap`
 //! and `--max-rails` need `--stroke rails`. `--rail-width` is positive,
 //! `--rail-gap` and `--corner-radius` not negative, `--max-rails` at least 1.
+//! `--fade X` (0 to 0.9) fades the thinner width classes towards the paper:
+//! the thinnest by `X`, the widest not at all.
 //!
 //! Writes, in `DIR` (default `out`):
 //!
@@ -126,6 +128,7 @@ struct Args {
     direction_colours: bool,
     corners: svg::Corners,
     corner_radius: Option<f64>,
+    fade: Option<f64>,
     place_shape: svg::PlaceShape,
     rail_width: Option<f64>,
     rail_gap: Option<f64>,
@@ -171,6 +174,7 @@ fn parse() -> Result<Args, Error> {
         direction_colours: false,
         corners: svg::Corners::Round,
         corner_radius: None,
+        fade: None,
         place_shape: svg::PlaceShape::Circle,
         rail_width: None,
         rail_gap: None,
@@ -306,6 +310,7 @@ fn parse() -> Result<Args, Error> {
                     _ => return Err(bad("--corners")),
                 }
             }
+            "--fade" => a.fade = Some(value("--fade")?.parse().map_err(|_| bad("--fade"))?),
             "--corner-radius" => {
                 a.corner_radius = Some(
                     value("--corner-radius")?
@@ -446,6 +451,11 @@ fn parse() -> Result<Args, Error> {
             "--stroke rails cannot be combined with --directions split".into(),
         ));
     }
+    if let Some(f) = a.fade {
+        if !(f.is_finite() && (0.0..=svg::MAX_FADE).contains(&f)) {
+            return Err(bad("--fade"));
+        }
+    }
     if let Some(r) = a.corner_radius {
         if !(r.is_finite() && r >= 0.0) {
             return Err(bad("--corner-radius"));
@@ -536,6 +546,9 @@ fn run() -> Result<(), Error> {
     };
     if let Some(r) = a.corner_radius {
         style.corner_radius = r;
+    }
+    if let Some(f) = a.fade {
+        style.fade = f;
     }
     if let Some(w) = a.rail_width {
         style.rail_width = w;

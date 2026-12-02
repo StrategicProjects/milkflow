@@ -112,6 +112,11 @@ export interface Style {
   corners?: "round" | "mitre" | "smooth" | "bevel";
   /** Radius of the smooth bends, px, at least 0. Default 12. */
   corner_radius?: number;
+  /**
+   * How far the thinnest width class fades towards the paper, 0 to 0.9; the
+   * widest keeps its colour. Colours are mixed, not translucent. Default 0.
+   */
+  fade?: number;
   /** The symbol of a place: circle, or rounded square of the same area. Default "circle". */
   place_shape?: "circle" | "square";
   /** Width of one rail, px, positive. Default 1.6. */

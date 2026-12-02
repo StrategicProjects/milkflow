@@ -173,6 +173,8 @@ fig fixo regic-orto-chanfro esq "REGIC PE, só horizontais e verticais, cantos c
 fig fixo regic-orto-reto esq "REGIC PE, só horizontais e verticais, cantos vivos" $REGIC --ortho --corners mitre
 fig fixo rmr-orto esq "RMR, só horizontais e verticais" $RMR --ortho --corners smooth --corner-radius 10
 fig fixo regic-fixo-chanfro esq "REGIC PE, posições fixas, cantos chanfrados" $REGIC --pin --corners bevel --corner-radius 8
+fig fixo regic-fixo-esmaecido esq "REGIC PE, posições fixas, esmaecimento por volume (--fade 0.7)" $REGIC --pin --corners smooth --corner-radius 14 --fade 0.7
+fig fixo regic-fixo-esmaecido-sentidos esq "REGIC PE, posições fixas, sentidos, escuro, esmaecimento 0.6" $REGIC --pin --fade 0.6 --directions split --direction-colours --theme dark
 
 if [ -f "$ZONAS" ]; then
   section zonas "Origem e destino por zona (RMR)" "A matriz por zona da Região Metropolitana do Recife: as 732 zonas uma a uma e agrupadas nas 133 macrozonas (--group), nos três modos."

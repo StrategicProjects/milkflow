@@ -28,6 +28,7 @@ export const FULL_STYLE = {
   direction_colours: true,
   corners: "smooth",
   corner_radius: 18,
+  fade: 0.4,
   place_shape: "square",
   rail_width: 2,
   rail_gap: 1,

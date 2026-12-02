@@ -5,7 +5,7 @@ style_sample <- list(
   background = "#202020", corridor_opacity = 0.9, context_opacity = 0.5,
   directions = "split", direction_colours = TRUE, stroke = "rails",
   rail_width = 1.2, rail_gap = 1, max_rails = 4, corners = "smooth",
-  corner_radius = 8, place_shape = "square", class_widths = c(1, 2, 4, 7, 11),
+  corner_radius = 8, fade = 0.4, place_shape = "square", class_widths = c(1, 2, 4, 7, 11),
   radius_min = 2, radius_max = 10, font_size = 10, max_labels = 10,
   key_labels = 5, width = 800, height = 600, margin = 30, frame_on_boundary = TRUE,
   lines = "off", line_width = "flow", line_colours = c("#123", "#456789"), lang = "en"

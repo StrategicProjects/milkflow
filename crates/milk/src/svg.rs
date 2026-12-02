@@ -641,6 +641,12 @@ pub struct Style {
     /// limited by the pieces next to each bend. At least 0.
     #[serde(deserialize_with = "non_negative")]
     pub corner_radius: f64,
+    /// How much the thinnest width class fades towards the paper (the halo
+    /// colour), 0 to 0.9; the widest class keeps its colour and the classes
+    /// between are spaced evenly. The colours are mixed, not made
+    /// translucent, so crossings do not add up. 0: no fading.
+    #[serde(deserialize_with = "fade_range")]
+    pub fade: f64,
     /// The symbol of a place.
     pub place_shape: PlaceShape,
     /// Width of one rail of [`Stroke::Rails`], px. Positive.
@@ -734,6 +740,51 @@ fn positive<'de, D: serde::Deserializer<'de>>(d: D) -> Result<f64, D::Error> {
     }
 }
 
+/// Upper bound of [`Style::fade`].
+pub const MAX_FADE: f64 = 0.9;
+
+/// A number from 0 to [`MAX_FADE`], or a JSON error.
+fn fade_range<'de, D: serde::Deserializer<'de>>(d: D) -> Result<f64, D::Error> {
+    let v = <f64 as serde::Deserialize>::deserialize(d)?;
+    if v.is_finite() && (0.0..=MAX_FADE).contains(&v) {
+        Ok(v)
+    } else {
+        Err(serde::de::Error::custom(format!(
+            "fade {v} must be from 0 to {MAX_FADE}"
+        )))
+    }
+}
+
+/// `#RGB` or `#RRGGBB` as three channels.
+fn channels(c: &str) -> Option<[f64; 3]> {
+    let h = c.trim().strip_prefix('#')?;
+    if !h.is_ascii() {
+        return None;
+    }
+    let v = |t: &str| u8::from_str_radix(t, 16).ok().map(f64::from);
+    match h.len() {
+        6 => Some([v(&h[0..2])?, v(&h[2..4])?, v(&h[4..6])?]),
+        3 => Some([
+            v(&h[0..1])? * 17.0,
+            v(&h[1..2])? * 17.0,
+            v(&h[2..3])? * 17.0,
+        ]),
+        _ => None,
+    }
+}
+
+/// `colour` moved the fraction `t` of the way to `paper`, as `#RRGGBB`;
+/// `colour` itself when either is not `#RGB` or `#RRGGBB`.
+fn mix(colour: &str, paper: &str, t: f64) -> String {
+    match (channels(colour), channels(paper)) {
+        (Some(a), Some(b)) if t > 0.0 => {
+            let m = |i: usize| (a[i] + (b[i] - a[i]) * t.min(1.0)).round() as u8;
+            format!("#{:02X}{:02X}{:02X}", m(0), m(1), m(2))
+        }
+        _ => colour.to_string(),
+    }
+}
+
 /// A finite number not below zero, or a JSON error.
 fn non_negative<'de, D: serde::Deserializer<'de>>(d: D) -> Result<f64, D::Error> {
     let v = <f64 as serde::Deserialize>::deserialize(d)?;
@@ -781,6 +832,7 @@ impl Default for Style {
             direction_colours: false,
             corners: Corners::Round,
             corner_radius: 12.0,
+            fade: 0.0,
             place_shape: PlaceShape::Circle,
             rail_width: RAIL,
             rail_gap: RAIL_GAP,
@@ -3276,6 +3328,51 @@ impl<'a> Scene<'a> {
         self.style.direction_colours && self.style.directions == Directions::Split
     }
 
+    /// `colour` as a segment of width class `class` draws it: faded
+    /// towards the halo colour by `style.fade`, the more the thinner the
+    /// class (see [`Style::fade`]).
+    pub fn faded(&self, colour: &str, class: u8) -> String {
+        let fade = self.style.fade;
+        let top = self
+            .spec
+            .legend
+            .width_classes
+            .iter()
+            .map(|c| c.class)
+            .chain(self.spec.segments.iter().map(|g| g.class))
+            .max()
+            .unwrap_or(0);
+        if fade.is_nan() || fade <= 0.0 || top == 0 || class >= top {
+            return colour.to_string();
+        }
+        let t = fade.min(MAX_FADE) * (1.0 - f64::from(class) / f64::from(top));
+        mix(colour, &self.pal.halo, t)
+    }
+
+    /// The colour of the arrowhead of an exit.
+    pub fn exit_colour(&self, e: &Exit) -> String {
+        let base = match e.toward {
+            Some(true) => &self.pal.toward,
+            Some(false) => &self.pal.away,
+            None => self.stroke_colour(),
+        };
+        self.faded(base, self.spec.segments[e.segment].class)
+    }
+
+    /// The colour of the junction dot of node `i`: that of its widest
+    /// incident segment.
+    pub fn junction_colour(&self, i: usize) -> String {
+        let class = self
+            .spec
+            .segments
+            .iter()
+            .filter(|g| g.a as usize == i || g.b as usize == i)
+            .map(|g| g.class)
+            .max()
+            .unwrap_or(u8::MAX);
+        self.faded(self.stroke_colour(), class)
+    }
+
     /// The colour of the strokes and of the class samples: the accent, or
     /// a neutral grey when each direction or each category has its own
     /// colour.
@@ -3394,6 +3491,12 @@ impl<'a> Scene<'a> {
                         tooltip: Some(self.segment_tooltip(k)),
                     }]
                 };
+                let mut strokes: Vec<BandStroke> = strokes;
+                if st.fade > 0.0 {
+                    for l in &mut strokes {
+                        l.colour = self.faded(&l.colour, g.class);
+                    }
+                }
                 Band {
                     segment: k,
                     centre: self.drawn[k].clone(),
@@ -3482,12 +3585,26 @@ impl<'a> Scene<'a> {
                         );
                     }
                     Role::Rail => {
-                        let _ = writeln!(s, "<path d=\"{d}\" stroke-width=\"{}\"/>", n2(l.width));
-                    }
-                    Role::Corridor => {
+                        let colour = if l.colour != *default {
+                            format!(" stroke=\"{}\"", esc(&l.colour))
+                        } else {
+                            String::new()
+                        };
                         let _ = writeln!(
                             s,
-                            "<path d=\"{d}\" stroke-width=\"{}\">{}",
+                            "<path d=\"{d}\" stroke-width=\"{}\"{colour}/>",
+                            n2(l.width)
+                        );
+                    }
+                    Role::Corridor => {
+                        let colour = if l.colour != *default {
+                            format!(" stroke=\"{}\"", esc(&l.colour))
+                        } else {
+                            String::new()
+                        };
+                        let _ = writeln!(
+                            s,
+                            "<path d=\"{d}\" stroke-width=\"{}\"{colour}>{}",
                             n2(l.width),
                             title(&l.tooltip).unwrap_or_default()
                         );
@@ -3590,6 +3707,15 @@ impl<'a> Scene<'a> {
             return;
         }
         let colour = esc(self.stroke_colour());
+        // With `fade`, a dot takes the colour of its widest segment.
+        let own = |i: usize, attr: &str| {
+            let c = esc(&self.junction_colour(i));
+            if self.style.fade > 0.0 && c != colour {
+                format!(" {attr}=\"{c}\"")
+            } else {
+                String::new()
+            }
+        };
         if self.style.corners == Corners::Mitre {
             // A square as wide as the widest bundle, along it: a stroke of
             // that width with square caps on a 0.2 px piece, so that the
@@ -3599,12 +3725,13 @@ impl<'a> Scene<'a> {
                 let (ux, uy) = (d.axis.0 * 0.1, d.axis.1 * 0.1);
                 let _ = writeln!(
                     s,
-                    "<path d=\"M{} {} L{} {}\" stroke-width=\"{}\"><title>{} ({})</title></path>",
+                    "<path d=\"M{} {} L{} {}\" stroke-width=\"{}\"{}><title>{} ({})</title></path>",
                     n2(d.x - ux),
                     n2(d.y - uy),
                     n2(d.x + ux),
                     n2(d.y + uy),
                     n2(2.0 * d.r - 0.2),
+                    own(i, "stroke"),
                     self.w.junction,
                     esc(&self.spec.nodes[i].id)
                 );
@@ -3616,10 +3743,11 @@ impl<'a> Scene<'a> {
         for (i, d) in junctions {
             let _ = writeln!(
                 s,
-                "<circle cx=\"{}\" cy=\"{}\" r=\"{}\"><title>{} ({})</title></circle>",
+                "<circle cx=\"{}\" cy=\"{}\" r=\"{}\"{}><title>{} ({})</title></circle>",
                 n1(d.x),
                 n1(d.y),
                 n2(d.r),
+                own(i, "fill"),
                 self.w.junction,
                 esc(&self.spec.nodes[i].id)
             );
@@ -3650,6 +3778,9 @@ impl<'a> Scene<'a> {
                 n1(c.0),
                 n1(c.1),
                 match e.toward {
+                    _ if self.style.fade > 0.0 => {
+                        format!(" fill=\"{}\"", esc(&self.exit_colour(e)))
+                    }
                     Some(true) => format!(" fill=\"{}\"", esc(&self.pal.toward)),
                     Some(false) => format!(" fill=\"{}\"", esc(&self.pal.away)),
                     None => String::new(),
@@ -3924,6 +4055,11 @@ impl<'a> Scene<'a> {
                     );
                 }
                 Key::Class { class, width, text } => {
+                    let accent = if st.fade > 0.0 {
+                        esc(&self.faded(self.stroke_colour(), *class))
+                    } else {
+                        accent.clone()
+                    };
                     if rails {
                         let n = rails_of(*class, st);
                         for r in 0..n {

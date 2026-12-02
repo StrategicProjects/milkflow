@@ -501,6 +501,31 @@ impl Figure<'_, '_> {
                 p.add(&format!("cat{i}"), &colour, &c.ink_soft, n, "line colour");
             }
         }
+        if sc.style().fade > 0.0 {
+            // The faded colours of the strokes, arrowheads, junction dots
+            // and class samples.
+            let mut faded: Vec<String> = sc
+                .bands()
+                .iter()
+                .flat_map(|b| b.strokes.iter().map(|l| l.colour.clone()))
+                .collect();
+            faded.extend(sc.exits().iter().map(|e| sc.exit_colour(e)));
+            faded.extend((0..sc.spec().nodes.len()).map(|i| sc.junction_colour(i)));
+            faded.extend(
+                sc.spec()
+                    .legend
+                    .width_classes
+                    .iter()
+                    .map(|c| sc.faded(sc.stroke_colour(), c.class)),
+            );
+            let mut k = 0;
+            for colour in faded {
+                if !p.names.iter().any(|(c, _)| *c == colour) {
+                    p.add(&format!("fade{k}"), &colour, &colour, n, "fade");
+                    k += 1;
+                }
+            }
+        }
         p
     }
 
@@ -739,7 +764,18 @@ impl Figure<'_, '_> {
             );
         }
         let stroke = col(sc.stroke_colour());
-        for d in sc.discs().iter().flatten().filter(|d| !d.place) {
+        let plain = stroke.clone();
+        for (i, d) in sc
+            .discs()
+            .iter()
+            .enumerate()
+            .filter_map(|(i, d)| d.as_ref().filter(|d| !d.place).map(|d| (i, d)))
+        {
+            let stroke = if st.fade > 0.0 {
+                col(&sc.junction_colour(i))
+            } else {
+                plain.clone()
+            };
             if st.corners == Corners::Mitre {
                 let (ux, uy) = (d.axis.0 * 0.1, d.axis.1 * 0.1);
                 let _ = writeln!(
@@ -764,9 +800,10 @@ impl Figure<'_, '_> {
                 b,
                 "\\fill[milkflow exit, fill={}] {} -- {} -- {} -- cycle;",
                 match e.toward {
-                    Some(true) => "milkflowtoward",
-                    Some(false) => "milkflowaway",
-                    None => stroke.as_str(),
+                    _ if st.fade > 0.0 => col(&sc.exit_colour(e)),
+                    Some(true) => "milkflowtoward".to_string(),
+                    Some(false) => "milkflowaway".to_string(),
+                    None => stroke.clone(),
                 },
                 at(p),
                 at(q),
@@ -971,6 +1008,11 @@ impl Figure<'_, '_> {
                     texts.push((x + CAT_SAMPLE + 6.0, base, text, false));
                 }
                 Key::Class { class, width, .. } => {
+                    let stroke = if st.fade > 0.0 {
+                        col(&sc.faded(sc.stroke_colour(), *class))
+                    } else {
+                        stroke.clone()
+                    };
                     if rails {
                         let n = svg::rails_of(*class, &st);
                         for r in 0..n {
