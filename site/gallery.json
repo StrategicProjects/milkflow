@@ -201,5 +201,83 @@
       "es": "La misma fuente; redes: los vínculos inmediatos de la REGIC 2018. Las líneas llevan el nombre de su centro («Centros de outros estados»: centros de otros estados).",
       "fr": "Même source ; réseaux : les liens immédiats de la REGIC 2018. Les lignes portent le nom de leur centre (« Centros de outros estados » : centres d’autres États)."
     }
+  },
+  {
+    "name": "regic-orto",
+    "data": "regic_pe.json",
+    "args": [
+      "--k",
+      "1",
+      "--frame",
+      "boundary",
+      "--labels",
+      "40",
+      "--ortho",
+      "--corners",
+      "smooth",
+      "--corner-radius",
+      "10"
+    ],
+    "show": [
+      "esquematico"
+    ],
+    "title": {
+      "pt": "A mesma rede, só com horizontais e verticais",
+      "en": "The same network, horizontal and vertical pieces alone",
+      "es": "La misma red, solo con horizontales y verticales",
+      "fr": "Le même réseau, uniquement à l’horizontale et à la verticale"
+    },
+    "text": {
+      "pt": "<code>--ortho</code> mantém cada lugar no seu ponto do mapa e dobra os trechos só em pedaços horizontais e verticais; com <code>--corners smooth</code> cada dobra é um arco de raio <code>--corner-radius</code>.",
+      "en": "<code>--ortho</code> keeps every place at its point of the map and bends the segments to horizontal and vertical pieces alone; with <code>--corners smooth</code> each bend is an arc of radius <code>--corner-radius</code>.",
+      "es": "<code>--ortho</code> mantiene cada lugar en su punto del mapa y dobla los tramos solo en trozos horizontales y verticales; con <code>--corners smooth</code> cada quiebre es un arco de radio <code>--corner-radius</code>.",
+      "fr": "<code>--ortho</code> garde chaque lieu à son point de la carte et plie les tronçons uniquement en morceaux horizontaux et verticaux ; avec <code>--corners smooth</code>, chaque coude est un arc de rayon <code>--corner-radius</code>."
+    },
+    "source": {
+      "pt": "Mesma fonte.",
+      "en": "Same source.",
+      "es": "La misma fuente.",
+      "fr": "Même source."
+    }
+  },
+  {
+    "name": "regic-orto-chanfro",
+    "data": "regic_pe.json",
+    "args": [
+      "--k",
+      "1",
+      "--frame",
+      "boundary",
+      "--labels",
+      "40",
+      "--ortho",
+      "--corners",
+      "bevel",
+      "--corner-radius",
+      "8",
+      "--fade",
+      "0.6"
+    ],
+    "show": [
+      "esquematico"
+    ],
+    "title": {
+      "pt": "Cantos chanfrados e esmaecimento por volume",
+      "en": "Bevelled corners and fading by volume",
+      "es": "Esquinas biseladas y atenuación por volumen",
+      "fr": "Coins biseautés et estompage selon le volume"
+    },
+    "text": {
+      "pt": "O mesmo traçado com <code>--corners bevel</code>: cada dobra é cortada por um pedaço reto que começa <code>--corner-radius</code> antes dela. Com <code>--fade 0.6</code> os trechos mais finos clareiam em direção ao papel e os troncos se destacam.",
+      "en": "The same layout with <code>--corners bevel</code>: each bend is cut by a straight piece that starts <code>--corner-radius</code> before it. With <code>--fade 0.6</code> the thinner segments fade towards the paper and the trunks stand out.",
+      "es": "El mismo trazado con <code>--corners bevel</code>: cada quiebre se corta con un trozo recto que empieza <code>--corner-radius</code> antes. Con <code>--fade 0.6</code> los tramos más finos se aclaran hacia el papel y los troncos destacan.",
+      "fr": "Le même tracé avec <code>--corners bevel</code> : chaque coude est coupé par un morceau droit qui commence <code>--corner-radius</code> avant lui. Avec <code>--fade 0.6</code>, les tronçons les plus fins s’éclaircissent vers le papier et les troncs ressortent."
+    },
+    "source": {
+      "pt": "Mesma fonte.",
+      "en": "Same source.",
+      "es": "La misma fuente.",
+      "fr": "Même source."
+    }
   }
 ]
