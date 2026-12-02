@@ -507,9 +507,13 @@ fn run() -> Result<(), Error> {
     let text = std::fs::read_to_string(&a.input).map_err(io)?;
     let input: Input =
         serde_json::from_str(&text).map_err(|e| Error(format!("{}: {e}", a.input.display())))?;
-    // The lines mode, decided by the input: some flow has a category.
-    let lines =
-        a.lines == pipeline::Lines::Auto && input.flows.iter().any(|f| f.category.is_some());
+    // The lines mode, decided by the input as the core does (C1): some
+    // positive flow has a category that is not empty.
+    let lines = a.lines == pipeline::Lines::Auto
+        && input
+            .flows
+            .iter()
+            .any(|f| f.value > 0.0 && f.category.as_deref().is_some_and(|c| !c.is_empty()));
     if lines && (a.directions == svg::Directions::Split || a.stroke == svg::Stroke::Rails) {
         return Err(Error(
             "the flows have categories, drawn as lines: --directions split and --stroke rails need --lines off".into(),

@@ -490,6 +490,67 @@ fn new_outputs_and_options() {
 
 /// The pinned layout: nodes where they are, the boundary kept, every piece
 /// along one of the eight directions unless the segment is drawn straight.
+/// Found in review: a small `radius_max` with an internal flow panicked
+/// (reversed bounds of the ring), and a huge value overflowed the width
+/// of a line.
+#[test]
+fn small_radius_and_huge_values_do_not_break_the_drawing() {
+    let ring = r#"{"nodes":[{"id":"a","x":0,"y":0},{"id":"b","x":5,"y":0}],
+        "flows":[{"origin":"a","destination":"a","value":1},{"origin":"a","destination":"b","value":1}]}"#;
+    let v = json(&pipeline::run_json(ring, r#"{"style":{"radius_max":1}}"#).unwrap());
+    assert!(v["svg"].is_string());
+    let huge = r#"{"nodes":[{"id":"a","x":0,"y":0},{"id":"b","x":5,"y":0},{"id":"c","x":0,"y":5},{"id":"d","x":5,"y":5}],
+        "flows":[{"origin":"a","destination":"b","value":1,"category":"x"},{"origin":"c","destination":"d","value":1e308,"category":"y"}],
+        "skeleton":[["a","b"],["c","d"]]}"#;
+    let v = json(
+        &pipeline::run_json(
+            huge,
+            r#"{"skeleton":"input","style":{"line_width":"flow"}}"#,
+        )
+        .unwrap(),
+    );
+    let svg = v["svg"].as_str().unwrap();
+    assert!(!svg.contains("stroke-width=\"0.00\""), "a line of no width");
+    assert!(!svg.contains("NaN") && !svg.contains("\"inf\""));
+}
+
+/// Stations: two segments leaving a node in the same direction are drawn
+/// side by side, with horizontal and vertical pieces alone in an
+/// orthogonal layout.
+#[test]
+fn stations_lay_shared_ports_side_by_side() {
+    let input = r#"{"nodes":[{"id":"a","x":0,"y":0},{"id":"b","x":100,"y":0},{"id":"c","x":200,"y":0}],
+        "flows":[{"origin":"a","destination":"b","value":100},{"origin":"a","destination":"c","value":100}],
+        "skeleton":[["a","b"],["a","c"]]}"#;
+    let opts = r#"{"skeleton":"input","schematic":true,"schematic_options":{"pin":true,"orthogonal":true},"style":{"corners":"mitre"}}"#;
+    let v = json(&pipeline::run_json(input, opts).unwrap());
+    let svg = v["schematic_svg"].as_str().unwrap();
+    let mut paths = 0;
+    for seg in svg.split("class=\"seg\"").skip(1) {
+        let d = seg
+            .split(" d=\"")
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap();
+        let pts: Vec<(f64, f64)> = d
+            .split(['M', 'L'])
+            .filter(|t| !t.trim().is_empty())
+            .map(|t| {
+                let mut it = t.split_whitespace().map(|x| x.parse::<f64>().unwrap());
+                (it.next().unwrap(), it.next().unwrap())
+            })
+            .collect();
+        for w in pts.windows(2) {
+            let (dx, dy) = ((w[1].0 - w[0].0).abs(), (w[1].1 - w[0].1).abs());
+            assert!(dx.min(dy) < 0.06, "a slanted piece: {w:?}");
+        }
+        paths += 1;
+    }
+    assert_eq!(paths, 2);
+}
+
 /// `fade` leaves the widest class alone, lightens the thinner ones in the
 /// SVG and the TikZ figure, and changes nothing else when it is 0.
 #[test]

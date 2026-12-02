@@ -3148,8 +3148,14 @@ pub fn pinned(spec: &FlowSpec, orthogonal: bool) -> Result<FlowSpec, Error> {
             hi[c] = hi[c].max(p[c]);
         }
     }
+    // (Places on one line: the square of its length.)
     let area = if n > 0 {
-        (hi[0] - lo[0]).max(0.0) * (hi[1] - lo[1]).max(0.0)
+        let (w, h) = ((hi[0] - lo[0]).max(0.0), (hi[1] - lo[1]).max(0.0));
+        if w * h > 0.0 {
+            w * h
+        } else {
+            w.max(h) * w.max(h)
+        }
     } else {
         0.0
     };

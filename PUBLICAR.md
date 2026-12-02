@@ -8,7 +8,8 @@ roda quando uma tag `v*` é enviada ao GitHub. Publicar é decisão do André.
 |---|---|---|---|---|
 | JavaScript/WASM | npm | `milkflow` | `crates/milk-wasm` (`js/` + `src/lib.rs`) | `crates/milk-wasm/build.sh` (wasm-pack, alvo `web`, + entradas próprias) |
 | Python | PyPI | `milkflow` | `crates/milk-py` (`python/milkflow/` + `src/lib.rs`) | `maturin build --release` (abi3, Python ≥ 3.9) |
-| Núcleo Rust | crates.io | **a decidir** (`milk` está ocupado) | `crates/milk` | `cargo publish` |
+| Núcleo Rust | crates.io | `milkflow` | `crates/milk` | `cargo publish -p milkflow` |
+| Linha de comando | crates.io | `milkflow-cli` (binário `milkflow`) | `crates/milk-cli` | `cargo publish -p milkflow-cli`, depois do núcleo |
 
 Os dois bindings dependem do núcleo **por caminho** (`milk = { path = "../milk" }`) e têm
 `publish = false` no `Cargo.toml`: eles não vão para o crates.io. O sdist do PyPI leva o código do
@@ -16,22 +17,27 @@ núcleo dentro dele (o maturin copia as dependências por caminho) e o pacote np
 compilado. Por isso **npm e PyPI não dependem de o núcleo estar no crates.io**; as três
 publicações são independentes.
 
-## 1. O que falta preencher
+## 1. Estado dos metadados (2026-12-02)
 
-Nenhum nome, e-mail ou endereço de repositório foi posto nos metadados. Antes da primeira
-publicação:
+Preenchidos: autor (`André Leite <leite@castlab.org>`), repositório
+(`https://github.com/StrategicProjects/milkflow`) e página
+(`https://strategicprojects.github.io/milkflow/`) no workspace, no `pyproject.toml` e no
+`package.json`; `readme`, `keywords` e `categories` nos dois crates publicáveis. Os nomes
+`milkflow` (crates.io, PyPI, npm) e `milkflow-cli` (crates.io) estavam livres nesta data.
 
-| Arquivo | Campo | Estado |
-|---|---|---|
-| `crates/milk-wasm/js/package.json` | `author`, `homepage`, `repository.url` | vazios (`""`) |
-| `crates/milk-py/pyproject.toml` | `authors`, `[project.urls]` (`Homepage`, `Repository`, `Documentation`) | comentados |
-| `crates/milk-wasm/Cargo.toml`, `crates/milk-py/Cargo.toml` | `authors`, `repository`, `homepage` | comentados (crates não publicados; só informativo) |
-| `crates/milk/Cargo.toml` (núcleo) | `name`, `authors`, `repository`, `homepage`, `documentation`, `readme`, `keywords`, `categories` | ver seção 5 |
-| `LICENSE-MIT` | linha de copyright | o texto MIT copiado não tem linha `Copyright (c) …`; acrescente se quiser (ex.: `Copyright (c) 2026 <titular>`) |
-| Nome (decisão D1 do plano) | `milkflow` é nome de trabalho | confirmar antes: renomear depois de publicado é caro |
+Ainda a decidir: linha de copyright no `LICENSE-MIT` (o texto não tem `Copyright (c) …`) e a nota
+"experimental" dos READMEs dos pacotes, que viram a página no npm e no PyPI.
 
-Também conferir: a nota "experimental" dos READMEs (`crates/milk-wasm/js/README.md`,
-`crates/milk-py/README.md`), que viram a página do pacote no npm e no PyPI.
+Para a primeira publicação:
+
+- **PyPI**: cadastrar um *pending publisher* em pypi.org (projeto `milkflow`, dono
+  `StrategicProjects`, repositório `milkflow`, workflow `release.yml`, ambiente `pypi`).
+- **npm**: a primeira versão sai à mão (`npm publish --access public crates/milk-wasm/pkg/milkflow-0.1.0.tgz`,
+  depois de `crates/milk-wasm/build.sh --test`); depois configure o *trusted publisher* do pacote
+  (mesmo repositório e workflow, ambiente `npm`). O workflow pula a publicação de uma versão que
+  já está no registro.
+- **Zenodo**: o DOI nasce de uma *Release* do GitHub (uma tag só não basta); os metadados vêm de
+  `.zenodo.json` e `CITATION.cff`.
 
 ## 2. Versões
 
@@ -43,7 +49,8 @@ confere):
 - `crates/milk-py/Cargo.toml` → `version = "0.1.0"` (o `pyproject.toml` lê daqui: `dynamic = ["version"]`;
   é o `milkflow.__version__`).
 
-O núcleo está em `0.0.1` (`[workspace.package]`); ver seção 5.
+O núcleo e a linha de comando usam a versão do workspace (`[workspace.package]`, `0.1.0`), que o
+job `versions` também confere.
 
 ## 3. Construir e conferir localmente (sem publicar)
 
@@ -146,39 +153,23 @@ uv publish ../../target/wheels/*      # ou: twine upload ../../target/wheels/*
 Publicar só o sdist e a roda de macOS faria `pip install milkflow` compilar Rust nas outras
 plataformas: evite.
 
-## 5. crates.io: o núcleo precisa de outro nome
+## 5. crates.io
 
-`milk` está ocupado no crates.io. Para publicar o núcleo:
-
-1. **Nome do pacote**: em `crates/milk/Cargo.toml`, `name = "milkflow"` (livre em 2026-12-01,
-   conferir de novo). Duas opções para o nome da biblioteca no código:
-   - manter `[lib] name = "milk"`: nada muda no código, mas quem depender de `milkflow` escreve
-     `use milk::…`, o que confunde; ou
-   - deixar a biblioteca virar `milkflow` (o padrão) e, nos crates do workspace, renomear na
-     dependência para não tocar no código: `milk = { package = "milkflow", path = "../milk", version = "0.1.0" }`
-     em `milk-cli`, `milk-wasm` e `milk-py` (e em `crates/milk-exact`). Recomendado.
-2. **Versão**: subir `[workspace.package] version` de `0.0.1` para `0.1.0` (ou dar ao núcleo
-   versão própria). O `FlowSpec` declara `"version": "0.1"` à parte.
-3. **Dependências por caminho**: o `cargo publish` recusa dependência só com `path`. Os bindings
-   continuam `publish = false` e podem ficar só com `path`; mas se a linha de comando for
-   publicada (por exemplo como `milkflow-cli`, binário `milk`), a dependência dela precisa de
-   `version = "0.1.0"` além do `path`, e o núcleo tem de ser publicado **antes**. Ordem: núcleo →
-   linha de comando.
-4. **Metadados** do núcleo: `description` já existe; faltam `repository`, `homepage` ou
-   `documentation`, `readme`, `keywords`, `categories` e `authors` (opcional). Os testes de ouro e
-   as referências dos bindings (`tests/golden`, `tests/bindings`, ~150 kB) entram no pacote; para
-   deixá-los de fora, `exclude = ["tests/golden", "tests/bindings"]` (os testes deixam de rodar a
-   partir do `.crate`, o que é comum).
-5. Conferir e publicar:
+O núcleo é o crate `milkflow` e a linha de comando o `milkflow-cli` (binário `milkflow`), que
+depende do núcleo por caminho **e** versão. A ordem é núcleo, depois linha de comando; os bindings
+(`milk-wasm`, `milk-py`) têm `publish = false`.
 
 ```sh
-cargo publish -p milkflow --dry-run
-cargo login            # token do crates.io
+cargo publish -p milkflow --dry-run     # passou em 2026-12-02
+cargo login                             # token do crates.io
 cargo publish -p milkflow
+cargo publish -p milkflow-cli           # só depois de o núcleo estar no índice
 ```
 
-O crates.io também tem *trusted publishing* (ação `rust-lang/crates-io-auth-action`), configurável
-depois da primeira versão; não está no workflow porque o nome ainda não foi decidido.
+O `--dry-run` da linha de comando só passa depois de o núcleo estar publicado. Os testes de ouro e
+as referências dos bindings (`tests/golden`, `tests/bindings`) entram no pacote do núcleo. O
+crates.io também tem *trusted publishing* (ação `rust-lang/crates-io-auth-action`), configurável
+depois da primeira versão.
 
 ## 6. O que não foi verificado
 

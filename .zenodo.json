@@ -1,0 +1,9 @@
+{
+  "title": "milkflow: flow maps that read like a metro map",
+  "description": "Draws origin-destination flows as a few shared corridors with width proportional to volume, and reports how much of the volume was left out. A Rust core with a command line and JavaScript (WebAssembly), Python and R packages; SVG, interactive HTML and TikZ outputs.",
+  "upload_type": "software",
+  "creators": [{ "name": "Leite, André" }],
+  "license": "MIT",
+  "keywords": ["flow map", "origin-destination", "metro map", "cartography", "visualization"],
+  "notes": "Dual-licensed under MIT or Apache-2.0, at your option."
+}

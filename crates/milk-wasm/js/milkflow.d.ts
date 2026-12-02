@@ -283,7 +283,7 @@ export interface SchematicWeights {
   parallel: number;
 }
 
-/** What the schematic layout recorded (only in `schematicSpec`). */
+/** What the grid layout recorded (`schematic_options.pin` false). */
 export interface SchematicParams {
   method: string;
   grid: [number, number];
@@ -305,6 +305,22 @@ export interface SchematicParams {
   weights: SchematicWeights;
 }
 
+/** What the pinned layout recorded (`schematic_options.pin`). */
+export interface PinnedSchematicParams {
+  /** "pinned octilinear segments" or "pinned orthogonal segments". */
+  method: string;
+  pin: true;
+  orthogonal: boolean;
+  /** A segment this close to an axis or a diagonal (ratio) stays straight. */
+  straight_tolerance: number;
+  /** Segments that leave a node in a direction another one already uses. */
+  shared_ports: number;
+  /** Crossings between segments. */
+  crossings: number;
+  /** Segments that pass close to a node that is not theirs. */
+  close_paths: number;
+}
+
 /** The options the drawing was computed with. */
 export interface Params {
   /** The level name when the options gave one. */
@@ -321,7 +337,11 @@ export interface Params {
   lines?: "auto" | "off";
   /** Only in the lines mode. */
   max_categories?: number;
-  schematic?: SchematicParams;
+  /**
+   * What the schematic layout recorded (only in `schematicSpec`): the
+   * pinned layout's when `"pin" in schematic`, else the grid layout's.
+   */
+  schematic?: SchematicParams | PinnedSchematicParams;
 }
 
 /** `model::Meta`. */

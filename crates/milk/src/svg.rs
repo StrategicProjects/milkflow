@@ -644,7 +644,8 @@ pub struct Style {
     /// How much the thinnest width class fades towards the paper (the halo
     /// colour), 0 to 0.9; the widest class keeps its colour and the classes
     /// between are spaced evenly. The colours are mixed, not made
-    /// translucent, so crossings do not add up. 0: no fading.
+    /// translucent, so crossings do not add up. 0: no fading. Ignored in
+    /// the lines mode, where the colour is the category.
     #[serde(deserialize_with = "fade_range")]
     pub fade: f64,
     /// The symbol of a place.
@@ -2174,6 +2175,9 @@ pub struct Scene<'a> {
     /// Full width of what each segment draws, px: the class width for one
     /// solid band, the whole bundle for lanes and rails.
     extent: Vec<f64>,
+    /// How far from each node the ends of its segments are drawn, px, when
+    /// several leave it in the same direction and are laid side by side.
+    reach: Vec<f64>,
     discs: Vec<Option<Disc>>,
     labels: Vec<Label>,
     omitted: usize,
@@ -2522,6 +2526,7 @@ impl<'a> Scene<'a> {
             pole: main_place(spec),
             lanes: Vec::new(),
             extent: Vec::new(),
+            reach: Vec::new(),
             discs: Vec::new(),
             labels: Vec::new(),
             omitted: 0,
@@ -2565,6 +2570,7 @@ impl<'a> Scene<'a> {
         };
         let (corners, radius) = (style.corners, style.corner_radius);
         scene.paths = scene.segment_paths();
+        scene.spread_ports();
         if let Some(v) = view {
             scene.view = Some(v);
             scene.cut_at_view(v);
@@ -2787,6 +2793,146 @@ impl<'a> Scene<'a> {
             .collect()
     }
 
+    /// Stations: the segments that leave a node in the same direction are
+    /// laid side by side (each as wide as it draws, [`PORT_GAP`] apart)
+    /// instead of one over the other, and the node grows to hold their
+    /// ends (`reach`). The first and the last piece of a path move
+    /// sideways, the pieces between stay; a straight segment whose two
+    /// ends move differently gets a jog in the middle. The side of each
+    /// segment in a bundle follows where it turns, so that the bundle
+    /// opens without crossings.
+    fn spread_ports(&mut self) {
+        let n = self.spec.nodes.len();
+        self.reach = vec![0.0; n];
+        let widths: Vec<f64> = self
+            .spec
+            .segments
+            .iter()
+            .zip(&self.paths)
+            .map(|(g, path)| {
+                self.lanes_for(g, path)
+                    .iter()
+                    .map(|l| 2.0 * l.offset.abs() + l.width)
+                    .fold(0.0, f64::max)
+            })
+            .collect();
+        // The ends at each node: segment, whether it is its `b` end, the
+        // direction leaving the node, the side it turns to and how far
+        // from the node.
+        struct End {
+            k: usize,
+            last: bool,
+            u: Xy,
+            turn: f64,
+            run: f64,
+        }
+        let mut at: Vec<Vec<End>> = (0..n).map(|_| Vec::new()).collect();
+        for (k, (g, path)) in self.spec.segments.iter().zip(&self.paths).enumerate() {
+            if path.len() < 2 || widths[k] <= 0.0 {
+                continue;
+            }
+            for last in [false, true] {
+                let node = if last { g.b } else { g.a } as usize;
+                let seen: Vec<Xy> = if last {
+                    path.iter().rev().copied().collect()
+                } else {
+                    path.clone()
+                };
+                let (u, run) = unit_vec(seen[0], seen[1]);
+                if node >= n || run.is_nan() || run < 1e-6 {
+                    continue;
+                }
+                let turn = seen.get(2).map_or(0.0, |&c| {
+                    let (v, l) = unit_vec(seen[1], c);
+                    if l > 1e-6 { u.0 * v.1 - u.1 * v.0 } else { 0.0 }
+                });
+                at[node].push(End {
+                    k,
+                    last,
+                    u,
+                    turn,
+                    run,
+                });
+            }
+        }
+        // The sideways move of each end of each segment, along the normal
+        // (-u.y, u.x) of its direction leaving the node.
+        let mut shift = vec![[0.0f64; 2]; self.paths.len()];
+        // Per node: segment, end and how far its outer edge lies.
+        type Placed = Vec<(usize, bool, f64)>;
+        let mut bundles: Vec<(usize, Placed)> = Vec::new();
+        for (node, ends) in at.iter().enumerate() {
+            let mut taken = vec![false; ends.len()];
+            for i in 0..ends.len() {
+                if taken[i] {
+                    continue;
+                }
+                let mut bundle: Vec<&End> = Vec::new();
+                for j in i..ends.len() {
+                    let (a, b) = (&ends[i], &ends[j]);
+                    if !taken[j] && a.u.0 * b.u.0 + a.u.1 * b.u.1 > 1.0 - 1e-9 {
+                        taken[j] = true;
+                        bundle.push(b);
+                    }
+                }
+                if bundle.len() < 2 {
+                    continue;
+                }
+                // From the far right to the far left: on each side the
+                // one that turns first is the outermost.
+                let side = |e: &End| {
+                    if e.turn < -1e-9 {
+                        0
+                    } else if e.turn > 1e-9 {
+                        2
+                    } else {
+                        1
+                    }
+                };
+                bundle.sort_by(|a, b| {
+                    side(a)
+                        .cmp(&side(b))
+                        .then(match side(a) {
+                            0 => a.run.total_cmp(&b.run),
+                            2 => b.run.total_cmp(&a.run),
+                            _ => std::cmp::Ordering::Equal,
+                        })
+                        .then(a.k.cmp(&b.k))
+                });
+                let total: f64 = bundle.iter().map(|e| widths[e.k]).sum::<f64>()
+                    + PORT_GAP * (bundle.len() - 1) as f64;
+                let mut x = -total / 2.0;
+                let mut placed = Vec::new();
+                for e in bundle {
+                    let w = widths[e.k];
+                    shift[e.k][usize::from(e.last)] = x + w / 2.0;
+                    placed.push((e.k, e.last, (x + w / 2.0).abs() + w / 2.0));
+                    x += w + PORT_GAP;
+                }
+                bundles.push((node, placed));
+            }
+        }
+        // An orthogonal layout keeps to horizontal and vertical pieces.
+        let square = self.spec.meta.params["schematic"]["orthogonal"] == true;
+        let mut moved = vec![false; self.paths.len()];
+        for (k, s) in shift.iter().enumerate() {
+            if s[0] == 0.0 && s[1] == 0.0 {
+                continue;
+            }
+            if let Some(p) = shifted(&self.paths[k], s[0], s[1], square) {
+                self.paths[k] = p;
+                moved[k] = true;
+            }
+        }
+        for (node, placed) in bundles {
+            for (k, _, far) in placed {
+                if moved[k] {
+                    self.reach[node] = self.reach[node].max(far);
+                }
+            }
+        }
+    }
+
     /// Cut every segment that leaves `view` at its edge (see the chapter,
     /// "Framing on the boundary"): the longest part inside is kept, and
     /// each end cut at the edge becomes an [`Exit`], the band stopping
@@ -2819,7 +2965,9 @@ impl<'a> Scene<'a> {
             };
             // Where the part inside is short, the head is shortened to three
             // quarters of it: the band always stops where the head begins.
-            let head = head.min(0.75 * length(&pts));
+            // Two cut ends share it.
+            let ends = f64::from(u8::from(c0) + u8::from(c1)).max(1.0);
+            let head = head.min(0.75 * length(&pts) / ends);
             let n = pts.len();
             let mut cut = [0.0f64; 2];
             for (at_end, (tip, from)) in
@@ -2832,6 +2980,9 @@ impl<'a> Scene<'a> {
                 if l.is_nan() || l <= 0.0 {
                     continue;
                 }
+                // The head lies along the last straight piece: no longer
+                // than it, so that it meets the band it ends.
+                let head = head.min(l);
                 exits.push(Exit {
                     segment: k,
                     tip,
@@ -2911,7 +3062,8 @@ impl<'a> Scene<'a> {
                         widest[i] / 2.0
                     } else {
                         2.0
-                    };
+                    }
+                    .max(self.reach[i]);
                     return Some(Disc {
                         x,
                         y,
@@ -2922,14 +3074,15 @@ impl<'a> Scene<'a> {
                         axis: axis[i],
                     });
                 }
-                let r = radius(pos_or(n.size));
+                // A station: wide enough for the segments side by side.
+                let r = radius(pos_or(n.size)).max(self.reach[i] + 1.0);
                 let ring = if pos_or(n.internal) > 0.0 {
                     let outer = if max_size > 0.0 {
                         st.radius_max * ((pos_or(n.size) + pos_or(n.internal)) / max_size).sqrt()
                     } else {
                         0.0
                     };
-                    outer.clamp(r + 2.0, r + 0.75 * st.radius_max)
+                    outer.clamp(r + 2.0, r + (0.75 * st.radius_max).max(2.0))
                 } else {
                     r
                 };
@@ -3342,7 +3495,8 @@ impl<'a> Scene<'a> {
             .chain(self.spec.segments.iter().map(|g| g.class))
             .max()
             .unwrap_or(0);
-        if fade.is_nan() || fade <= 0.0 || top == 0 || class >= top {
+        // In the lines mode the colour is the category: it does not fade.
+        if self.lines || fade.is_nan() || fade <= 0.0 || top == 0 || class >= top {
             return colour.to_string();
         }
         let t = fade.min(MAX_FADE) * (1.0 - f64::from(class) / f64::from(top));
@@ -4860,6 +5014,82 @@ fn smooth(pts: &[Xy], radius: f64) -> Vec<Xy> {
     distinct(&out)
 }
 
+/// Gap between two segments side by side at a station, px.
+const PORT_GAP: f64 = 1.5;
+
+/// `path` with its first piece moved `at_a` sideways and its last piece
+/// `at_b`, each along the normal `(-u.y, u.x)` of the direction `u` in
+/// which the path leaves that end; the pieces between stay on their
+/// lines. A straight path whose ends move differently gets a jog in the
+/// middle: at 45°, or at 90° with `square`. `None` when that would turn a
+/// piece around.
+fn shifted(path: &[Xy], at_a: f64, at_b: f64, square: bool) -> Option<Vec<Xy>> {
+    // Without the vertices in the middle of a straight run.
+    let mut p: Vec<Xy> = Vec::new();
+    for q in distinct(path) {
+        if let [.., a, b] = p[..] {
+            let ((u, _), (v, _)) = (unit_vec(a, b), unit_vec(b, q));
+            if (u.0 * v.1 - u.1 * v.0).abs() < 1e-9 && u.0 * v.0 + u.1 * v.1 > 0.0 {
+                p.pop();
+            }
+        }
+        p.push(q);
+    }
+    let m = p.len();
+    if m < 2 {
+        return None;
+    }
+    let dirs: Vec<Xy> = p.windows(2).map(|w| unit_vec(w[0], w[1]).0).collect();
+    let (d0, d1) = (dirs[0], dirs[m - 2]);
+    // At `b` the path leaves along `-d1`: its normal is `(d1.y, -d1.x)`.
+    let va = (-d0.1 * at_a, d0.0 * at_a);
+    let vb = (d1.1 * at_b, -d1.0 * at_b);
+    let (start, end) = (
+        (p[0].0 + va.0, p[0].1 + va.1),
+        (p[m - 1].0 + vb.0, p[m - 1].1 + vb.1),
+    );
+    if m == 2 {
+        // Both moves along the one normal (-d.y, d.x).
+        let (a, b) = (at_a, -at_b);
+        let delta = b - a;
+        let (_, len) = unit_vec(p[0], p[1]);
+        if delta.abs() < 1e-9 || len < 3.0 * delta.abs() {
+            return Some(vec![start, end]);
+        }
+        // A jog in the middle.
+        let mid = ((p[0].0 + p[1].0) / 2.0, (p[0].1 + p[1].1) / 2.0);
+        let h = if square { 0.0 } else { delta.abs() / 2.0 };
+        let on = |off: f64, along: f64| {
+            (
+                mid.0 - d0.1 * off + d0.0 * along,
+                mid.1 + d0.0 * off + d0.1 * along,
+            )
+        };
+        return Some(vec![start, on(a, -h), on(b, h), end]);
+    }
+    // A point of the line of each piece.
+    let mut on: Vec<Xy> = p[..m - 1].to_vec();
+    on[0] = start;
+    on[m - 2] = end;
+    let mut out = vec![start];
+    for i in 1..m - 1 {
+        let (d, e) = (dirs[i - 1], dirs[i]);
+        let det = d.0 * e.1 - d.1 * e.0;
+        if det.abs() < 1e-9 {
+            return None;
+        }
+        let (qx, qy) = (on[i].0 - on[i - 1].0, on[i].1 - on[i - 1].1);
+        let t = (qx * e.1 - qy * e.0) / det;
+        out.push((on[i - 1].0 + d.0 * t, on[i - 1].1 + d.1 * t));
+    }
+    out.push(end);
+    let kept = out
+        .windows(2)
+        .zip(&dirs)
+        .all(|(w, d)| (w[1].0 - w[0].0) * d.0 + (w[1].1 - w[0].1) * d.1 > 1e-6);
+    kept.then_some(out)
+}
+
 /// A polyline with every interior bend cut by a straight piece from
 /// `size` before the vertex to `size` after it; `size` is limited to half
 /// of each adjacent piece (so two cuts never overlap). The ends stay
@@ -5097,7 +5327,9 @@ fn share(total: f64, flows: &[f64], min: f64) -> Vec<f64> {
                 if x {
                     min
                 } else if sum > 0.0 {
-                    rest * v / sum
+                    // (The product can overflow where the quotient does not.)
+                    let w = rest * v / sum;
+                    if w.is_finite() { w } else { rest * (v / sum) }
                 } else {
                     rest / free
                 }

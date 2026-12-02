@@ -2,8 +2,17 @@
   {
     "name": "cidade",
     "data": "cidade.json",
-    "args": ["--group", "--schematic", "--html"],
-    "show": ["corredores", "esquematico", "todas", "filtradas"],
+    "args": [
+      "--group",
+      "--schematic",
+      "--html"
+    ],
+    "show": [
+      "corredores",
+      "esquematico",
+      "todas",
+      "filtradas"
+    ],
     "title": {
       "pt": "Cidade sintética, agrupada",
       "en": "Synthetic city, grouped",
@@ -26,8 +35,16 @@
   {
     "name": "rmr",
     "data": "rmr_municipios.json",
-    "args": ["--schematic", "--html"],
-    "show": ["corredores", "esquematico", "todas", "filtradas"],
+    "args": [
+      "--schematic",
+      "--html"
+    ],
+    "show": [
+      "corredores",
+      "esquematico",
+      "todas",
+      "filtradas"
+    ],
     "title": {
       "pt": "Região Metropolitana do Recife, entre municípios",
       "en": "Recife metropolitan region, between municipalities",
@@ -50,8 +67,15 @@
   {
     "name": "rmr-trilhos-escuro",
     "data": "rmr_municipios.json",
-    "args": ["--theme", "dark", "--stroke", "rails"],
-    "show": ["corredores"],
+    "args": [
+      "--theme",
+      "dark",
+      "--stroke",
+      "rails"
+    ],
+    "show": [
+      "corredores"
+    ],
     "paper": "dark",
     "title": {
       "pt": "O mesmo, em trilhos e tema escuro",
@@ -75,8 +99,13 @@
   {
     "name": "rmr-sentidos",
     "data": "rmr_municipios.json",
-    "args": ["--directions", "split"],
-    "show": ["corredores"],
+    "args": [
+      "--directions",
+      "split"
+    ],
+    "show": [
+      "corredores"
+    ],
     "title": {
       "pt": "O mesmo, com os dois sentidos lado a lado",
       "en": "The same, with both directions side by side",
@@ -99,8 +128,19 @@
   {
     "name": "regic",
     "data": "regic_pe.json",
-    "args": ["--k", "1", "--frame", "boundary", "--labels", "40", "--html"],
-    "show": ["corredores", "todas"],
+    "args": [
+      "--k",
+      "1",
+      "--frame",
+      "boundary",
+      "--labels",
+      "40",
+      "--html"
+    ],
+    "show": [
+      "corredores",
+      "todas"
+    ],
     "title": {
       "pt": "Rede de influência das cidades de Pernambuco",
       "en": "Network of urban influence in Pernambuco",
@@ -121,27 +161,45 @@
     }
   },
   {
-    "name": "regic-hierarquia",
-    "data": "regic_pe.json",
-    "args": ["--k", "1", "--frame", "boundary", "--labels", "40", "--skeleton", "input"],
-    "show": ["corredores"],
+    "name": "regic-redes",
+    "data": "regic_pe_redes.json",
+    "args": [
+      "--k",
+      "1",
+      "--frame",
+      "boundary",
+      "--labels",
+      "30",
+      "--pin",
+      "--corners",
+      "smooth",
+      "--corner-radius",
+      "10",
+      "--max-categories",
+      "12",
+      "--line-colours",
+      "#1F77B4,#E66100,#7F7F7F,#9C2A6B,#3F2B96,#D45FB3,#8C5A00,#1D1E20,#17A2B8,#C9372C,#2CA02C"
+    ],
+    "show": [
+      "esquematico"
+    ],
     "title": {
-      "pt": "A mesma rede, com a hierarquia como esqueleto",
-      "en": "The same network, with the hierarchy as skeleton",
-      "es": "La misma red, con la jerarquía como esqueleto",
-      "fr": "Le même réseau, avec la hiérarchie pour squelette"
+      "pt": "A mesma rede, uma linha por rede regional",
+      "en": "The same network, one line per regional network",
+      "es": "La misma red, una línea por red regional",
+      "fr": "Le même réseau, une ligne par réseau régional"
     },
     "text": {
-      "pt": "Com <code>--skeleton input</code> os corredores são os dados na entrada: aqui, o vínculo imediato oficial de cada município. A figura vira a da hierarquia, em estrela; os troncos compartilhados só aparecem com o esqueleto podado do exemplo anterior.",
-      "en": "With <code>--skeleton input</code> the corridors are the ones given in the input: here, each municipality's official immediate link. The figure becomes the hierarchy's, a star; shared trunks only appear with the pruned skeleton of the previous example.",
-      "es": "Con <code>--skeleton input</code> los corredores son los que vienen en la entrada: aquí, el vínculo inmediato oficial de cada municipio. La figura pasa a ser la de la jerarquía, en estrella; los troncos compartidos solo aparecen con el esqueleto podado del ejemplo anterior.",
-      "fr": "Avec <code>--skeleton input</code>, les corridors sont ceux donnés en entrée : ici, le lien immédiat officiel de chaque commune. La figure devient celle de la hiérarchie, en étoile ; les troncs partagés n’apparaissent qu’avec le squelette élagué de l’exemple précédent."
+      "pt": "Cada ligação leva como categoria o centro regional a que o município de origem pertence na hierarquia da REGIC (o vínculo imediato, seguido até o centro abaixo do Recife). Com categorias, os corredores viram linhas paralelas, uma cor por rede, como num mapa de metrô; <code>--pin</code> mantém cada lugar no seu ponto do mapa e dobra os trechos em 0°, 45° e 90°.",
+      "en": "Each link takes as its category the regional centre its origin belongs to in the REGIC hierarchy (the immediate link, followed up to the centre below Recife). With categories the corridors become parallel lines, one colour per network, as on a metro map; <code>--pin</code> keeps every place at its point of the map and bends the segments to 0°, 45° and 90°.",
+      "es": "Cada vínculo lleva como categoría el centro regional al que pertenece su municipio de origen en la jerarquía de la REGIC (el vínculo inmediato, seguido hasta el centro por debajo de Recife). Con categorías los corredores se vuelven líneas paralelas, un color por red, como en un plano de metro; <code>--pin</code> mantiene cada lugar en su punto del mapa y dobla los tramos a 0°, 45° y 90°.",
+      "fr": "Chaque lien prend pour catégorie le centre régional auquel sa commune d’origine appartient dans la hiérarchie de la REGIC (le lien immédiat, suivi jusqu’au centre situé sous Recife). Avec des catégories, les corridors deviennent des lignes parallèles, une couleur par réseau, comme sur un plan de métro ; <code>--pin</code> garde chaque lieu à son point de la carte et plie les tronçons à 0°, 45° et 90°."
     },
     "source": {
-      "pt": "Mesma fonte; esqueleto: vínculos imediatos da REGIC 2018.",
-      "en": "Same source; skeleton: the immediate links of REGIC 2018.",
-      "es": "La misma fuente; esqueleto: los vínculos inmediatos de la REGIC 2018.",
-      "fr": "Même source ; squelette : les liens immédiats de la REGIC 2018."
+      "pt": "Mesma fonte; redes: vínculos imediatos da REGIC 2018. Os nomes das linhas são os dos centros.",
+      "en": "Same source; networks: the immediate links of REGIC 2018. The lines are named after their centres (“Centros de outros estados”: centres in other states).",
+      "es": "La misma fuente; redes: los vínculos inmediatos de la REGIC 2018. Las líneas llevan el nombre de su centro («Centros de outros estados»: centros de otros estados).",
+      "fr": "Même source ; réseaux : les liens immédiats de la REGIC 2018. Les lignes portent le nom de leur centre (« Centros de outros estados » : centres d’autres États)."
     }
   }
 ]

@@ -40,7 +40,7 @@ cp "$pkg/wasm/milkflow.js" "$pkg/wasm/milkflow_bg.wasm" "$dist/pkg/wasm/"
 step "figures of 'How it works' (site/tools/figuras) and the synthetic city"
 "$bin/milkflow-site-figuras" "$dist"
 mv "$dist/cidade.json" "$dist/data/cidade.json"
-cp "$here/data/rmr_municipios.json" "$here/data/regic_pe.json" "$here/data/cidade_linhas.json" "$dist/data/"
+cp "$here/data/rmr_municipios.json" "$here/data/regic_pe.json" "$here/data/regic_pe_redes.json" "$here/data/cidade_linhas.json" "$dist/data/"
 "$bin/examples/etapas" "$dist/data/cidade.json"
 
 step "minimal example: Rust and JavaScript must write the same bytes"

@@ -42,8 +42,9 @@ jobs:
           py="$(sed -n 's/^version = "\(.*\)"/\1/p' crates/milk-py/Cargo.toml | head -1)"
           wasm="$(sed -n 's/^version = "\(.*\)"/\1/p' crates/milk-wasm/Cargo.toml | head -1)"
           npm="$(node -p 'require("./crates/milk-wasm/js/package.json").version')"
-          echo "tag $tag, milk-py $py, milk-wasm $wasm, package.json $npm"
-          test "$tag" = "$py" && test "$tag" = "$wasm" && test "$tag" = "$npm"
+          core="$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          echo "tag $tag, workspace (milkflow, milkflow-cli) $core, milk-py $py, milk-wasm $wasm, package.json $npm"
+          test "$tag" = "$py" && test "$tag" = "$wasm" && test "$tag" = "$npm" && test "$tag" = "$core"
 
   rust:
     name: cargo test and clippy (${{ matrix.os }})
@@ -248,6 +249,14 @@ jobs:
       # With a trusted publisher configured on npmjs.com no token is needed.
       # Otherwise, create the secret NPM_TOKEN (granular, publish rights on
       # `milkflow` only) and uncomment the env block.
-      - run: npm publish --access public --provenance npm/milkflow-*.tgz
+      # A version already on the registry (the first one, published by
+      # hand) is left alone.
+      - run: |
+          version="${GITHUB_REF_NAME#v}"
+          if npm view "milkflow@$version" version >/dev/null 2>&1; then
+            echo "milkflow@$version is already on npm: nothing to publish"
+          else
+            npm publish --access public --provenance npm/milkflow-*.tgz
+          fi
         # env:
         #   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

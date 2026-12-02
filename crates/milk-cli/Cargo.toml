@@ -8,11 +8,14 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 homepage.workspace = true
+readme = "../../README.md"
+keywords = ["flow-map", "origin-destination", "cartography", "svg", "cli"]
+categories = ["visualization", "science::geo", "command-line-utilities"]
 
 [[bin]]
 name = "milkflow"
 path = "src/main.rs"
 
 [dependencies]
-milkflow = { path = "../milk" }
+milkflow = { path = "../milk", version = "0.1.0" }
 serde_json.workspace = true

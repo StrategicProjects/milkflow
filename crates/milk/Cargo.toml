@@ -8,6 +8,9 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 homepage.workspace = true
+readme = "../../README.md"
+keywords = ["flow-map", "origin-destination", "cartography", "svg", "visualization"]
+categories = ["visualization", "science::geo"]
 
 [dependencies]
 serde.workspace = true

@@ -242,19 +242,25 @@ if (names.length > 1) names.forEach(n => {
     current = n;
     map.getSource('segments').setData(VIEWS[n].segments);
     map.getSource('places').setData(VIEWS[n].places);
+    drawKey(n);
     sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   };
   sw.appendChild(b);
 });
 const short = v => v >= 1e6 ? nf.format(v / 1e6) + ' mi' : v >= 1e3 ? nf.format(v / 1e3) + ' mil' : nf.format(v);
+// The key of the widths: each view has its own classes.
 const key = document.getElementById('key');
-BREAKS.forEach((c, i) => {
-  const line = document.createElement('i');
-  line.style.height = WIDTHS[Math.min(i, WIDTHS.length - 1)] + 'px';
-  const text = document.createElement('span');
-  text.textContent = short(c.min) + '–' + short(c.max);
-  key.append(line, text);
-});
+function drawKey(n) {
+  key.replaceChildren();
+  (VIEWS[n].classes || BREAKS).forEach((c, i) => {
+    const line = document.createElement('i');
+    line.style.height = WIDTHS[Math.min(i, WIDTHS.length - 1)] + 'px';
+    const text = document.createElement('span');
+    text.textContent = short(c.min) + '–' + short(c.max);
+    key.append(line, text);
+  });
+}
+drawKey(current);
 </script>
 </body>
 </html>
@@ -271,7 +277,8 @@ def main(argv):
         with open(path, encoding="utf-8") as f:
             spec = json.load(f)
         views[name] = view(spec)
-        breaks = spec["legend"]["width_classes"]
+        views[name]["classes"] = spec["legend"]["width_classes"]
+        breaks = breaks or spec["legend"]["width_classes"]
     esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")  # noqa: E731
     data = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")  # noqa: E731
     page = (
