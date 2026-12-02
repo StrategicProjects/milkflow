@@ -124,12 +124,18 @@ async function run(browser) {
         await page.close();
       }
     }
-    // The root page redirects to Portuguese.
-    const page = await ctx.newPage();
-    watch(page, `index.html @${size.name}`, local);
-    await page.goto(`file://${dist}/index.html`);
-    await page.waitForURL(/pt\/index\.html$/, { timeout: 5000 }).catch(() => note("index.html", "no redirect to pt/"));
-    await page.close();
+    // The root page opens in the reader's language, English when the
+    // site does not have it.
+    for (const [locale, to] of [["pt-BR", "pt"], ["en-US", "en"], ["es-MX", "es"], ["fr-FR", "fr"], ["de-DE", "en"]]) {
+      const lctx = await ctx.browser().newContext({ locale, viewport: size });
+      const page = await lctx.newPage();
+      watch(page, `index.html @${size.name}`, local);
+      await page.goto(`file://${dist}/index.html`);
+      await page
+        .waitForURL(new RegExp(`${to}/index\\.html$`), { timeout: 5000 })
+        .catch(() => note("index.html", `${locale}: no redirect to ${to}/`));
+      await lctx.close();
+    }
     await ctx.close();
   }
 
