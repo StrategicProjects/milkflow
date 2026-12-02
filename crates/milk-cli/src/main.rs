@@ -9,14 +9,14 @@
 //!                 [--stroke solid|rails] [--opacity X]
 //!                 [--tikz [picture|standalone]] [--tikz-width CM] [--tikz-font PT]
 //!                 [--palette red|blue|green|amber|purple|graphite]
-//!                 [--direction-colours] [--corners round|mitre|smooth]
+//!                 [--direction-colours] [--corners round|mitre|smooth|bevel]
 //!                 [--corner-radius PX] [--place-shape circle|square]
 //!                 [--rail-width PX] [--rail-gap PX] [--max-rails N]
 //!                 [--lines auto|off] [--max-categories N]
 //!                 [--filter top_k|dominant|disparity|largest|share|threshold]
 //!                 [--alpha A] [--n N] [--share S] [--min V]
 //!                 [--sector-slack N] [--fallback-slack N] [--spacing X]
-//!                 [--bridge-cap X] [--pin]
+//!                 [--bridge-cap X] [--pin] [--ortho]
 //!                 [--line-width fixed|flow] [--line-colours "#RGB,#RRGGBB,..."]
 //!                 [--lang pt|en|es|fr]
 //! ```
@@ -30,7 +30,10 @@
 //! (`SchematicOptions`, the ranges there). `--pin` (implies `--schematic`)
 //! keeps every place at its geographic position and only bends the segments
 //! to 0°, 45° and 90°, over the boundary: closer to the map, without the
-//! guarantees of the grid layout.
+//! guarantees of the grid layout. `--ortho` (implies `--pin`) bends them to
+//! horizontal and vertical pieces alone. With `--corners smooth` the bends
+//! are arcs of `--corner-radius`; with `--corners bevel` they are cut by a
+//! straight piece that starts `--corner-radius` before the bend.
 //!
 //! `--lines auto` (the default) draws one line per category when the flows
 //! have a `category`, at most `--max-categories` of them (default 8).
@@ -299,6 +302,7 @@ fn parse() -> Result<Args, Error> {
                     "round" => svg::Corners::Round,
                     "mitre" => svg::Corners::Mitre,
                     "smooth" => svg::Corners::Smooth,
+                    "bevel" => svg::Corners::Bevel,
                     _ => return Err(bad("--corners")),
                 }
             }
@@ -394,6 +398,12 @@ fn parse() -> Result<Args, Error> {
                     _ => s.bridge_cap = v.parse().map_err(|_| bad(&arg))?,
                 }
             }
+            "--ortho" => {
+                a.schematic = true;
+                let s = a.schematic_options.get_or_insert_with(Default::default);
+                s.pin = true;
+                s.orthogonal = true;
+            }
             "--pin" => {
                 a.schematic = true;
                 a.schematic_options.get_or_insert_with(Default::default).pin = true;
@@ -460,8 +470,11 @@ fn parse() -> Result<Args, Error> {
     if a.direction_colours && a.directions != svg::Directions::Split {
         return Err(Error("--direction-colours needs --directions split".into()));
     }
-    if a.corner_radius.is_some() && a.corners != svg::Corners::Smooth {
-        return Err(Error("--corner-radius needs --corners smooth".into()));
+    if a.corner_radius.is_some() && !matches!(a.corners, svg::Corners::Smooth | svg::Corners::Bevel)
+    {
+        return Err(Error(
+            "--corner-radius needs --corners smooth or bevel".into(),
+        ));
     }
     if (a.rail_width.is_some() || a.rail_gap.is_some() || a.max_rails.is_some())
         && a.stroke != svg::Stroke::Rails

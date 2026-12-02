@@ -168,6 +168,11 @@ fig fixo rmr-fixo esq "RMR, posições fixas" $RMR --pin --corners smooth --corn
 fig fixo cidade-fixo esq "Cidade inventada, posições fixas" $CIDADE --pin --corners smooth --corner-radius 14
 fig fixo linhas-fixo esq "Linhas, posições fixas" $LINHAS --pin
 fig fixo regic-fixo-escuro esq "REGIC PE, posições fixas, escuro, trilhos" $REGIC --pin --corners smooth --corner-radius 14 --theme dark --stroke rails --palette amber
+fig fixo regic-orto esq "REGIC PE, só horizontais e verticais, cantos em arco (raio 10)" $REGIC --ortho --corners smooth --corner-radius 10
+fig fixo regic-orto-chanfro esq "REGIC PE, só horizontais e verticais, cantos chanfrados (8 px)" $REGIC --ortho --corners bevel --corner-radius 8
+fig fixo regic-orto-reto esq "REGIC PE, só horizontais e verticais, cantos vivos" $REGIC --ortho --corners mitre
+fig fixo rmr-orto esq "RMR, só horizontais e verticais" $RMR --ortho --corners smooth --corner-radius 10
+fig fixo regic-fixo-chanfro esq "REGIC PE, posições fixas, cantos chanfrados" $REGIC --pin --corners bevel --corner-radius 8
 
 if [ -f "$ZONAS" ]; then
   section zonas "Origem e destino por zona (RMR)" "A matriz por zona da Região Metropolitana do Recife: as 732 zonas uma a uma e agrupadas nas 133 macrozonas (--group), nos três modos."

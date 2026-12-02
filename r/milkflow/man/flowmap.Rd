@@ -107,7 +107,9 @@ times the 90th percentile of the lengths; 0 never, or 1 to 100, default
 \code{w_displacement} (0 to 1000; defaults 0.5, 3, 4, 1); and \code{pin}
 (\code{TRUE} keeps every node at its geographic position and only bends the
 segments to 0, 45 and 90 degrees, over the boundary: closer to the map,
-without the guarantees of the grid layout; default \code{FALSE}).}
+without the guarantees of the grid layout; default \code{FALSE}) and
+\code{orthogonal} (with \code{pin = TRUE}: horizontal and vertical pieces alone,
+no diagonals; default \code{FALSE}).}
 
 \item{tikz}{Also write the figures as TikZ pictures (a bare
 \code{tikzpicture}, for a LaTeX document that loads \code{tikz}), in \verb{$tikz} and
@@ -350,8 +352,8 @@ direction (towards / away from the main place) instead of the accent
 number of rails (8, at least 1);}
 \item{\code{corners}}{\code{"round"} (default), \code{"mitre"} (mitred joins, square
 junctions) or \code{"smooth"} (the bends inside a segment's path become
-arcs);}
-\item{\code{corner_radius}}{radius of the bends with \code{corners = "smooth"}
+arcs) or \code{"bevel"} (the bends are cut by a straight piece);}
+\item{\code{corner_radius}}{radius of the bends with \code{corners = "smooth"}, size of the cut with \code{"bevel"}
 (default 12, at least 0);}
 \item{\code{place_shape}}{symbol of a place: \code{"circle"} (default) or
 \code{"square"};}

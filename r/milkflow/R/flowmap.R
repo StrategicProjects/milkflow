@@ -172,8 +172,8 @@
 #'     number of rails (8, at least 1);}
 #'   \item{`corners`}{`"round"` (default), `"mitre"` (mitred joins, square
 #'     junctions) or `"smooth"` (the bends inside a segment's path become
-#'     arcs);}
-#'   \item{`corner_radius`}{radius of the bends with `corners = "smooth"`
+#'     arcs) or `"bevel"` (the bends are cut by a straight piece);}
+#'   \item{`corner_radius`}{radius of the bends with `corners = "smooth"`, size of the cut with `"bevel"`
 #'     (default 12, at least 0);}
 #'   \item{`place_shape`}{symbol of a place: `"circle"` (default) or
 #'     `"square"`;}
@@ -270,7 +270,9 @@
 #'   `w_displacement` (0 to 1000; defaults 0.5, 3, 4, 1); and `pin`
 #'   (`TRUE` keeps every node at its geographic position and only bends the
 #'   segments to 0, 45 and 90 degrees, over the boundary: closer to the map,
-#'   without the guarantees of the grid layout; default `FALSE`).
+#'   without the guarantees of the grid layout; default `FALSE`) and
+#'   `orthogonal` (with `pin = TRUE`: horizontal and vertical pieces alone,
+#'   no diagonals; default `FALSE`).
 #' @param tikz Also write the figures as TikZ pictures (a bare
 #'   `tikzpicture`, for a LaTeX document that loads `tikz`), in `$tikz` and
 #'   `$schematic_tikz`; see [write_tikz()].

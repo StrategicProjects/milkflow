@@ -112,7 +112,7 @@ async function start() {
     if (param) $("pg-param-label").textContent = param[0];
     const split = $("pg-directions").value === "split";
     $("pg-dircol").disabled = !split;
-    $("pg-radius").disabled = $("pg-corners").value !== "smooth";
+    $("pg-radius").disabled = !["smooth", "bevel"].includes($("pg-corners").value);
     const g = $("pg-group").value;
     const o = {
       group: g === "" ? false : g === "true" ? true : g,
@@ -147,7 +147,7 @@ async function start() {
     };
     if ($("pg-palette").value) st.palette = $("pg-palette").value;
     if (split && $("pg-dircol").checked) st.direction_colours = true;
-    if (st.corners === "smooth") st.corner_radius = Math.max(0, Number($("pg-radius").value) || 0);
+    if (st.corners === "smooth" || st.corners === "bevel") st.corner_radius = Math.max(0, Number($("pg-radius").value) || 0);
     o.style = st;
     const notes = [];
     if (split && st.stroke === "rails")

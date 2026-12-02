@@ -109,7 +109,7 @@ export interface Style {
   /** With split directions: one colour per direction (towards the main place, or not). Default `false`. */
   direction_colours?: boolean;
   /** Corners of the strokes. Default "round". */
-  corners?: "round" | "mitre" | "smooth";
+  corners?: "round" | "mitre" | "smooth" | "bevel";
   /** Radius of the smooth bends, px, at least 0. Default 12. */
   corner_radius?: number;
   /** The symbol of a place: circle, or rounded square of the same area. Default "circle". */
@@ -179,6 +179,11 @@ export interface SchematicOptions {
    * Default false.
    */
   pin?: boolean;
+  /**
+   * With `pin`: bend the segments to horizontal and vertical pieces alone
+   * (no diagonals). Refused without `pin`. Default false.
+   */
+  orthogonal?: boolean;
 }
 
 export interface Options {

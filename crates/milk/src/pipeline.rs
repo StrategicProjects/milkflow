@@ -389,7 +389,7 @@ pub fn run(input: &Input, opts: &Options) -> Result<Run, Error> {
     let schematic_options = opts.schematic_options.clone().unwrap_or_default();
     let schematic = opts.schematic.then(|| {
         let drawn = if schematic_options.pin {
-            schematize::pinned(&spec)
+            schematize::pinned(&spec, schematic_options.orthogonal)
         } else {
             schematize::schematize(&spec, &turns, &schematic_options)
         };

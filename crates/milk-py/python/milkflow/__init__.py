@@ -417,7 +417,9 @@ def flowmap(
         ``w_length``, ``w_bend``, ``w_bend_flow``, ``w_displacement`` (0 to
         1000), and ``pin`` (bool, default False: keep every node at its
         geographic position and only bend the segments to 0°, 45° and 90°,
-        over the boundary; the other keys are then not used). Unknown keys
+        over the boundary; the other keys are then not used) and
+        ``orthogonal`` (bool, with ``pin``: horizontal and vertical pieces
+        alone, no diagonals). Unknown keys
         and values out of range are refused.
     html : bool
         Also write the interactive page (``Result.html``).
@@ -441,7 +443,7 @@ def flowmap(
         ``stroke`` (``"solid"``, ``"rails"``), ``palette`` (``"red"``,
         ``"blue"``, ``"green"``, ``"amber"``, ``"purple"``,
         ``"graphite"``), ``direction_colours`` (bool, with split
-        directions), ``corners`` (``"round"``, ``"mitre"``, ``"smooth"``),
+        directions), ``corners`` (``"round"``, ``"mitre"``, ``"smooth"``, ``"bevel"``),
         ``corner_radius`` (px, >= 0), ``place_shape`` (``"circle"``,
         ``"square"``), ``rail_width`` (px, > 0), ``rail_gap`` (px, >= 0),
         ``max_rails`` (>= 1), ``lines`` (``"auto"``: draw one line per

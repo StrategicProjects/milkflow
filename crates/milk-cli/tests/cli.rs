@@ -382,11 +382,11 @@ fn style_options() {
         ),
         (
             &["--corner-radius", "8"][..],
-            "--corner-radius needs --corners smooth",
+            "--corner-radius needs --corners smooth or bevel",
         ),
         (
             &["--corners", "mitre", "--corner-radius", "8"][..],
-            "--corner-radius needs --corners smooth",
+            "--corner-radius needs --corners smooth or bevel",
         ),
         (&["--rail-width", "2"][..], "need --stroke rails"),
         (&["--rail-gap", "2"][..], "need --stroke rails"),

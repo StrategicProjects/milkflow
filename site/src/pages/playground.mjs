@@ -116,8 +116,8 @@ ${c.code("python3 -m http.server 8765")}
 <div><label for="pg-directions">${t("Sentidos", "Directions", "Sentidos", "Sens")}</label>
 <select id="pg-directions"><option value="sum">sum</option><option value="split">split</option></select></div>
 <div><label for="pg-corners">${t("Cantos", "Corners", "Esquinas", "Angles")}</label>
-<select id="pg-corners"><option value="round">round</option><option value="mitre">mitre</option><option value="smooth">smooth</option></select></div>
-<div><label for="pg-radius">${t("Raio (smooth), px", "Radius (smooth), px", "Radio (smooth), px", "Rayon (smooth), px")}</label>
+<select id="pg-corners"><option value="round">round</option><option value="mitre">mitre</option><option value="smooth">smooth</option><option value="bevel">bevel</option></select></div>
+<div><label for="pg-radius">${t("Raio (smooth, bevel), px", "Radius (smooth, bevel), px", "Radio (smooth, bevel), px", "Rayon (smooth, bevel), px")}</label>
 <input type="number" id="pg-radius" min="0" max="80" step="2" value="12" disabled></div>
 <div><label for="pg-shape">${t("Lugares", "Places", "Lugares", "Lieux")}</label>
 <select id="pg-shape"><option value="circle">circle</option><option value="square">square</option></select></div>

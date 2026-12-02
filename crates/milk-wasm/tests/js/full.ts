@@ -49,6 +49,7 @@ export const FULL_SCHEMATIC = {
   w_bend_flow: 4,
   w_displacement: 1,
   pin: false,
+  orthogonal: false,
 } satisfies Required<SchematicOptions>;
 
 export const FULL_OPTIONS = {

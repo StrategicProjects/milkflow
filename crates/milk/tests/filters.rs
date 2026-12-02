@@ -490,6 +490,44 @@ fn new_outputs_and_options() {
 
 /// The pinned layout: nodes where they are, the boundary kept, every piece
 /// along one of the eight directions unless the segment is drawn straight.
+/// With `orthogonal`, a pinned layout has horizontal and vertical pieces
+/// alone, and bevelled corners keep the ends of every path.
+#[test]
+fn orthogonal_pinned_layout_has_no_diagonal() {
+    let input = r#"{"nodes":[{"id":"a","x":0,"y":0},{"id":"b","x":10,"y":3},{"id":"c","x":4,"y":9},{"id":"d","x":12,"y":12},{"id":"e","x":-3,"y":7}],
+        "flows":[{"origin":"a","destination":"b","value":5},{"origin":"b","destination":"c","value":4},{"origin":"c","destination":"d","value":3},
+                 {"origin":"a","destination":"e","value":2},{"origin":"e","destination":"c","value":2},{"origin":"a","destination":"d","value":1}]}"#;
+    for corners in ["round", "smooth", "bevel"] {
+        let opts = format!(
+            r#"{{"schematic":true,"k":0,"schematic_options":{{"pin":true,"orthogonal":true}},"style":{{"corners":"{corners}"}}}}"#
+        );
+        let v = json(&pipeline::run_json(input, &opts).unwrap());
+        assert!(v["schematic_svg"].is_string(), "{}", v["schematic_error"]);
+        let pin = &v["schematic_spec"];
+        assert_eq!(pin["meta"]["params"]["schematic"]["orthogonal"], true);
+        let mut pieces = 0;
+        for s in pin["segments"].as_array().unwrap() {
+            let path: Vec<[f64; 2]> = s["path"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|p| [p[0].as_f64().unwrap(), p[1].as_f64().unwrap()])
+                .collect();
+            for w in path.windows(2) {
+                let (dx, dy) = ((w[1][0] - w[0][0]).abs(), (w[1][1] - w[0][1]).abs());
+                assert!(dx.min(dy) <= 1e-9 * dx.max(dy), "{w:?}");
+                pieces += 1;
+            }
+        }
+        assert!(pieces > 6);
+    }
+    let err = pipeline::run_json(
+        input,
+        r#"{"schematic":true,"schematic_options":{"orthogonal":true}}"#,
+    );
+    assert!(err.is_err() || json(&err.unwrap())["schematic_error"].is_string());
+}
+
 #[test]
 fn pinned_layout_keeps_the_places_and_bends_the_segments() {
     let input = r#"{"nodes":[{"id":"a","x":0,"y":0},{"id":"b","x":10,"y":3},{"id":"c","x":4,"y":9},{"id":"d","x":12,"y":12},{"id":"e","x":-3,"y":7}],

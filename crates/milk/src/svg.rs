@@ -841,6 +841,10 @@ pub enum Corners {
     /// The bends of a path become circular arcs of `corner_radius`; round
     /// joins and caps.
     Smooth,
+    /// The bends of a path are cut by a straight piece that starts
+    /// `corner_radius` before the bend and ends as far after it; round
+    /// joins and caps.
+    Bevel,
 }
 
 /// The symbol of a place.
@@ -2518,6 +2522,11 @@ impl<'a> Scene<'a> {
                 .paths
                 .iter()
                 .map(|p| smooth(p, sane_or(radius, 0.0, 12.0)))
+                .collect(),
+            Corners::Bevel => scene
+                .paths
+                .iter()
+                .map(|p| bevel(p, sane_or(radius, 0.0, 12.0)))
                 .collect(),
             _ => scene.paths.clone(),
         };
@@ -4710,6 +4719,31 @@ fn smooth(pts: &[Xy], radius: f64) -> Vec<Xy> {
         let centre = (a.0 + n.0 * r, a.1 + n.1 * r);
         out.push(a);
         arc(centre, r, a, b, 0, &mut out);
+    }
+    out.push(p[p.len() - 1]);
+    distinct(&out)
+}
+
+/// A polyline with every interior bend cut by a straight piece from
+/// `size` before the vertex to `size` after it; `size` is limited to half
+/// of each adjacent piece (so two cuts never overlap). The ends stay
+/// where they are.
+fn bevel(pts: &[Xy], size: f64) -> Vec<Xy> {
+    let p = distinct(pts);
+    if p.len() < 3 || size <= 0.0 || !size.is_finite() {
+        return p;
+    }
+    let mut out = vec![p[0]];
+    for i in 1..p.len() - 1 {
+        let (u, l0) = unit_vec(p[i - 1], p[i]);
+        let (v, l1) = unit_vec(p[i], p[i + 1]);
+        let t = size.min(l0 / 2.0).min(l1 / 2.0);
+        if (u.0 * v.1 - u.1 * v.0).abs() < 1e-9 || t < 0.05 {
+            out.push(p[i]);
+            continue;
+        }
+        out.push((p[i].0 - u.0 * t, p[i].1 - u.1 * t));
+        out.push((p[i].0 + v.0 * t, p[i].1 + v.1 * t));
     }
     out.push(p[p.len() - 1]);
     distinct(&out)

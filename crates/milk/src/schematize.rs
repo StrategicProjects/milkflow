@@ -247,6 +247,7 @@ const OPEN_ROUNDS: usize = 40;
 /// | `spread` | 0 to 1 | 0 |
 /// | `w_length`, `w_bend`, `w_bend_flow`, `w_displacement` | 0 to 1000 | 0.5, 3, 4, 1 |
 /// | `pin` | `true` or `false` | `false` |
+/// | `orthogonal` | `true` or `false` (needs `pin`) | `false` |
 ///
 /// The other fields are tuning of the search, not part of the contract.
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -339,8 +340,11 @@ pub struct SchematicOptions {
     /// Keep every node at its geographic position and only bend the
     /// segments to 0°, 45° and 90° ([`pinned`]): the figure keeps the shape
     /// of the map (and its boundary) at the price of the guarantees of the
-    /// grid layout. The other options are then not used.
+    /// grid layout. The other options (but `orthogonal`) are then not used.
     pub pin: bool,
+    /// With `pin`: bend the segments to horizontal and vertical pieces
+    /// alone (no diagonals).
+    pub orthogonal: bool,
 }
 
 impl Default for SchematicOptions {
@@ -377,6 +381,7 @@ impl Default for SchematicOptions {
             tolerance: 1e-6,
             contract_chains: true,
             pin: false,
+            orthogonal: false,
         }
     }
 }
@@ -412,6 +417,9 @@ impl SchematicOptions {
             if !within(w, 0.0, 1000.0) {
                 return bad(&format!("{name} (0 to 1000)"));
             }
+        }
+        if self.orthogonal && !self.pin {
+            return Err(Error("schematic option `orthogonal` needs `pin`".into()));
         }
         if !(self.cells_per_node >= 1.0 && self.cells_per_node.is_finite()) || self.radius < 1 {
             return Err(Error("schematic: invalid options".into()));
@@ -3103,12 +3111,14 @@ const PIN_STRAIGHT: f64 = 0.08;
 /// direction. A few passes follow where each segment, and each pair of
 /// segments of a node, may change shape given the others (two segments
 /// that leave a node side by side may have to swap their ports together).
+/// With `orthogonal`, the pieces are horizontal and vertical alone: one of
+/// each, in either order, or one of them split in two around the other.
 /// Unlike [`schematize`], nothing is guaranteed: two segments may leave a
 /// node in the same direction, cross, or pass by a node. What could not be
 /// avoided is counted in a warning of the result. Nearly octilinear
 /// segments are drawn straight (within [`PIN_STRAIGHT`]), so the drawing is
 /// octilinear only up to that tolerance. Only `+ − × ÷` and comparisons.
-pub fn pinned(spec: &FlowSpec) -> Result<FlowSpec, Error> {
+pub fn pinned(spec: &FlowSpec, orthogonal: bool) -> Result<FlowSpec, Error> {
     let n = spec.nodes.len();
     for (k, s) in spec.segments.iter().enumerate() {
         if s.a as usize >= n || s.b as usize >= n || s.a == s.b {
@@ -3154,21 +3164,35 @@ pub fn pinned(spec: &FlowSpec) -> Result<FlowSpec, Error> {
     let shapes: Vec<Vec<PinShape>> = spec
         .segments
         .iter()
-        .map(|s| pin_shapes(geo[s.a as usize], geo[s.b as usize]))
+        .map(|s| pin_shapes(geo[s.a as usize], geo[s.b as usize], orthogonal))
         .collect();
     if let Some(k) = shapes.iter().position(Vec::is_empty) {
         return Err(Error(format!(
             "schematic: segment {k} joins two nodes at the same position"
         )));
     }
-    // Whether the port nearest to the straight direction is a diagonal.
-    let diagonal: Vec<bool> = spec
+    // The port at `a` nearest to the straight direction of each segment.
+    let nearest: Vec<u8> = spec
         .segments
         .iter()
         .map(|s| {
             let (p, q) = (geo[s.a as usize], geo[s.b as usize]);
-            let (ax, ay) = ((q[0] - p[0]).abs(), (q[1] - p[1]).abs());
-            ax.min(ay) > (2f64.sqrt() - 1.0) * ax.max(ay)
+            let (dx, dy) = (q[0] - p[0], q[1] - p[1]);
+            let (ax, ay) = (dx.abs(), dy.abs());
+            if !orthogonal && ax.min(ay) > (2f64.sqrt() - 1.0) * ax.max(ay) {
+                match (dx >= 0.0, dy >= 0.0) {
+                    (true, true) => 1,
+                    (false, true) => 3,
+                    (false, false) => 5,
+                    (true, false) => 7,
+                }
+            } else if ax >= ay {
+                if dx > 0.0 { 0 } else { 4 }
+            } else if dy > 0.0 {
+                2
+            } else {
+                6
+            }
         })
         .collect();
     // Other nodes close to each shape: it does not depend on the others.
@@ -3206,8 +3230,7 @@ pub fn pinned(spec: &FlowSpec) -> Result<FlowSpec, Error> {
             .filter(|&j| j != k)
             .filter(|&j| chosen[j].is_some_and(|d| crosses(path, &shapes[j][d].0)))
             .count() as u32;
-        let away =
-            u32::from((pa % 2 == 1) != diagonal[k]) + u32::from((pb % 2 == 1) != diagonal[k]);
+        let away = u32::from(*pa != nearest[k]) + u32::from(*pb != (nearest[k] + 4) % 8);
         (ports, cross, near[k][c], path.len(), away)
     };
     let mut used = vec![[0u32; 8]; n];
@@ -3310,7 +3333,8 @@ pub fn pinned(spec: &FlowSpec) -> Result<FlowSpec, Error> {
         params.insert(
             "schematic".into(),
             serde_json::json!({
-                "method": "pinned octilinear segments",
+                "method": if orthogonal { "pinned orthogonal segments" } else { "pinned octilinear segments" },
+                "orthogonal": orthogonal,
                 "pin": true,
                 "straight_tolerance": PIN_STRAIGHT,
                 "shared_ports": shared,
@@ -3332,7 +3356,7 @@ type PinShape = (Vec<[f64; 2]>, u8, u8);
 
 /// The shapes a pinned segment from `p` to `q` may take, each with its
 /// port at `p` and at `q` (directions `0..8`, counter-clockwise from +x).
-fn pin_shapes(p: [f64; 2], q: [f64; 2]) -> Vec<PinShape> {
+fn pin_shapes(p: [f64; 2], q: [f64; 2], orthogonal: bool) -> Vec<PinShape> {
     let (dx, dy) = (q[0] - p[0], q[1] - p[1]);
     let (ax, ay) = (dx.abs(), dy.abs());
     let big = ax.max(ay);
@@ -3361,6 +3385,28 @@ fn pin_shapes(p: [f64; 2], q: [f64; 2]) -> Vec<PinShape> {
     if m <= PIN_STRAIGHT * big {
         return vec![(vec![p, q], axis, back(axis))];
     }
+    let add = |u: [f64; 2], v: [f64; 2]| [u[0] + v[0], u[1] + v[1]];
+    let half = |v: [f64; 2]| [v[0] / 2.0, v[1] / 2.0];
+    if orthogonal {
+        // The horizontal piece and the vertical one, in either order, or
+        // one of them split in two around the other.
+        let (h, v) = ([dx, 0.0], [0.0, dy]);
+        let (hd, vd): (u8, u8) = (if dx > 0.0 { 0 } else { 4 }, if dy > 0.0 { 2 } else { 6 });
+        return vec![
+            (vec![p, add(p, h), q], hd, back(vd)),
+            (vec![p, add(p, v), q], vd, back(hd)),
+            (
+                vec![p, add(p, half(h)), add(add(p, half(h)), v), q],
+                hd,
+                back(hd),
+            ),
+            (
+                vec![p, add(p, half(v)), add(add(p, half(v)), h), q],
+                vd,
+                back(vd),
+            ),
+        ];
+    }
     if big - m <= PIN_STRAIGHT * big {
         return vec![(vec![p, q], diag, back(diag))];
     }
@@ -3371,8 +3417,6 @@ fn pin_shapes(p: [f64; 2], q: [f64; 2]) -> Vec<PinShape> {
     } else {
         [0.0, sy * (ay - m)]
     };
-    let add = |u: [f64; 2], v: [f64; 2]| [u[0] + v[0], u[1] + v[1]];
-    let half = |v: [f64; 2]| [v[0] / 2.0, v[1] / 2.0];
     vec![
         (vec![p, add(p, d), q], diag, back(axis)),
         (vec![p, add(p, s), q], axis, back(diag)),
