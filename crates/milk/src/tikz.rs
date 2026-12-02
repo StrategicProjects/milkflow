@@ -516,7 +516,7 @@ impl Figure<'_, '_> {
                     .legend
                     .width_classes
                     .iter()
-                    .map(|c| sc.faded(sc.stroke_colour(), c.class)),
+                    .map(|c| sc.class_colour(sc.stroke_colour(), c.class)),
             );
             let mut k = 0;
             for colour in faded {
@@ -1009,7 +1009,7 @@ impl Figure<'_, '_> {
                 }
                 Key::Class { class, width, .. } => {
                     let stroke = if st.fade > 0.0 {
-                        col(&sc.faded(sc.stroke_colour(), *class))
+                        col(&sc.class_colour(sc.stroke_colour(), *class))
                     } else {
                         stroke.clone()
                     };

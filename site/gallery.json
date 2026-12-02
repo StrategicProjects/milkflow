@@ -256,7 +256,7 @@
       "--corner-radius",
       "8",
       "--fade",
-      "0.6"
+      "0.85"
     ],
     "show": [
       "esquematico"
@@ -268,10 +268,10 @@
       "fr": "Coins biseautés et estompage selon le volume"
     },
     "text": {
-      "pt": "O mesmo traçado com <code>--corners bevel</code>: cada dobra é cortada por um pedaço reto que começa <code>--corner-radius</code> antes dela. Com <code>--fade 0.6</code> os trechos mais finos clareiam em direção ao papel e os troncos se destacam.",
-      "en": "The same layout with <code>--corners bevel</code>: each bend is cut by a straight piece that starts <code>--corner-radius</code> before it. With <code>--fade 0.6</code> the thinner segments fade towards the paper and the trunks stand out.",
-      "es": "El mismo trazado con <code>--corners bevel</code>: cada quiebre se corta con un trozo recto que empieza <code>--corner-radius</code> antes. Con <code>--fade 0.6</code> los tramos más finos se aclaran hacia el papel y los troncos destacan.",
-      "fr": "Le même tracé avec <code>--corners bevel</code> : chaque coude est coupé par un morceau droit qui commence <code>--corner-radius</code> avant lui. Avec <code>--fade 0.6</code>, les tronçons les plus fins s’éclaircissent vers le papier et les troncs ressortent."
+      "pt": "O mesmo traçado com <code>--corners bevel</code>: cada dobra é cortada por um pedaço reto que começa <code>--corner-radius</code> antes dela. Com <code>--fade 0.85</code> cada trecho clareia em direção ao papel conforme o seu volume e os troncos se destacam.",
+      "en": "The same layout with <code>--corners bevel</code>: each bend is cut by a straight piece that starts <code>--corner-radius</code> before it. With <code>--fade 0.85</code> each segment fades towards the paper by its volume and the trunks stand out.",
+      "es": "El mismo trazado con <code>--corners bevel</code>: cada quiebre se corta con un trozo recto que empieza <code>--corner-radius</code> antes. Con <code>--fade 0.85</code> cada tramo se aclara hacia el papel según su volumen y los troncos destacan.",
+      "fr": "Le même tracé avec <code>--corners bevel</code> : chaque coude est coupé par un morceau droit qui commence <code>--corner-radius</code> avant lui. Avec <code>--fade 0.85</code>, chaque tronçon s’éclaircit vers le papier selon son volume et les troncs ressortent."
     },
     "source": {
       "pt": "Mesma fonte.",

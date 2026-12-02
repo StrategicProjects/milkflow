@@ -175,8 +175,8 @@
 #'     arcs) or `"bevel"` (the bends are cut by a straight piece);}
 #'   \item{`corner_radius`}{radius of the bends with `corners = "smooth"`, size of the cut with `"bevel"`
 #'     (default 12, at least 0);}
-#'   \item{`fade`}{how far the thinnest width class fades towards the paper,
-#'     0 to 0.9 (default 0); the widest keeps its colour;}
+#'   \item{`fade`}{fading by volume, 0 to 0.9 (default 0): the segments
+#'     fade towards the paper, the largest not at all;}
 #'   \item{`place_shape`}{symbol of a place: `"circle"` (default) or
 #'     `"square"`;}
 #'   \item{`class_widths`}{stroke width of each width class, thinnest first

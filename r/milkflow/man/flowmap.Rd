@@ -355,8 +355,8 @@ junctions) or \code{"smooth"} (the bends inside a segment's path become
 arcs) or \code{"bevel"} (the bends are cut by a straight piece);}
 \item{\code{corner_radius}}{radius of the bends with \code{corners = "smooth"}, size of the cut with \code{"bevel"}
 (default 12, at least 0);}
-\item{\code{fade}}{how far the thinnest width class fades towards the paper,
-0 to 0.9 (default 0); the widest keeps its colour;}
+\item{\code{fade}}{fading by volume, 0 to 0.9 (default 0): the segments
+fade towards the paper, the largest not at all;}
 \item{\code{place_shape}}{symbol of a place: \code{"circle"} (default) or
 \code{"square"};}
 \item{\code{class_widths}}{stroke width of each width class, thinnest first

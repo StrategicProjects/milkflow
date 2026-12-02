@@ -641,10 +641,11 @@ pub struct Style {
     /// limited by the pieces next to each bend. At least 0.
     #[serde(deserialize_with = "non_negative")]
     pub corner_radius: f64,
-    /// How much the thinnest width class fades towards the paper (the halo
-    /// colour), 0 to 0.9; the widest class keeps its colour and the classes
-    /// between are spaced evenly. The colours are mixed, not made
-    /// translucent, so crossings do not add up. 0: no fading. Ignored in
+    /// Fading by volume, 0 to 0.9: a segment fades towards the paper (the
+    /// halo colour) by `fade × (1 − (volume / largest)^¼)`, so the largest
+    /// keeps its colour and a negligible one fades by `fade`. The colours
+    /// are mixed, not made translucent, so crossings do not add up; the
+    /// legend shows each class at its top. 0: no fading. Ignored in
     /// the lines mode, where the colour is the category.
     #[serde(deserialize_with = "fade_range")]
     pub fade: f64,
@@ -2936,8 +2937,22 @@ impl<'a> Scene<'a> {
     /// Cut every segment that leaves `view` at its edge (see the chapter,
     /// "Framing on the boundary"): the longest part inside is kept, and
     /// each end cut at the edge becomes an [`Exit`], the band stopping
-    /// the length of the arrowhead short of it.
+    /// the length of the arrowhead short of it. Such an end is shortened
+    /// to a head and [`EXIT_STUB`] after the place where the path last
+    /// leaves the boundary: an arrow at the edge of the map, not a line
+    /// to the edge of the picture.
     fn cut_at_view(&mut self, view: Rect) {
+        let rings: Vec<Vec<Xy>> = self
+            .spec
+            .boundary
+            .iter()
+            .map(|ring| {
+                ring.iter()
+                    .filter(|p| finite(**p))
+                    .map(|p| self.frame.map(*p))
+                    .collect()
+            })
+            .collect();
         let mut exits = Vec::new();
         for k in 0..self.paths.len() {
             let p = &self.paths[k];
@@ -2947,7 +2962,7 @@ impl<'a> Scene<'a> {
             let best = clip_polyline(p, view)
                 .into_iter()
                 .max_by(|a, b| length(&a.0).total_cmp(&length(&b.0)));
-            let Some((pts, c0, c1)) = best else {
+            let Some((mut pts, c0, c1)) = best else {
                 self.paths[k] = Vec::new();
                 continue;
             };
@@ -2959,6 +2974,31 @@ impl<'a> Scene<'a> {
                 .fold(0.0, f64::max);
             let width = (extent + 4.0).max(EXIT_WIDTH);
             let head = EXIT_RATIO * width;
+            // An end cut at the edge of the view does not run all the way
+            // there: it stops a head and a little after the place where
+            // the path last leaves the boundary.
+            let stub = head + EXIT_STUB;
+            if c1 {
+                if let Some(d) = last_leaving(&pts, &rings) {
+                    let over = length(&pts) - d - stub;
+                    if over > 0.0 {
+                        pts = trim(&pts, 0.0, over);
+                    }
+                }
+            }
+            if c0 && pts.len() >= 2 {
+                let back: Vec<Xy> = pts.iter().rev().copied().collect();
+                if let Some(d) = last_leaving(&back, &rings) {
+                    let over = length(&pts) - d - stub;
+                    if over > 0.0 {
+                        pts = trim(&pts, over, 0.0);
+                    }
+                }
+            }
+            if pts.len() < 2 {
+                self.paths[k] = Vec::new();
+                continue;
+            }
             let toward = match lanes.as_slice() {
                 [l] if self.two_colours() => l.ab.map(|ab| self.toward(k, ab)),
                 _ => None,
@@ -3481,26 +3521,39 @@ impl<'a> Scene<'a> {
         self.style.direction_colours && self.style.directions == Directions::Split
     }
 
-    /// `colour` as a segment of width class `class` draws it: faded
-    /// towards the halo colour by `style.fade`, the more the thinner the
-    /// class (see [`Style::fade`]).
-    pub fn faded(&self, colour: &str, class: u8) -> String {
+    /// `colour` as a segment of total flow `volume` draws it: faded towards
+    /// the halo colour by `style.fade` times `1 − (volume / largest)^¼`
+    /// (the fourth root spreads volumes that span orders of magnitude;
+    /// two square roots, no logarithm, so every platform gets the same
+    /// bits). The largest segment keeps its colour (see [`Style::fade`]).
+    pub fn faded(&self, colour: &str, volume: f64) -> String {
         let fade = self.style.fade;
+        let largest = self
+            .spec
+            .segments
+            .iter()
+            .map(|g| g.flow_ab + g.flow_ba)
+            .filter(|v| v.is_finite())
+            .fold(0.0, f64::max);
+        // In the lines mode the colour is the category: it does not fade.
+        if self.lines || fade.is_nan() || fade <= 0.0 || largest <= 0.0 || volume.is_nan() {
+            return colour.to_string();
+        }
+        let share = (volume / largest).clamp(0.0, 1.0).sqrt().sqrt();
+        mix(colour, &self.pal.halo, fade.min(MAX_FADE) * (1.0 - share))
+    }
+
+    /// The colour of the sample of width class `class` in the legend:
+    /// that of a segment at the top of the class.
+    pub fn class_colour(&self, colour: &str, class: u8) -> String {
         let top = self
             .spec
             .legend
             .width_classes
             .iter()
-            .map(|c| c.class)
-            .chain(self.spec.segments.iter().map(|g| g.class))
-            .max()
-            .unwrap_or(0);
-        // In the lines mode the colour is the category: it does not fade.
-        if self.lines || fade.is_nan() || fade <= 0.0 || top == 0 || class >= top {
-            return colour.to_string();
-        }
-        let t = fade.min(MAX_FADE) * (1.0 - f64::from(class) / f64::from(top));
-        mix(colour, &self.pal.halo, t)
+            .find(|c| c.class == class)
+            .map_or(f64::INFINITY, |c| c.max);
+        self.faded(colour, top)
     }
 
     /// The colour of the arrowhead of an exit.
@@ -3510,21 +3563,24 @@ impl<'a> Scene<'a> {
             Some(false) => &self.pal.away,
             None => self.stroke_colour(),
         };
-        self.faded(base, self.spec.segments[e.segment].class)
+        let g = &self.spec.segments[e.segment];
+        self.faded(base, g.flow_ab + g.flow_ba)
     }
 
-    /// The colour of the junction dot of node `i`: that of its widest
+    /// The colour of the junction dot of node `i`: that of its largest
     /// incident segment.
     pub fn junction_colour(&self, i: usize) -> String {
-        let class = self
+        let volume = self
             .spec
             .segments
             .iter()
             .filter(|g| g.a as usize == i || g.b as usize == i)
-            .map(|g| g.class)
-            .max()
-            .unwrap_or(u8::MAX);
-        self.faded(self.stroke_colour(), class)
+            .map(|g| g.flow_ab + g.flow_ba)
+            .fold(
+                f64::INFINITY,
+                |m, v| if m.is_infinite() { v } else { m.max(v) },
+            );
+        self.faded(self.stroke_colour(), volume)
     }
 
     /// The colour of the strokes and of the class samples: the accent, or
@@ -3648,7 +3704,7 @@ impl<'a> Scene<'a> {
                 let mut strokes: Vec<BandStroke> = strokes;
                 if st.fade > 0.0 {
                     for l in &mut strokes {
-                        l.colour = self.faded(&l.colour, g.class);
+                        l.colour = self.faded(&l.colour, g.flow_ab + g.flow_ba);
                     }
                 }
                 Band {
@@ -4210,7 +4266,7 @@ impl<'a> Scene<'a> {
                 }
                 Key::Class { class, width, text } => {
                     let accent = if st.fade > 0.0 {
-                        esc(&self.faded(self.stroke_colour(), *class))
+                        esc(&self.class_colour(self.stroke_colour(), *class))
                     } else {
                         accent.clone()
                     };
@@ -5131,6 +5187,41 @@ fn arc(c: Xy, r: f64, a: Xy, b: Xy, depth: u32, out: &mut Vec<Xy>) {
     let m = (c.0 + r * mx / l, c.1 + r * my / l);
     arc(c, r, a, m, depth + 1, out);
     arc(c, r, m, b, depth + 1, out);
+}
+
+/// What is left of an exit after the place where it leaves the boundary,
+/// besides its head, px.
+const EXIT_STUB: f64 = 10.0;
+
+/// How far along `path` (px) it last crosses one of `rings` (closed);
+/// `None` when it never does.
+fn last_leaving(path: &[Xy], rings: &[Vec<Xy>]) -> Option<f64> {
+    let mut last = None;
+    let mut done = 0.0;
+    for w in path.windows(2) {
+        let (p, r) = (w[0], (w[1].0 - w[0].0, w[1].1 - w[0].1));
+        let len = (r.0 * r.0 + r.1 * r.1).sqrt();
+        for ring in rings {
+            for i in 0..ring.len() {
+                let (a, b) = (ring[i], ring[(i + 1) % ring.len()]);
+                let e = (b.0 - a.0, b.1 - a.1);
+                let det = r.0 * e.1 - r.1 * e.0;
+                if det == 0.0 {
+                    continue;
+                }
+                let t = ((a.0 - p.0) * e.1 - (a.1 - p.1) * e.0) / det;
+                let u = ((a.0 - p.0) * r.1 - (a.1 - p.1) * r.0) / det;
+                if (0.0..=1.0).contains(&t) && (0.0..=1.0).contains(&u) {
+                    let d = done + t * len;
+                    if last.is_none_or(|l| d > l) {
+                        last = Some(d);
+                    }
+                }
+            }
+        }
+        done += len;
+    }
+    last
 }
 
 /// The polyline without its first `t0` and last `t1` px; empty when that

@@ -63,8 +63,8 @@
 //! `--corner-radius` needs `--corners smooth`; `--rail-width`, `--rail-gap`
 //! and `--max-rails` need `--stroke rails`. `--rail-width` is positive,
 //! `--rail-gap` and `--corner-radius` not negative, `--max-rails` at least 1.
-//! `--fade X` (0 to 0.9) fades the thinner width classes towards the paper:
-//! the thinnest by `X`, the widest not at all.
+//! `--fade X` (0 to 0.9) fades the segments towards the paper by volume
+//! (`X × (1 − (volume / largest)^¼)`): the largest not at all.
 //!
 //! Writes, in `DIR` (default `out`):
 //!

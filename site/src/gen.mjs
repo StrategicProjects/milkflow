@@ -264,7 +264,18 @@ write(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=pt/index.html">
+<script>
+// The reader's language: the first of the browser's that the site has,
+// else English.
+(function () {
+  var have = ${JSON.stringify(LANGS)};
+  var want = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
+    .map(function (l) { return String(l).toLowerCase().split("-")[0]; });
+  var lang = want.filter(function (l) { return have.indexOf(l) >= 0; })[0] || "en";
+  location.replace(lang + "/index.html" + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=pt/index.html"></noscript>
 <title>milkflow</title>
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${l}/index.html">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="index.html">
