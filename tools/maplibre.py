@@ -73,10 +73,76 @@ def view(spec):
     to = lambda p: inverse_utm(p[0], p[1], zone, south)  # noqa: E731
     nodes = spec["nodes"]
     name = lambda i: nodes[i]["label"] or nodes[i]["id"]  # noqa: E731
+    # With a boundary, what leaves it is cut at the edge and ends in an
+    # arrow, as in the figures framed on the boundary; the places outside
+    # are not drawn.
+    outline = [ring for ring in spec.get("boundary", []) if len(ring) > 2]
+    span = [max(p[c] for ring in outline for p in ring) - min(p[c] for ring in outline for p in ring) for c in (0, 1)] if outline else [0, 0]
+    near = 0.001 * math.hypot(*span)
+
+    def inside(p):
+        """In the outline (even-odd), or within `near` of its edge."""
+        odd = False
+        for ring in outline:
+            for a, b in zip(ring, ring[1:] + ring[:1]):
+                if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]):
+                    odd = not odd
+                dx, dy = b[0] - a[0], b[1] - a[1]
+                t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+                if math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy) <= near:
+                    return True
+        return odd
+
+    def leave(path):
+        """`path`, from a place inside to one outside, up to where it last
+        leaves the outline; and the direction there."""
+        last = None
+        for i, (p, q) in enumerate(zip(path, path[1:])):
+            r = (q[0] - p[0], q[1] - p[1])
+            for ring in outline:
+                for a, b in zip(ring, ring[1:] + ring[:1]):
+                    e = (b[0] - a[0], b[1] - a[1])
+                    det = r[0] * e[1] - r[1] * e[0]
+                    if det == 0:
+                        continue
+                    t = ((a[0] - p[0]) * e[1] - (a[1] - p[1]) * e[0]) / det
+                    u = ((a[0] - p[0]) * r[1] - (a[1] - p[1]) * r[0]) / det
+                    if 0 <= t <= 1 and 0 <= u <= 1 and (last is None or (i, t) > last[:2]):
+                        last = (i, t, r)
+        if last is None:
+            # A place on the edge itself: a short stub in its direction.
+            (p, q) = path[0], path[1]
+            r = (q[0] - p[0], q[1] - p[1])
+            t = min(1.0, 10 * near / (math.hypot(*r) or 1.0))
+            cut = [p[0] + t * r[0], p[1] + t * r[1]]
+            return [p, cut], (cut, math.degrees(math.atan2(r[0], r[1])))
+        i, t, r = last
+        p = path[i]
+        cut = [p[0] + t * r[0], p[1] + t * r[1]]
+        return path[: i + 1] + [cut], (cut, math.degrees(math.atan2(r[0], r[1])))
+
+    is_in = [inside(v["pos"]) for v in nodes] if outline else [True] * len(nodes)
+    paths, exits = [], []
+    for s in spec["segments"]:
+        a, b = is_in[s["a"]], is_in[s["b"]]
+        path, out = s["path"], None
+        if a and not b:
+            path, out = leave(path)
+        elif b and not a:
+            path, out = leave(path[::-1])
+        elif not a and not b:
+            path = None
+        paths.append(path)
+        if out:
+            exits.append({
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": to(out[0])},
+                "properties": {"class": s["class"], "bearing": round(out[1], 1)},
+            })
     segments = [
         {
             "type": "Feature",
-            "geometry": {"type": "LineString", "coordinates": [to(p) for p in s["path"]]},
+            "geometry": {"type": "LineString", "coordinates": [to(p) for p in path]},
             "properties": {
                 "a": name(s["a"]),
                 "b": name(s["b"]),
@@ -86,7 +152,8 @@ def view(spec):
                 "class": s["class"],
             },
         }
-        for s in spec["segments"]
+        for s, path in zip(spec["segments"], paths)
+        if path
     ]
     # Thin corridors over wide ones.
     segments.sort(key=lambda f: -f["properties"]["class"])
@@ -97,6 +164,7 @@ def view(spec):
             "properties": {"name": name(i), "size": v["size"], "internal": v["internal"], "place": v["kind"] == "place"},
         }
         for i, v in enumerate(nodes)
+        if is_in[i]
     ]
     # The boundary, and what the map is fitted to: its rings without the
     # far islands, else the places.
@@ -136,6 +204,7 @@ def view(spec):
         "boundary": {"type": "Feature", "properties": {}, "geometry": {"type": "MultiLineString", "coordinates": rings}},
         "segments": {"type": "FeatureCollection", "features": segments},
         "places": {"type": "FeatureCollection", "features": places},
+        "exits": {"type": "FeatureCollection", "features": exits},
     }
 
 
@@ -207,6 +276,14 @@ map.on('load', () => {
   map.addSource('boundary', { type: 'geojson', data: VIEWS[current].boundary });
   map.addSource('segments', { type: 'geojson', data: VIEWS[current].segments });
   map.addSource('places', { type: 'geojson', data: VIEWS[current].places });
+  map.addSource('exits', { type: 'geojson', data: VIEWS[current].exits });
+  // The arrowhead of what leaves the boundary: twice as long as wide.
+  const head = document.createElement('canvas');
+  head.width = 32; head.height = 64;
+  const g = head.getContext('2d');
+  g.fillStyle = '#C9372C';
+  g.beginPath(); g.moveTo(16, 0); g.lineTo(32, 64); g.lineTo(0, 64); g.closePath(); g.fill();
+  map.addImage('head', g.getImageData(0, 0, 32, 64));
   map.addLayer({ id: 'boundary', type: 'line', source: 'boundary',
     layout: { 'line-join': 'round' },
     paint: { 'line-color': '#1D1E20', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.4, 10, 2.6],
@@ -217,6 +294,11 @@ map.on('load', () => {
   map.addLayer({ id: 'corridors', type: 'line', source: 'segments',
     layout: { 'line-join': 'round', 'line-cap': 'round', 'line-sort-key': ['-', 0, ['get', 'class']] },
     paint: { 'line-color': '#C9372C', 'line-width': width(0), 'line-opacity': 0.88 } }, labels);
+  const head_size = ['/', ['+', 5, ['at', ['get', 'class'], ['literal', WIDTHS]]], 32];
+  map.addLayer({ id: 'exits', type: 'symbol', source: 'exits',
+    layout: { 'icon-image': 'head', 'icon-anchor': 'bottom', 'icon-rotate': ['get', 'bearing'],
+              'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+              'icon-size': ['interpolate', ['linear'], ['zoom'], 5, ['*', 0.6, head_size], 9, head_size, 13, ['*', 1.8, head_size]] } }, labels);
   map.addLayer({ id: 'places', type: 'circle', source: 'places',
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2, 9, 4, 13, 7],
              'circle-color': '#fff', 'circle-stroke-color': '#1D1E20',
@@ -256,6 +338,7 @@ if (names.length > 1) names.forEach(n => {
     current = n;
     map.getSource('segments').setData(VIEWS[n].segments);
     map.getSource('places').setData(VIEWS[n].places);
+    map.getSource('exits').setData(VIEWS[n].exits);
     drawKey(n);
     sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   };
