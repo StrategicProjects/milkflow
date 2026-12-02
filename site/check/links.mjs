@@ -7,7 +7,9 @@
 // site, and a #fragment to an id of the target page. External URLs
 // (http:, https:, //) are errors: the site makes no network request. The
 // one exception is a link (`<a href>`, never a resource) to the project's
-// repository, `repo_url` of site/config.json, or to a page under it.
+// repository, `repo_url` of site/config.json, or to a page under it; the
+// other, the map pages of the gallery (`gallery/**/mapa-*.html`), which
+// load MapLibre GL and a base map (MAP_HOSTS) and say so.
 // Also checks the paths that the scripts import or fetch, and that every
 // page of every language exists in all the others, declares its language
 // (<html lang>) and links to all of them (hreflang alternates and the
@@ -20,6 +22,8 @@ const dist = path.resolve(process.argv[2] || "site/dist");
 const config = JSON.parse(fs.readFileSync(new URL("../config.json", import.meta.url), "utf8"));
 const repo = /^https:\/\//.test(config.repo_url || "") ? config.repo_url.replace(/\/$/, "") : null;
 const isRepo = (ref) => repo !== null && (ref === repo || ref.startsWith(repo + "/"));
+const MAP_HOSTS = ["https://unpkg.com/maplibre-gl@", "https://tiles.openfreemap.org/"];
+const isMap = (f) => f.includes(`${path.sep}gallery${path.sep}`) && path.basename(f).startsWith("mapa-");
 const files = [];
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -69,6 +73,7 @@ for (const f of files.filter((f) => f.endsWith(".html"))) {
     for (const m of html.matchAll(/http-equiv="refresh" content="0; url=([^"]+)"/g)) check(f, m[1], "refresh");
   }
   for (const m of html.matchAll(/(href|src)="((?:https?:)?\/\/[^"]+)"/gi)) {
+    if (isMap(f) && MAP_HOSTS.some((h) => m[2].startsWith(h))) continue;
     if (m[1].toLowerCase() === "href" && isRepo(m[2]) && !new RegExp(`<link[^>]*href="${m[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "i").test(html)) continue;
     errors.push(`${path.relative(dist, f)}: external ${m[2]}`);
   }

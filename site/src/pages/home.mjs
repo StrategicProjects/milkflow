@@ -184,7 +184,19 @@ ${c.figure({
 </div>
 </div></section>
 
-<section class="band" aria-labelledby="h-what"><div class="wrap">
+<section class="band" aria-labelledby="h-map"><div class="wrap">
+<h2 id="h-map">${t("Sobre um mapa", "Over a map", "Sobre un mapa", "Sur une carte")}</h2>
+<p class="lede">${t(
+    "Os corredores também saem como camadas de um mapa MapLibre GL: a rede de influência das cidades de Pernambuco (REGIC), no desenho geográfico e no de posições fixas. Este mapa carrega o MapLibre GL e o fundo do OpenFreeMap; o resto do site não usa a rede.",
+    "The corridors can also be layers of a MapLibre GL map: the network of urban influence in Pernambuco (REGIC), in the geographic drawing and the pinned one. This map loads MapLibre GL and the OpenFreeMap base map; the rest of the site does not use the network.",
+    "Los corredores también pueden ser capas de un mapa MapLibre GL: la red de influencia de las ciudades de Pernambuco (REGIC), en el dibujo geográfico y en el de posiciones fijas. Este mapa carga MapLibre GL y el mapa base de OpenFreeMap; el resto del sitio no usa la red.",
+    "Les corridors peuvent aussi être des couches d’une carte MapLibre GL : le réseau d’influence des villes du Pernambouc (REGIC), en dessin géographique et à positions fixes. Cette carte charge MapLibre GL et le fond OpenFreeMap ; le reste du site n’utilise pas le réseau.",
+  )}</p>
+<figure class="map"><iframe src="../${c.galleryDir}/mapa-regic.html" title="${t("REGIC, Pernambuco, sobre um mapa", "REGIC, Pernambuco, over a map", "REGIC, Pernambuco, sobre un mapa", "REGIC, Pernambouc, sur une carte")}" loading="lazy"></iframe>
+<figcaption><a href="../${c.galleryDir}/mapa-regic.html">${t("Abrir em tela cheia", "Open full screen", "Abrir a pantalla completa", "Ouvrir en plein écran")}</a> · <a href="gallery.html#maps">${t("Mais mapas na galeria", "More maps in the gallery", "Más mapas en la galería", "Plus de cartes dans la galerie")}</a></figcaption></figure>
+</div></section>
+
+<section class="band alt" aria-labelledby="h-what"><div class="wrap">
 <h2 id="h-what">${t("O que a ferramenta faz", "What it does", "Qué hace la herramienta", "Ce que fait l’outil")}</h2>
 <ol class="cards3 grid f3">
 <li class="card">${t(
@@ -217,12 +229,12 @@ ${c.figure({
 </div>
 </div></section>
 
-<section class="band alt" aria-labelledby="h-install"><div class="wrap">
+<section class="band" aria-labelledby="h-install"><div class="wrap">
 <h2 id="h-install">${t("Instalação", "Install", "Instalación", "Installation")}</h2>
 ${install}
 </div></section>
 
-<section class="band" aria-labelledby="h-example"><div class="wrap">
+<section class="band alt" aria-labelledby="h-example"><div class="wrap">
 <h2 id="h-example">${t("Exemplo mínimo", "Minimal example", "Ejemplo mínimo", "Exemple minimal")}</h2>
 <p class="sub">${t(
     "O mesmo dado e as mesmas opções nas quatro linguagens. As coordenadas são planas (projetadas, em metros aqui); longitude e latitude precisam ser projetadas antes.",
@@ -260,7 +272,7 @@ ${c.figure({
 </div>
 </div></section>
 
-<section class="band alt" aria-labelledby="h-next"><div class="wrap">
+<section class="band" aria-labelledby="h-next"><div class="wrap">
 <h2 id="h-next">${t("Para continuar", "Keep going", "Para seguir", "Pour aller plus loin")}</h2>
 <p class="sub">${t(
     `Próximos passos: <a href="pipeline.html">como funciona</a>, passo a passo; a <a href="gallery.html">galeria</a>; a <a href="reference.html">referência</a>; ou <a href="playground.html">experimente</a> no navegador.`,

@@ -437,3 +437,8 @@ footer.site { margin-top: 0; padding: 36px 0 52px; color: var(--muted); border-t
 
 /* Long identifiers in headings (max_stretch, frame_on_boundary) wrap on phones. */
 h1 code, h2 code, h3 code { overflow-wrap: anywhere; }
+
+/* Maps over MapLibre GL (the pages of tools/maplibre.py, in an iframe). */
+figure.map { margin: 1.2rem 0 0; }
+figure.map iframe { display: block; width: 100%; height: min(70vh, 34rem); border: 1px solid var(--border); border-radius: 12px; background: #F2F1EE; }
+figure.map figcaption { margin-top: 0.5rem; }

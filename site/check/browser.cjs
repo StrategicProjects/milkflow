@@ -39,6 +39,8 @@ const note = (where, what) => problems.push(`${where}: ${what}`);
 
 function watch(page, where, allowed) {
   page.on("console", (m) => {
+    // (The graphics driver's own messages when a map is photographed are not the site's.)
+    if (m.type() === "warning" && m.text().includes("GL Driver Message")) return;
     if (m.type() === "error" || m.type() === "warning") note(where, `console ${m.type()}: ${m.text()}`);
   });
   page.on("pageerror", (e) => note(where, `page error: ${e.message}`));
@@ -74,7 +76,9 @@ async function main() {
 
 async function run(browser) {
   const site = `http://127.0.0.1:${port}/`;
-  const local = (u) => u.startsWith(site) || u.startsWith("file://" + dist) || u.startsWith("data:") || u.startsWith("blob:") || u.startsWith("about:");
+  // The map pages of the gallery (in an iframe) load MapLibre GL and a base map.
+  const mapHosts = ["https://unpkg.com/maplibre-gl@", "https://tiles.openfreemap.org/"];
+  const local = (u) => mapHosts.some((h) => u.startsWith(h)) || u.startsWith(site) || u.startsWith("file://" + dist) || u.startsWith("data:") || u.startsWith("blob:") || u.startsWith("about:");
 
   for (const size of sizes) {
     const ctx = await browser.newContext({

@@ -55,6 +55,30 @@ cp "$tmp/rs/mapa.svg" "$dist/fig/minimo.svg"
 step "gallery (the command line on public and synthetic data)"
 node "$here/src/gallery-run.mjs" "$bin/milkflow" "$dist" >/dev/null
 
+step "maps over MapLibre GL (the only pages that use the network)"
+# The geographic drawing and the pinned one of two examples, as layers over
+# a base map: gallery/[LANG/]mapa-NAME.html.
+for lang in pt en es fr; do
+  case "$lang" in
+    pt) dir="$dist/gallery"; geo="geográfico"; pin="posições fixas"; over="sobre um mapa" ;;
+    en) dir="$dist/gallery/en"; geo="geographic"; pin="pinned"; over="over a map" ;;
+    es) dir="$dist/gallery/es"; geo="geográfico"; pin="posiciones fijas"; over="sobre un mapa" ;;
+    fr) dir="$dist/gallery/fr"; geo="géographique"; pin="positions fixes"; over="sur une carte" ;;
+  esac
+  mkdir -p "$dir" "$tmp/map"
+  for name in regic rmr; do
+    case "$name" in
+      regic) data="regic_pe.json"; what="REGIC, Pernambuco" ;;
+      rmr) data="rmr_municipios.json"; what="RMR" ;;
+    esac
+    if [[ "$lang" == pt ]]; then
+      "$bin/milkflow" "$dist/data/$data" --k 1 --pin --out "$tmp/map" --name "$name" >/dev/null
+    fi
+    python3 "$root/tools/maplibre.py" --lang "$lang" "$dir/mapa-$name.html" "$what $over" \
+      "$geo=$tmp/map/$name-spec.json" "$pin=$tmp/map/$name-esquematico-spec.json"
+  done
+done
+
 step "figures of 'Styles', 'Lines' and 'Filters': WebAssembly, checked against the command line"
 node "$here/src/figs-run.mjs" "$bin/milkflow" "$dist" "$pkg"
 

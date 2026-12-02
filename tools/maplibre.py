@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The corridors of a milkflow spec as layers over a MapLibre GL map.
 
-    tools/maplibre.py OUT.html TITLE NAME=SPEC.json [NAME=SPEC.json ...]
+    tools/maplibre.py [--lang pt|en|es|fr] OUT.html TITLE NAME=SPEC.json [NAME=SPEC.json ...]
 
 Each SPEC.json is a drawing contract written by the command line
 (`NAME-spec.json`, `NAME-esquematico-spec.json`); with several, the page has
@@ -21,6 +21,19 @@ import sys
 MAPLIBRE = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl"
 BASEMAP = "https://tiles.openfreemap.org/styles/positron"
 WIDTHS = [1.5, 3, 5.5, 9, 14]
+
+# The texts of the page: the note, "origin and destination", "internal",
+# the locale of the numbers and its short units (thousand, million).
+WORDS = {
+    "pt": ("pt-BR", "Cada trecho é um corredor de agregação, não uma rota observada. Passe o mouse num trecho ou num lugar.",
+           "Origem e destino", "Interno", [" mil", " mi"]),
+    "en": ("en", "Each segment is an aggregation corridor, not an observed route. Hover over a segment or a place.",
+           "Origin and destination", "Internal", ["k", "M"]),
+    "es": ("es", "Cada tramo es un corredor de agregación, no una ruta observada. Pasa el cursor por un tramo o un lugar.",
+           "Origen y destino", "Interno", [" mil", " M"]),
+    "fr": ("fr", "Chaque tronçon est un corridor d’agrégation, non un itinéraire observé. Survolez un tronçon ou un lieu.",
+           "Origine et destination", "Interne", [" k", " M"]),
+}
 
 
 def utm_zone(crs):
@@ -127,7 +140,7 @@ def view(spec):
 
 
 PAGE = """<!doctype html>
-<html lang="pt-BR">
+<html lang="__LOCALE__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -158,14 +171,15 @@ PAGE = """<!doctype html>
   <h1>__TITLE__</h1>
   <div class="switch" id="switch"></div>
   <div class="key" id="key"></div>
-  <p>Cada trecho é um corredor de agregação, não uma rota observada. Passe o mouse num trecho ou num lugar.</p>
+  <p>__NOTE__</p>
 </div>
 <script src="__MAPLIBRE__.js"></script>
 <script>
 const VIEWS = __VIEWS__;
 const BREAKS = __BREAKS__;
 const WIDTHS = __WIDTHS__;
-const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const nf = new Intl.NumberFormat('__LOCALE__', { maximumFractionDigits: 0 });
+const UNITS = __UNITS__;
 const names = Object.keys(VIEWS);
 let current = names[0];
 
@@ -225,8 +239,8 @@ map.on('load', () => {
     const p = e.features[0].properties;
     map.getCanvas().style.cursor = 'pointer';
     popup.setLngLat(e.lngLat).setHTML('<strong>' + esc(p.name) + '</strong><table>' +
-      '<tr><td>Origem e destino</td><td class="n">' + nf.format(p.size) + '</td></tr>' +
-      (p.internal > 0 ? '<tr><td>Interno</td><td class="n">' + nf.format(p.internal) + '</td></tr>' : '') +
+      '<tr><td>__OD__</td><td class="n">' + nf.format(p.size) + '</td></tr>' +
+      (p.internal > 0 ? '<tr><td>__INTERNAL__</td><td class="n">' + nf.format(p.internal) + '</td></tr>' : '') +
       '</table>').addTo(map);
   });
   ['corridors', 'places'].forEach(l => map.on('mouseleave', l, () => { map.getCanvas().style.cursor = ''; popup.remove(); }));
@@ -247,7 +261,7 @@ if (names.length > 1) names.forEach(n => {
   };
   sw.appendChild(b);
 });
-const short = v => v >= 1e6 ? nf.format(v / 1e6) + ' mi' : v >= 1e3 ? nf.format(v / 1e3) + ' mil' : nf.format(v);
+const short = v => v >= 1e6 ? nf.format(v / 1e6) + UNITS[1] : v >= 1e3 ? nf.format(v / 1e3) + UNITS[0] : nf.format(v);
 // The key of the widths: each view has its own classes.
 const key = document.getElementById('key');
 function drawKey(n) {
@@ -268,8 +282,12 @@ drawKey(current);
 
 
 def main(argv):
-    if len(argv) < 4 or any("=" not in a for a in argv[3:]):
+    lang = "pt"
+    if len(argv) > 2 and argv[1] == "--lang":
+        lang, argv = argv[2], argv[:1] + argv[3:]
+    if lang not in WORDS or len(argv) < 4 or any("=" not in a for a in argv[3:]):
         raise SystemExit(__doc__)
+    locale, note, od, internal, units = WORDS[lang]
     out, title = argv[1], argv[2]
     views, breaks = {}, []
     for arg in argv[3:]:
@@ -285,6 +303,11 @@ def main(argv):
         PAGE.replace("__TITLE__", esc(title))
         .replace("__MAPLIBRE__", MAPLIBRE)
         .replace("__BASEMAP__", BASEMAP)
+        .replace("__LOCALE__", locale)
+        .replace("__NOTE__", esc(note))
+        .replace("__OD__", esc(od))
+        .replace("__INTERNAL__", esc(internal))
+        .replace("__UNITS__", data(units))
         .replace("__VIEWS__", data(views))
         .replace("__BREAKS__", data(breaks))
         .replace("__WIDTHS__", data(WIDTHS))

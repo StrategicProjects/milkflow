@@ -100,9 +100,27 @@ ${c.code(cmd)}
     "Las figuras son las del programa, sin retoques, dibujadas con <code>--lang es</code> para esta página. Las páginas interactivas son archivos HTML autónomos que se abren directamente desde el disco. Para variaciones de estilo de los mismos datos, consulta <a href=\"styles.html\">Estilos</a>; para líneas por categoría, <a href=\"lines.html\">Líneas</a>; para otros filtros, <a href=\"filters.html\">Filtros</a>. El resumen que imprime el programa está en portugués.",
     "Les figures sont celles du programme, sans retouche, dessinées avec <code>--lang fr</code> pour cette page. Les pages interactives sont des fichiers HTML autonomes qui s’ouvrent directement depuis le disque. Pour des variantes de style des mêmes données, voir <a href=\"styles.html\">Styles</a> ; pour les lignes par catégorie, <a href=\"lines.html\">Lignes</a> ; pour d’autres filtres, <a href=\"filters.html\">Filtres</a>. Le résumé imprimé par le programme est en portugais.",
   )}</p>
-<ul class="toc">${toc}</ul>
+<ul class="toc">${toc}<li><a href="#maps">${t("Sobre um mapa (MapLibre GL)", "Over a map (MapLibre GL)", "Sobre un mapa (MapLibre GL)", "Sur une carte (MapLibre GL)")}</a></li></ul>
 </div>
 ${blocks.join("\n")}
+<section class="example" id="maps" aria-labelledby="maps-h">
+<h2 id="maps-h">${t("Sobre um mapa (MapLibre GL)", "Over a map (MapLibre GL)", "Sobre un mapa (MapLibre GL)", "Sur une carte (MapLibre GL)")}</h2>
+<p>${t(
+    "Estes mapas são as únicas páginas do site que usam a rede: carregam o MapLibre GL e o mapa de fundo do OpenFreeMap. São feitos por <code>tools/maplibre.py</code> a partir do FlowSpec que o programa grava; alterne entre o desenho geográfico e o de posições fixas (<code>--pin</code>).",
+    "These maps are the only pages of the site that use the network: they load MapLibre GL and the OpenFreeMap base map. They are made by <code>tools/maplibre.py</code> from the FlowSpec the program writes; switch between the geographic drawing and the pinned one (<code>--pin</code>).",
+    "Estos mapas son las únicas páginas del sitio que usan la red: cargan MapLibre GL y el mapa base de OpenFreeMap. Los genera <code>tools/maplibre.py</code> a partir del FlowSpec que escribe el programa; alterna entre el dibujo geográfico y el de posiciones fijas (<code>--pin</code>).",
+    "Ces cartes sont les seules pages du site qui utilisent le réseau : elles chargent MapLibre GL et le fond de carte OpenFreeMap. Elles sont produites par <code>tools/maplibre.py</code> à partir du FlowSpec écrit par le programme ; basculez entre le dessin géographique et celui à positions fixes (<code>--pin</code>).",
+  )}</p>
+${[
+  ["regic", t("Rede de influência das cidades de Pernambuco (REGIC)", "Network of urban influence in Pernambuco (REGIC)", "Red de influencia de las ciudades de Pernambuco (REGIC)", "Réseau d’influence des villes du Pernambouc (REGIC)")],
+  ["rmr", t("Região Metropolitana do Recife, por município", "Recife metropolitan region, by municipality", "Región Metropolitana de Recife, por municipio", "Région métropolitaine de Recife, par commune")],
+]
+  .map(
+    ([name, title]) => `<figure class="map"><iframe src="../${c.galleryDir}/mapa-${name}.html" title="${title}" loading="lazy"></iframe>
+<figcaption><b>${title}.</b> <a href="../${c.galleryDir}/mapa-${name}.html">${t("Abrir em tela cheia", "Open full screen", "Abrir a pantalla completa", "Ouvrir en plein écran")}</a></figcaption></figure>`,
+  )
+  .join("\n")}
+</section>
 `;
   return {
     title: t("Galeria", "Gallery", "Galería", "Galerie"),
