@@ -1,0 +1,234 @@
+---
+title: "Flow maps with milkflow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Flow maps with milkflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+A flow map that draws one line per origin-destination pair becomes
+unreadable quickly: *n* places can have up to *n*² pairs. milkflow
+**simplifies before drawing**: it routes the flows through a few shared
+corridors, draws each corridor with a width class, and tells you how much
+of the volume ended up where.
+
+```{r}
+library(milkflow)
+head(demo_nodes)
+head(demo_flows)
+```
+
+The example data are synthetic: 24 invented towns in three districts, on a
+plane measured in metres, with gravity-model commuting flows split by trip
+purpose (`category`: work, study or leisure).
+
+## A corridor map
+
+```{r}
+m <- flowmap(demo_nodes, demo_flows, boundary = demo_boundary,
+             weight = "population", style = list(title = "Daily commuting"))
+print(m)
+```
+
+The summary is the *accounting* of the map: every trip is either drawn in a
+corridor, internal to a place, left out by the filter, or without a path.
+In an HTML document the object prints as the figure:
+
+```{r}
+m
+```
+
+Use `write_svg(m, "map.svg")` to save it, or `plot(m)` to open it in the
+RStudio Viewer or in a browser.
+
+## Fewer, thicker corridors
+
+`mu` trades ink against detours: smaller values keep fewer segments. `k`
+sets how many of the largest pairs of each place design the corridors.
+
+```{r}
+few <- flowmap(demo_nodes, demo_flows, mu = 0.5, k = 2)
+c(segments_default = nrow(m$spec$segments), segments_few = nrow(few$spec$segments))
+```
+
+## Other filters
+
+The pairs that design the corridors come from a filter; by default the `k`
+largest of each place. `filter` picks another (see the section "Filters"
+of `?flowmap`): `"dominant"` keeps the largest flow of each town when it
+goes to a larger one (Nystuen and Dacey's dominant flows), a tree of each
+town towards its centre. With `represent = "all"`, the default, every pair
+is still drawn, on the corridors that tree designed.
+
+```{r}
+dom <- flowmap(demo_nodes, demo_flows, boundary = demo_boundary,
+               weight = "population", filter = "dominant", lines = "off",
+               style = list(title = "Corridors of the dominant flows", lang = "en"))
+dom$spec$meta$params$filter
+dom
+```
+
+Others are the disparity backbone (`list(kind = "disparity", alpha =
+0.05)`), the `n` largest pairs, the largest pairs up to a share of the
+volume, and a threshold. A sparse filter with `represent = "all"` can send
+the pairs it left out on long detours: when the largest detour is above 4
+times the straight distance, `flowmap()` warns and suggests
+`represent = "design"`, which draws only the pairs that designed the
+corridors.
+
+## One line per category
+
+When the flows have a category (the column `category`, or the one named
+by `category =`), each corridor is split into one *line* per category, as
+the lines of a metro share a track. The routing and the widths do not
+change; the lines are a finer account of the same corridors. The core
+orders the lines along each corridor so that they cross little and
+continues each line from one segment to the next. At most `max_categories`
+categories are kept; the smallest ones go to "other".
+
+```{r}
+m$spec$legend$categories
+head(m$spec$lines[, c("segment", "position", "label", "flow_ab", "flow_ba")])
+```
+
+`m$spec$lines` is a long data frame, one row per line of a segment;
+`position` 1 is the leftmost line for a traveller going from end `a` to end
+`b` of the segment, and the list columns `next_a` and `next_b` give the
+segments the line continues into.
+
+The figure draws the lines: one colour per category, joined from one
+segment to the next at the nodes, and a legend of the categories. By
+default every line has the same width, as on a metro map;
+`line_width = "flow"` shares the width of the corridor's class among its
+lines by volume. `line_colours` sets the colours and `lang = "en"` writes
+the legend in English:
+
+```{r}
+lines <- flowmap(demo_nodes, demo_flows, boundary = demo_boundary,
+                 weight = "population",
+                 style = list(title = "Commuting by purpose", lang = "en",
+                              line_colours = c("#1B9E77", "#D95F02", "#7570B3")))
+lines
+```
+
+`style = list(lines = "off")` draws the corridors as one band and keeps the
+lines in the specification; `lines = "off"` (the argument) ignores the
+categories altogether.
+
+## Themes and other styles
+
+`style` is a list of drawing options passed to the core (see the section
+"Style" of `?flowmap`): a theme (`"light"`, `"dark"`, `"print"`,
+`"basemap"`), a palette, one lane per direction, rails, smooth corners,
+square places, and so on.
+
+```{r}
+dark <- flowmap(demo_nodes, demo_flows, boundary = demo_boundary,
+                lines = "off",
+                style = list(theme = "dark", palette = "amber",
+                             directions = "split", corners = "smooth",
+                             title = "Daily commuting, one lane per direction"))
+dark
+```
+
+## Groups, at several levels
+
+With `group`, nodes are merged into their groups first; flows inside a group
+become internal volume. `group` names a column of `nodes`, so one table can
+hold several nested levels and each call draws one of them. Here the towns
+get a coarser level, two regions, next to their district:
+
+```{r}
+towns <- demo_nodes
+towns$region <- ifelse(towns$district == "Coast", "Shore", "Upland")
+g <- flowmap(towns, demo_flows, group = "district", weight = "population")
+r <- flowmap(towns, demo_flows, group = "region", weight = "population")
+g
+```
+
+The accounting closes at every level, and as the levels nest the internal
+volume grows from towns to districts to regions:
+
+```{r}
+levels <- list(towns = m, district = g, region = r)
+t(sapply(levels, function(x) unlist(x$spec$meta$accounting[c("total", "routed", "internal")])))
+r$spec$meta$params$group
+```
+
+## A schematic layout
+
+`schematic = TRUE` also computes an octilinear, transit-map layout. Runs of
+nodes with two segments, like stations along a line, are laid out as one
+path between their ends with the nodes set along it. When no valid layout
+exists the reason is reported in `$schematic_error` and the geographic map
+still stands.
+
+```{r}
+s <- flowmap(demo_nodes, demo_flows, schematic = TRUE)
+if (!is.null(s$schematic_svg)) {
+  knitr::asis_output(sub("^<\\?xml[^>]*>\\s*", "", s$schematic_svg))
+}
+```
+
+## Corridors of your own
+
+With `skeleton_source = "input"` the corridors are the ones you give, such
+as a road network. Its crossroads, where no flow starts or ends, are
+*junctions*: drawn as small dots, never as places, and counted in the
+metrics.
+
+```{r}
+roads_nodes <- data.frame(
+  id = c("a", "b", "c", "d", "x", "y"),
+  x = c(0, 10, 20, 10, 10, 15), y = c(10, 20, 10, 0, 10, 15)
+)
+roads <- data.frame(from = c("a", "x", "y", "y", "x"), to = c("x", "y", "b", "c", "d"))
+trips <- data.frame(origin = c("a", "b", "a"), destination = c("c", "d", "b"), value = c(5, 3, 1))
+j <- flowmap(roads_nodes, trips, skeleton = roads, skeleton_source = "input")
+j$spec$nodes[, c("id", "kind", "size")]
+j$spec$meta$metrics$junctions
+```
+
+## TikZ, for LaTeX
+
+With `tikz = TRUE` the figures are also written as TikZ pictures. A
+picture is drawn from the same scene as the SVG figure (corridors, lines of
+the categories, places, labels, legend, theme), but its text is typeset by
+LaTeX in the font of the document:
+
+```{r}
+t <- flowmap(demo_nodes, demo_flows, tikz = TRUE, style = list(theme = "print"))
+cat(head(strsplit(t$tikz, "\n")[[1]], 4), sep = "\n")
+```
+
+`write_tikz(t, "map.tex")` saves it, for `\input{map.tex}` in a document
+that loads `tikz`.
+
+## An interactive page
+
+With `html = TRUE` the result also holds `$html`, one self-contained HTML
+file (no network, no library) with the figure: pointing at a place, a
+corridor or a line shows its numbers, and clicking one focuses the map on
+the flows through it. `write_html(p, "map.html")` saves it.
+
+```{r}
+p <- flowmap(demo_nodes, demo_flows, html = TRUE, style = list(lang = "en"))
+nchar(p$html)
+```
+
+## Coordinates
+
+The core works in planar coordinates. With 'sf', pass projected points
+directly: `flowmap(st_transform(towns, 31985), flows)`; longitude/latitude
+is refused with a message.
+
+## The same bytes everywhere
+
+`flowmap_json()` is the JSON door of the Rust library: the same input and
+options give the same output, byte for byte, in R, in Rust and in the other
+bindings. `m$json` holds that output.

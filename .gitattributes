@@ -1,0 +1,3 @@
+# Byte-for-byte references: never convert line endings (Windows checkouts).
+crates/milk/tests/golden/** -text
+crates/milk/tests/bindings/** -text

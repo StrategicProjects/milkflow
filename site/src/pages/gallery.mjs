@@ -1,0 +1,117 @@
+// Gallery: public and synthetic data only, each example with the command
+// that made it and its honesty line.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const examples = JSON.parse(fs.readFileSync(path.join(here, "..", "..", "gallery.json"), "utf8"));
+
+const FIGS = {
+  corredores: { pt: "Corredores", en: "Corridors", es: "Corredores", fr: "Corridors" },
+  esquematico: { pt: "Esquemático", en: "Schematic", es: "Esquemático", fr: "Schématique" },
+  todas: { pt: "Todas as linhas retas", en: "Every straight line", es: "Todas las líneas rectas", fr: "Toutes les lignes droites" },
+  filtradas: {
+    pt: "As maiores linhas retas, com a mesma tinta",
+    en: "The largest straight lines, same ink",
+    es: "Las líneas rectas más grandes, con la misma tinta",
+    fr: "Les plus grandes lignes droites, à encre égale",
+  },
+};
+
+function shellQuote(a) {
+  return a === "" ? '""' : /[^\w./=-]/.test(a) ? `"${a}"` : a;
+}
+
+export default function gallery(c) {
+  const { t } = c;
+  const blocks = examples.map((ex) => {
+    // The texts of site/gallery.json, every language required.
+    const title = t(ex.title);
+    const text = t(ex.text);
+    const source = t(ex.source);
+    const spec = c.readJson(`gallery/${ex.name}-spec.json`);
+    const a = spec.meta.accounting;
+    const m = spec.meta.metrics;
+    const omitted = a.filtered + a.unroutable;
+    const honesty = t(
+      `${c.pc(a.routed, a.total)} do volume em ${c.nf(m.segments)} trechos · ${c.pc(a.internal, a.total)} interno · ${c.pc(omitted, a.total)} omitido. ${c.nf(m.places)} lugares, ${c.nf(a.pairs)} pares (${c.nf(a.pairs_routed)} encaminhados); desvio médio ${c.nf(m.stretch_mean, 2)}, máximo ${c.nf(m.stretch_max, 2)}.`,
+      `${c.pc(a.routed, a.total)} of the volume in ${c.nf(m.segments)} segments · ${c.pc(a.internal, a.total)} internal · ${c.pc(omitted, a.total)} left out. ${c.nf(m.places)} places, ${c.nf(a.pairs)} pairs (${c.nf(a.pairs_routed)} routed); mean detour ${c.nf(m.stretch_mean, 2)}, largest ${c.nf(m.stretch_max, 2)}.`,
+      `${c.pc(a.routed, a.total)} del volumen en ${c.nf(m.segments)} tramos · ${c.pc(a.internal, a.total)} interno · ${c.pc(omitted, a.total)} omitido. ${c.nf(m.places)} lugares, ${c.nf(a.pairs)} pares (${c.nf(a.pairs_routed)} enrutados); rodeo medio ${c.nf(m.stretch_mean, 2)}, máximo ${c.nf(m.stretch_max, 2)}.`,
+      `${c.pc(a.routed, a.total)} du volume sur ${c.nf(m.segments)} tronçons · ${c.pc(a.internal, a.total)} interne · ${c.pc(omitted, a.total)} omis. ${c.nf(m.places)} lieux, ${c.nf(a.pairs)} paires (${c.nf(a.pairs_routed)} acheminées) ; détour moyen ${c.nf(m.stretch_mean, 2)}, maximum ${c.nf(m.stretch_max, 2)}.`,
+    );
+    const dir = c.galleryDir;
+    const figs = ex.show
+      .filter((k) => c.exists(`${dir}/${ex.name}-${k}.svg`))
+      .map((k) => {
+        const src = `${dir}/${ex.name}-${k}.svg`;
+        const desc = c.desc(src);
+        const name = t(FIGS[k]);
+        return c.figure({
+          src,
+          alt: t(
+            `${name}: ${title}. Linha de honestidade da figura: ${desc}`,
+            `${name}: ${title}. The figure's honesty line: ${desc}`,
+            `${name}: ${title}. Línea de honestidad de la figura: ${desc}`,
+            `${name} : ${title}. Ligne d’honnêteté de la figure : ${desc}`,
+          ),
+          caption: `<b>${name}.</b> ${c.esc(desc)}`,
+          paper: ex.paper === "dark" ? "paper dark-paper" : "paper",
+        });
+      });
+    const missingSchematic = ex.show.includes("esquematico") && !c.exists(`${dir}/${ex.name}-esquematico.svg`);
+    const cmd = ["milkflow", ex.data, "--name", ex.name, "--title", "", ...ex.args, ...c.langArgs]
+      .map(shellQuote)
+      .join(" ");
+    const links = [
+      ex.args.includes("--html") && `<a href="../${dir}/${ex.name}.html">${t("Página interativa", "Interactive page", "Página interactiva", "Page interactive")}</a>`,
+      `<a href="../gallery/${ex.name}-spec.json">FlowSpec (JSON)</a>`,
+      `<a href="../gallery/${ex.name}.txt">${t("Resumo do programa", "Program summary", "Resumen del programa (en portugués)", "Résumé du programme (en portugais)")}</a>`,
+      `<a href="../data/${ex.data}">${t("Dado de entrada", "Input data", "Datos de entrada", "Données d’entrée")}</a>`,
+    ]
+      .filter(Boolean)
+      .join("");
+    return `<section class="example" id="${ex.name}" aria-labelledby="${ex.name}-h">
+<h2 id="${ex.name}-h">${title}</h2>
+<p>${text}</p>
+<div class="row${ex.show.length > 1 ? " two" : ""}">
+${figs.join("\n")}
+</div>
+${missingSchematic ? `<p class="small">${t("Sem desenho esquemático válido para este dado.", "No valid schematic layout for this data.", "No hay un trazado esquemático válido para estos datos.", "Pas de tracé schématique valide pour ces données.")}</p>` : ""}
+<p class="honesty">${honesty}</p>
+${c.code(cmd)}
+<p class="links">${links}</p>
+<p class="source">${source}</p>
+</section>`;
+  });
+  const toc = examples.map((ex) => `<li><a href="#${ex.name}">${t(ex.title)}</a></li>`).join("");
+  const body = `
+<div class="prose">
+<h1>${t("Galeria", "Gallery", "Galería", "Galerie")}</h1>
+<p class="lede">${t(
+    "Exemplos com dados públicos e sintéticos. Cada um traz o comando que o gerou, a linha de honestidade (quanto do volume está nos corredores, interno ou omitido) e, quando há, a página interativa: passe o cursor sobre um trecho para ver os pares que passam por ele, clique num lugar para ver só os fluxos dele.",
+    "Examples with public and synthetic data. Each one shows the command that made it, its honesty line (how much of the volume is in corridors, internal or left out) and, when there is one, the interactive page: hover a segment to see the pairs that run through it, click a place to see only its flows.",
+    "Ejemplos con datos públicos y sintéticos. Cada uno muestra el comando que lo generó, la línea de honestidad (cuánto del volumen está en los corredores, es interno u omitido) y, cuando la hay, la página interactiva: pasa el cursor sobre un tramo para ver los pares que pasan por él, haz clic en un lugar para ver solo sus flujos.",
+    "Des exemples avec des données publiques et synthétiques. Chacun donne la commande qui l’a produit, sa ligne d’honnêteté (quelle part du volume est dans les corridors, interne ou omise) et, s’il y en a une, la page interactive : survolez un tronçon pour voir les paires qui y passent, cliquez sur un lieu pour ne voir que ses flux.",
+  )}</p>
+<p class="small">${t(
+    "As figuras são as do programa, sem retoque. As páginas interativas são arquivos HTML autônomos, que abrem direto do disco. Para variações de estilo do mesmo dado, veja <a href=\"styles.html\">Estilos</a>; para linhas por categoria, <a href=\"lines.html\">Linhas</a>; para outros filtros, <a href=\"filters.html\">Filtros</a>.",
+    "The figures are the program's own, untouched, drawn with <code>--lang en</code> for this page. The interactive pages are self-contained HTML files that open straight from disk. For style variations of the same data see <a href=\"styles.html\">Styles</a>; for lines by category, <a href=\"lines.html\">Lines</a>; for other filters, <a href=\"filters.html\">Filters</a>.",
+    "Las figuras son las del programa, sin retoques, dibujadas con <code>--lang es</code> para esta página. Las páginas interactivas son archivos HTML autónomos que se abren directamente desde el disco. Para variaciones de estilo de los mismos datos, consulta <a href=\"styles.html\">Estilos</a>; para líneas por categoría, <a href=\"lines.html\">Líneas</a>; para otros filtros, <a href=\"filters.html\">Filtros</a>. El resumen que imprime el programa está en portugués.",
+    "Les figures sont celles du programme, sans retouche, dessinées avec <code>--lang fr</code> pour cette page. Les pages interactives sont des fichiers HTML autonomes qui s’ouvrent directement depuis le disque. Pour des variantes de style des mêmes données, voir <a href=\"styles.html\">Styles</a> ; pour les lignes par catégorie, <a href=\"lines.html\">Lignes</a> ; pour d’autres filtres, <a href=\"filters.html\">Filtres</a>. Le résumé imprimé par le programme est en portugais.",
+  )}</p>
+<ul class="toc">${toc}</ul>
+</div>
+${blocks.join("\n")}
+`;
+  return {
+    title: t("Galeria", "Gallery", "Galería", "Galerie"),
+    description: t(
+      "Exemplos do milkflow com dados públicos e sintéticos.",
+      "milkflow examples with public and synthetic data.",
+      "Ejemplos de milkflow con datos públicos y sintéticos.",
+      "Exemples de milkflow avec des données publiques et synthétiques.",
+    ),
+    body,
+  };
+}

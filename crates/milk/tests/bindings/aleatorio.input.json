@@ -1,0 +1,1083 @@
+{
+ "units": "m",
+ "nodes": [
+  {
+   "id": "n00",
+   "x": 472.116,
+   "y": 151.476,
+   "label": "Lugar 0"
+  },
+  {
+   "id": "n01",
+   "x": 880.988,
+   "y": 427.185,
+   "label": "Lugar 1"
+  },
+  {
+   "id": "n02",
+   "x": 878.807,
+   "y": 245.926,
+   "label": "Lugar 2"
+  },
+  {
+   "id": "n03",
+   "x": 348.577,
+   "y": 0.463,
+   "label": "Lugar 3"
+  },
+  {
+   "id": "n04",
+   "x": 889.976,
+   "y": 35.68,
+   "label": "Lugar 4"
+  },
+  {
+   "id": "n05",
+   "x": 326.677,
+   "y": 257.258,
+   "label": "Lugar 5"
+  },
+  {
+   "id": "n06",
+   "x": 351.072,
+   "y": 193.175,
+   "label": "Lugar 6"
+  },
+  {
+   "id": "n07",
+   "x": 456.057,
+   "y": 616.74,
+   "label": "Lugar 7"
+  },
+  {
+   "id": "n08",
+   "x": 762.837,
+   "y": 453.285,
+   "label": "Lugar 8"
+  },
+  {
+   "id": "n09",
+   "x": 817.934,
+   "y": 437.603,
+   "label": "Lugar 9"
+  },
+  {
+   "id": "n10",
+   "x": 942.891,
+   "y": 487.898,
+   "label": "Lugar 10"
+  },
+  {
+   "id": "n11",
+   "x": 415.383,
+   "y": 153.814,
+   "label": "Lugar 11"
+  },
+  {
+   "id": "n12",
+   "x": 463.086,
+   "y": 589.588,
+   "label": "Lugar 12"
+  },
+  {
+   "id": "n13",
+   "x": 594.697,
+   "y": 294.002,
+   "label": "Lugar 13"
+  },
+  {
+   "id": "n14",
+   "x": 375.663,
+   "y": 225.87,
+   "label": "Lugar 14"
+  },
+  {
+   "id": "n15",
+   "x": 159.072,
+   "y": 321.991,
+   "label": "Lugar 15"
+  },
+  {
+   "id": "n16",
+   "x": 623.548,
+   "y": 573.942,
+   "label": "Lugar 16"
+  },
+  {
+   "id": "n17",
+   "x": 716.226,
+   "y": 49.546,
+   "label": "Lugar 17"
+  },
+  {
+   "id": "n18",
+   "x": 961.543,
+   "y": 241.369,
+   "label": "Lugar 18"
+  },
+  {
+   "id": "n19",
+   "x": 626.63,
+   "y": 373.32,
+   "label": "Lugar 19"
+  },
+  {
+   "id": "n20",
+   "x": 780.049,
+   "y": 118.075,
+   "label": "Lugar 20"
+  },
+  {
+   "id": "n21",
+   "x": 757.516,
+   "y": 115.437,
+   "label": "Lugar 21"
+  },
+  {
+   "id": "n22",
+   "x": 582.264,
+   "y": 572.385,
+   "label": "Lugar 22"
+  },
+  {
+   "id": "n23",
+   "x": 569.647,
+   "y": 558.854,
+   "label": "Lugar 23"
+  },
+  {
+   "id": "n24",
+   "x": 298.386,
+   "y": 347.372,
+   "label": "Lugar 24"
+  },
+  {
+   "id": "n25",
+   "x": 780.462,
+   "y": 260.635,
+   "label": "Lugar 25"
+  },
+  {
+   "id": "n26",
+   "x": 72.544,
+   "y": 405.054,
+   "label": "Lugar 26"
+  },
+  {
+   "id": "n27",
+   "x": 906.607,
+   "y": 64.903,
+   "label": "Lugar 27"
+  },
+  {
+   "id": "n28",
+   "x": 534.026,
+   "y": 202.763,
+   "label": "Lugar 28"
+  },
+  {
+   "id": "n29",
+   "x": 293.094,
+   "y": 348.26,
+   "label": "Lugar 29"
+  },
+  {
+   "id": "n30",
+   "x": 189.643,
+   "y": 2.358,
+   "label": "Lugar 30"
+  },
+  {
+   "id": "n31",
+   "x": 886.449,
+   "y": 322.768,
+   "label": "Lugar 31"
+  },
+  {
+   "id": "n32",
+   "x": 223.308,
+   "y": 636.393,
+   "label": "Lugar 32"
+  },
+  {
+   "id": "n33",
+   "x": 461.023,
+   "y": 436.201,
+   "label": "Lugar 33"
+  },
+  {
+   "id": "n34",
+   "x": 565.428,
+   "y": 194.89,
+   "label": "Lugar 34"
+  },
+  {
+   "id": "n35",
+   "x": 548.329,
+   "y": 468.18,
+   "label": "Lugar 35"
+  }
+ ],
+ "flows": [
+  {
+   "origin": "n00",
+   "destination": "n24",
+   "value": 7.1286
+  },
+  {
+   "origin": "n00",
+   "destination": "n22",
+   "value": 39.7838
+  },
+  {
+   "origin": "n00",
+   "destination": "n01",
+   "value": 129.6276
+  },
+  {
+   "origin": "n00",
+   "destination": "n07",
+   "value": 112.7311
+  },
+  {
+   "origin": "n01",
+   "destination": "n15",
+   "value": 418.6433
+  },
+  {
+   "origin": "n01",
+   "destination": "n07",
+   "value": 85.9153
+  },
+  {
+   "origin": "n01",
+   "destination": "n28",
+   "value": 32.2392
+  },
+  {
+   "origin": "n01",
+   "destination": "n34",
+   "value": 786.3234
+  },
+  {
+   "origin": "n01",
+   "destination": "n31",
+   "value": 1.3571
+  },
+  {
+   "origin": "n02",
+   "destination": "n05",
+   "value": 95.2766
+  },
+  {
+   "origin": "n02",
+   "destination": "n22",
+   "value": 324.4088
+  },
+  {
+   "origin": "n02",
+   "destination": "n10",
+   "value": 187.2558
+  },
+  {
+   "origin": "n02",
+   "destination": "n31",
+   "value": 11.5847
+  },
+  {
+   "origin": "n02",
+   "destination": "n23",
+   "value": 256.5617
+  },
+  {
+   "origin": "n03",
+   "destination": "n10",
+   "value": 236.2103
+  },
+  {
+   "origin": "n03",
+   "destination": "n25",
+   "value": 541.2659
+  },
+  {
+   "origin": "n03",
+   "destination": "n23",
+   "value": 548.5023
+  },
+  {
+   "origin": "n03",
+   "destination": "n10",
+   "value": 67.6065
+  },
+  {
+   "origin": "n03",
+   "destination": "n18",
+   "value": 44.87
+  },
+  {
+   "origin": "n04",
+   "destination": "n12",
+   "value": 190.9055
+  },
+  {
+   "origin": "n04",
+   "destination": "n31",
+   "value": 81.117
+  },
+  {
+   "origin": "n04",
+   "destination": "n01",
+   "value": 23.6439
+  },
+  {
+   "origin": "n04",
+   "destination": "n00",
+   "value": 10.1449
+  },
+  {
+   "origin": "n04",
+   "destination": "n35",
+   "value": 238.5286
+  },
+  {
+   "origin": "n05",
+   "destination": "n23",
+   "value": 614.9212
+  },
+  {
+   "origin": "n05",
+   "destination": "n07",
+   "value": 241.5368
+  },
+  {
+   "origin": "n05",
+   "destination": "n23",
+   "value": 75.9745
+  },
+  {
+   "origin": "n05",
+   "destination": "n24",
+   "value": 291.452
+  },
+  {
+   "origin": "n05",
+   "destination": "n14",
+   "value": 202.7817
+  },
+  {
+   "origin": "n06",
+   "destination": "n04",
+   "value": 271.3008
+  },
+  {
+   "origin": "n06",
+   "destination": "n29",
+   "value": 162.4325
+  },
+  {
+   "origin": "n06",
+   "destination": "n31",
+   "value": 229.2196
+  },
+  {
+   "origin": "n06",
+   "destination": "n17",
+   "value": 232.4009
+  },
+  {
+   "origin": "n06",
+   "destination": "n26",
+   "value": 53.4801
+  },
+  {
+   "origin": "n07",
+   "destination": "n18",
+   "value": 463.6913
+  },
+  {
+   "origin": "n07",
+   "destination": "n26",
+   "value": 284.8994
+  },
+  {
+   "origin": "n07",
+   "destination": "n33",
+   "value": 818.43
+  },
+  {
+   "origin": "n07",
+   "destination": "n23",
+   "value": 404.2026
+  },
+  {
+   "origin": "n07",
+   "destination": "n19",
+   "value": 613.5259
+  },
+  {
+   "origin": "n08",
+   "destination": "n20",
+   "value": 679.9864
+  },
+  {
+   "origin": "n08",
+   "destination": "n18",
+   "value": 95.9202
+  },
+  {
+   "origin": "n08",
+   "destination": "n16",
+   "value": 683.2472
+  },
+  {
+   "origin": "n08",
+   "destination": "n00",
+   "value": 47.0525
+  },
+  {
+   "origin": "n08",
+   "destination": "n11",
+   "value": 62.252
+  },
+  {
+   "origin": "n09",
+   "destination": "n04",
+   "value": 352.4448
+  },
+  {
+   "origin": "n09",
+   "destination": "n19",
+   "value": 266.9618
+  },
+  {
+   "origin": "n09",
+   "destination": "n18",
+   "value": 346.2989
+  },
+  {
+   "origin": "n09",
+   "destination": "n22",
+   "value": 106.7621
+  },
+  {
+   "origin": "n10",
+   "destination": "n31",
+   "value": 303.5003
+  },
+  {
+   "origin": "n10",
+   "destination": "n18",
+   "value": 18.3446
+  },
+  {
+   "origin": "n10",
+   "destination": "n25",
+   "value": 104.6131
+  },
+  {
+   "origin": "n10",
+   "destination": "n03",
+   "value": 150.4845
+  },
+  {
+   "origin": "n10",
+   "destination": "n32",
+   "value": 270.1965
+  },
+  {
+   "origin": "n11",
+   "destination": "n28",
+   "value": 33.175
+  },
+  {
+   "origin": "n11",
+   "destination": "n27",
+   "value": 217.1923
+  },
+  {
+   "origin": "n11",
+   "destination": "n25",
+   "value": 609.8681
+  },
+  {
+   "origin": "n11",
+   "destination": "n22",
+   "value": 5.1232
+  },
+  {
+   "origin": "n11",
+   "destination": "n33",
+   "value": 118.5286
+  },
+  {
+   "origin": "n12",
+   "destination": "n01",
+   "value": 321.5963
+  },
+  {
+   "origin": "n12",
+   "destination": "n09",
+   "value": 301.6603
+  },
+  {
+   "origin": "n12",
+   "destination": "n32",
+   "value": 27.6739
+  },
+  {
+   "origin": "n12",
+   "destination": "n27",
+   "value": 376.8073
+  },
+  {
+   "origin": "n12",
+   "destination": "n20",
+   "value": 627.4266
+  },
+  {
+   "origin": "n13",
+   "destination": "n18",
+   "value": 48.7255
+  },
+  {
+   "origin": "n13",
+   "destination": "n06",
+   "value": 470.9855
+  },
+  {
+   "origin": "n13",
+   "destination": "n31",
+   "value": 28.283
+  },
+  {
+   "origin": "n13",
+   "destination": "n22",
+   "value": 219.9466
+  },
+  {
+   "origin": "n13",
+   "destination": "n05",
+   "value": 411.7016
+  },
+  {
+   "origin": "n14",
+   "destination": "n06",
+   "value": 584.2829
+  },
+  {
+   "origin": "n14",
+   "destination": "n07",
+   "value": 138.9955
+  },
+  {
+   "origin": "n14",
+   "destination": "n08",
+   "value": 311.6515
+  },
+  {
+   "origin": "n14",
+   "destination": "n12",
+   "value": 44.2425
+  },
+  {
+   "origin": "n15",
+   "destination": "n23",
+   "value": 211.772
+  },
+  {
+   "origin": "n15",
+   "destination": "n19",
+   "value": 33.6517
+  },
+  {
+   "origin": "n15",
+   "destination": "n33",
+   "value": 123.0605
+  },
+  {
+   "origin": "n15",
+   "destination": "n18",
+   "value": 276.6031
+  },
+  {
+   "origin": "n16",
+   "destination": "n24",
+   "value": 38.1888
+  },
+  {
+   "origin": "n16",
+   "destination": "n15",
+   "value": 211.8793
+  },
+  {
+   "origin": "n16",
+   "destination": "n28",
+   "value": 135.7054
+  },
+  {
+   "origin": "n16",
+   "destination": "n00",
+   "value": 449.8303
+  },
+  {
+   "origin": "n16",
+   "destination": "n13",
+   "value": 12.7746
+  },
+  {
+   "origin": "n17",
+   "destination": "n15",
+   "value": 364.5762
+  },
+  {
+   "origin": "n17",
+   "destination": "n35",
+   "value": 311.2295
+  },
+  {
+   "origin": "n17",
+   "destination": "n25",
+   "value": 60.515
+  },
+  {
+   "origin": "n17",
+   "destination": "n33",
+   "value": 22.782
+  },
+  {
+   "origin": "n18",
+   "destination": "n10",
+   "value": 24.0184
+  },
+  {
+   "origin": "n18",
+   "destination": "n02",
+   "value": 38.9678
+  },
+  {
+   "origin": "n18",
+   "destination": "n28",
+   "value": 376.8799
+  },
+  {
+   "origin": "n18",
+   "destination": "n32",
+   "value": 500.8788
+  },
+  {
+   "origin": "n18",
+   "destination": "n30",
+   "value": 11.5452
+  },
+  {
+   "origin": "n19",
+   "destination": "n14",
+   "value": 358.7264
+  },
+  {
+   "origin": "n19",
+   "destination": "n30",
+   "value": 19.6224
+  },
+  {
+   "origin": "n19",
+   "destination": "n21",
+   "value": 294.8987
+  },
+  {
+   "origin": "n19",
+   "destination": "n08",
+   "value": 77.9091
+  },
+  {
+   "origin": "n19",
+   "destination": "n22",
+   "value": 500.8845
+  },
+  {
+   "origin": "n20",
+   "destination": "n11",
+   "value": 865.3921
+  },
+  {
+   "origin": "n20",
+   "destination": "n29",
+   "value": 774.5143
+  },
+  {
+   "origin": "n20",
+   "destination": "n00",
+   "value": 39.3325
+  },
+  {
+   "origin": "n20",
+   "destination": "n09",
+   "value": 554.8835
+  },
+  {
+   "origin": "n20",
+   "destination": "n34",
+   "value": 735.6399
+  },
+  {
+   "origin": "n21",
+   "destination": "n26",
+   "value": 37.1003
+  },
+  {
+   "origin": "n21",
+   "destination": "n23",
+   "value": 761.7681
+  },
+  {
+   "origin": "n21",
+   "destination": "n03",
+   "value": 149.8926
+  },
+  {
+   "origin": "n21",
+   "destination": "n27",
+   "value": 158.0188
+  },
+  {
+   "origin": "n21",
+   "destination": "n15",
+   "value": 137.6817
+  },
+  {
+   "origin": "n22",
+   "destination": "n20",
+   "value": 143.0909
+  },
+  {
+   "origin": "n22",
+   "destination": "n33",
+   "value": 82.3808
+  },
+  {
+   "origin": "n22",
+   "destination": "n26",
+   "value": 193.2863
+  },
+  {
+   "origin": "n22",
+   "destination": "n02",
+   "value": 411.7855
+  },
+  {
+   "origin": "n22",
+   "destination": "n16",
+   "value": 252.5554
+  },
+  {
+   "origin": "n23",
+   "destination": "n20",
+   "value": 430.2221
+  },
+  {
+   "origin": "n23",
+   "destination": "n24",
+   "value": 105.6435
+  },
+  {
+   "origin": "n23",
+   "destination": "n22",
+   "value": 104.2981
+  },
+  {
+   "origin": "n23",
+   "destination": "n25",
+   "value": 404.6678
+  },
+  {
+   "origin": "n23",
+   "destination": "n16",
+   "value": 173.8072
+  },
+  {
+   "origin": "n24",
+   "destination": "n08",
+   "value": 273.9614
+  },
+  {
+   "origin": "n24",
+   "destination": "n28",
+   "value": 107.5061
+  },
+  {
+   "origin": "n24",
+   "destination": "n16",
+   "value": 464.3848
+  },
+  {
+   "origin": "n24",
+   "destination": "n31",
+   "value": 393.2106
+  },
+  {
+   "origin": "n24",
+   "destination": "n06",
+   "value": 18.1901
+  },
+  {
+   "origin": "n25",
+   "destination": "n18",
+   "value": 189.4749
+  },
+  {
+   "origin": "n25",
+   "destination": "n00",
+   "value": 751.6482
+  },
+  {
+   "origin": "n25",
+   "destination": "n17",
+   "value": 53.2487
+  },
+  {
+   "origin": "n25",
+   "destination": "n30",
+   "value": 15.0358
+  },
+  {
+   "origin": "n25",
+   "destination": "n14",
+   "value": 3.1555
+  },
+  {
+   "origin": "n26",
+   "destination": "n21",
+   "value": 158.9001
+  },
+  {
+   "origin": "n26",
+   "destination": "n28",
+   "value": 206.5729
+  },
+  {
+   "origin": "n26",
+   "destination": "n29",
+   "value": 250.0014
+  },
+  {
+   "origin": "n26",
+   "destination": "n17",
+   "value": 194.3674
+  },
+  {
+   "origin": "n26",
+   "destination": "n23",
+   "value": 398.4357
+  },
+  {
+   "origin": "n27",
+   "destination": "n30",
+   "value": 129.1466
+  },
+  {
+   "origin": "n27",
+   "destination": "n25",
+   "value": 308.9615
+  },
+  {
+   "origin": "n27",
+   "destination": "n11",
+   "value": 294.3146
+  },
+  {
+   "origin": "n27",
+   "destination": "n24",
+   "value": 114.5431
+  },
+  {
+   "origin": "n28",
+   "destination": "n15",
+   "value": 408.0226
+  },
+  {
+   "origin": "n28",
+   "destination": "n15",
+   "value": 17.5854
+  },
+  {
+   "origin": "n28",
+   "destination": "n24",
+   "value": 2.4575
+  },
+  {
+   "origin": "n28",
+   "destination": "n06",
+   "value": 39.8801
+  },
+  {
+   "origin": "n28",
+   "destination": "n13",
+   "value": 305.5625
+  },
+  {
+   "origin": "n29",
+   "destination": "n21",
+   "value": 14.9923
+  },
+  {
+   "origin": "n29",
+   "destination": "n18",
+   "value": 201.992
+  },
+  {
+   "origin": "n29",
+   "destination": "n31",
+   "value": 58.5492
+  },
+  {
+   "origin": "n30",
+   "destination": "n11",
+   "value": 522.4338
+  },
+  {
+   "origin": "n30",
+   "destination": "n28",
+   "value": 482.3762
+  },
+  {
+   "origin": "n30",
+   "destination": "n04",
+   "value": 130.366
+  },
+  {
+   "origin": "n30",
+   "destination": "n03",
+   "value": 779.0574
+  },
+  {
+   "origin": "n30",
+   "destination": "n28",
+   "value": 249.962
+  },
+  {
+   "origin": "n31",
+   "destination": "n18",
+   "value": 168.8881
+  },
+  {
+   "origin": "n31",
+   "destination": "n35",
+   "value": 824.5828
+  },
+  {
+   "origin": "n31",
+   "destination": "n14",
+   "value": 44.9011
+  },
+  {
+   "origin": "n31",
+   "destination": "n28",
+   "value": 132.6008
+  },
+  {
+   "origin": "n31",
+   "destination": "n12",
+   "value": 574.426
+  },
+  {
+   "origin": "n32",
+   "destination": "n02",
+   "value": 143.3244
+  },
+  {
+   "origin": "n32",
+   "destination": "n18",
+   "value": 215.9635
+  },
+  {
+   "origin": "n32",
+   "destination": "n26",
+   "value": 191.3844
+  },
+  {
+   "origin": "n32",
+   "destination": "n12",
+   "value": 10.3195
+  },
+  {
+   "origin": "n32",
+   "destination": "n01",
+   "value": 99.8371
+  },
+  {
+   "origin": "n33",
+   "destination": "n26",
+   "value": 565.1673
+  },
+  {
+   "origin": "n33",
+   "destination": "n25",
+   "value": 409.4045
+  },
+  {
+   "origin": "n33",
+   "destination": "n13",
+   "value": 276.2628
+  },
+  {
+   "origin": "n33",
+   "destination": "n24",
+   "value": 187.1164
+  },
+  {
+   "origin": "n33",
+   "destination": "n06",
+   "value": 107.7468
+  },
+  {
+   "origin": "n34",
+   "destination": "n33",
+   "value": 341.9633
+  },
+  {
+   "origin": "n34",
+   "destination": "n28",
+   "value": 76.5989
+  },
+  {
+   "origin": "n34",
+   "destination": "n20",
+   "value": 127.5262
+  },
+  {
+   "origin": "n34",
+   "destination": "n28",
+   "value": 300.7115
+  },
+  {
+   "origin": "n34",
+   "destination": "n23",
+   "value": 514.3223
+  },
+  {
+   "origin": "n35",
+   "destination": "n23",
+   "value": 25.8502
+  },
+  {
+   "origin": "n35",
+   "destination": "n32",
+   "value": 332.9366
+  },
+  {
+   "origin": "n35",
+   "destination": "n01",
+   "value": 299.2234
+  },
+  {
+   "origin": "n35",
+   "destination": "n21",
+   "value": 408.8158
+  },
+  {
+   "origin": "n35",
+   "destination": "n07",
+   "value": 255.2774
+  }
+ ]
+}

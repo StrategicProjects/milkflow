@@ -1,0 +1,50 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "milkflow"
+description = "Simplified flow maps in the style of a metro map: aggregate, filter, route origin-destination flows through shared corridors, draw SVG"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+keywords = ["flow map", "origin-destination", "metro map", "schematic", "svg", "cartography"]
+# The version comes from Cargo.toml (0.1.0).
+dynamic = ["version"]
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Typing :: Typed",
+]
+authors = [{ name = "André Leite", email = "leite@castlab.org" }]
+
+[project.urls]
+Homepage = "https://strategicprojects.github.io/milkflow/"
+Repository = "https://github.com/StrategicProjects/milkflow"
+Documentation = "https://strategicprojects.github.io/milkflow/"
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+test = ["pytest>=7", "pandas>=1.5"]
+
+[tool.maturin]
+# Mixed layout: the Python package in python/milkflow, the Rust extension
+# as milkflow._milkflow.
+python-source = "python"
+module-name = "milkflow._milkflow"
+# `abi3-py39` is set in Cargo.toml: one wheel per platform (cp39-abi3).
+strip = true
+# Leftovers of `maturin develop` and of test runs in the source tree.
+exclude = ["python/milkflow/__pycache__/**", "python/milkflow/*.so", "python/milkflow/*.pyd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "python/milkflow"]
+addopts = "--doctest-modules"

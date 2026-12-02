@@ -1,0 +1,117 @@
+# milkflow
+
+**Flow maps that read like a metro map.** Instead of one line per
+origin–destination pair, `milkflow` aggregates places, keeps the pairs that
+matter, routes every flow through a few shared corridors and draws the
+result — with widths by volume and an honest account of what was left out.
+
+![The urban network of Pernambuco drawn as corridors](exemplos/regic-pinned.svg)
+
+The same data as one straight line per pair:
+
+![The same flows as straight lines](exemplos/regic-all-pairs.svg)
+
+> **Experimental.** Version 0.1: the API and the drawing contract may change
+> before 1.0. A corridor is a *graphical aggregation*, not an observed route.
+
+Documentation, gallery and a playground that runs in the browser:
+<https://strategicprojects.github.io/milkflow/> (English, Português, Español,
+Français).
+
+## What it does
+
+- **Corridors, not spaghetti**: a sparse skeleton (Delaunay + pruning) that
+  all flows are routed through; classed widths (1–2–5); every figure says
+  how much of the volume it shows.
+- **Three layouts**: geographic, *pinned* (places stay on the map, segments
+  bend to 0°/45°/90°) and *schematic* (octilinear, like a transit diagram).
+- **Lines by category**: one coloured line per category (transport mode,
+  product, period…), ordered to avoid crossings.
+- **Filters** for dense matrices: top-k per place, dominant flows (Nystuen &
+  Dacey), disparity (Serrano et al.), largest, share, threshold.
+- **Outputs**: SVG, a self-contained interactive HTML page (zoom, focus, rich
+  tooltips), TikZ for LaTeX, and a JSON drawing contract for your own
+  renderer.
+- **Styles**: themes (light, dark, print, base map), palettes, parallel
+  rails, one lane per direction, round / mitre / smooth corners; legends and
+  tooltips in Portuguese, English, Spanish or French.
+- **Deterministic**: the same input gives the same bytes from Rust,
+  JavaScript (WebAssembly), Python and R.
+
+![A synthetic city with one line per transport mode](exemplos/city-lines.svg)
+
+## Packages
+
+| Language | Package | Source |
+|---|---|---|
+| Rust | `milkflow` (library), `milkflow-cli` (command line) | `crates/milk`, `crates/milk-cli` |
+| JavaScript / TypeScript | `milkflow` (WebAssembly) | `crates/milk-wasm` |
+| Python | `milkflow` | `crates/milk-py` |
+| R | `milkflow` | `r/milkflow` |
+
+The packages are **not yet published** to crates.io, npm, PyPI or CRAN; for
+now, build from this repository.
+
+## Command line
+
+```sh
+cargo install --git https://github.com/StrategicProjects/milkflow milkflow-cli
+
+milkflow exemplos/cidade.json --schematic --html --out out --name city
+# out/city-corredores.svg   the corridors, geographic
+# out/city-esquematico.svg  the schematic drawing
+# out/city.html             the interactive page
+# out/city-spec.json        the drawing contract
+```
+
+`milkflow INPUT.json` takes a JSON file with `nodes` (`id`, `x`, `y`, and
+optionally `label`, `group`) and `flows` (`origin`, `destination`, `value`,
+optionally `category`). A few options:
+
+```sh
+milkflow in.json --pin --corners smooth          # places stay on the map
+milkflow in.json --schematic --theme dark --palette amber
+milkflow in.json --directions split --direction-colours
+milkflow in.json --filter dominant --group        # dominant flows between groups
+milkflow in.json --tikz standalone --lang fr      # LaTeX, French legend
+```
+
+A Homebrew formula is in `packaging/homebrew/`.
+
+## Library
+
+```rust
+let out = milkflow::pipeline::run_json(input_json, r#"{"schematic": true}"#)?;
+```
+
+```js
+import { flowmap } from "milkflow";
+const { svg, schematicSvg, spec } = flowmap(input, { schematic: true });
+```
+
+```python
+import milkflow
+m = milkflow.flowmap(nodes, flows, schematic=True)
+m.svg
+```
+
+```r
+library(milkflow)
+m <- flowmap(nodes, flows, schematic = TRUE)
+plot(m)
+```
+
+## Development
+
+```sh
+cargo test --workspace            # the core and the command line
+crates/milk-wasm/build.sh         # the npm package (needs wasm-pack)
+site/build.sh                     # the documentation site, into site/dist
+tools/galeria.sh                  # a gallery of styles, into out/galeria
+```
+
+Minimum Rust version: 1.85.
+
+## Licence
+
+MIT or Apache-2.0, at your option.

@@ -1,0 +1,16 @@
+[package]
+name = "milkflow"
+description = "Simplified flow maps: aggregate, filter, route flows through shared corridors, draw"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+# 1.1 declares rust-version 1.87; 1.0.2 has the same API and output.
+delaunator = "=1.0.2"

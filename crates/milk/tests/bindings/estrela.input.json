@@ -1,0 +1,189 @@
+{
+ "nodes": [
+  {
+   "id": "hub",
+   "x": 0,
+   "y": 0,
+   "label": "Centro"
+  },
+  {
+   "id": "f0",
+   "x": 10,
+   "y": 0,
+   "label": "Folha 0",
+   "weight": 1
+  },
+  {
+   "id": "f1",
+   "x": 0,
+   "y": 10,
+   "label": "Folha 1",
+   "weight": 2
+  },
+  {
+   "id": "f2",
+   "x": -10,
+   "y": 0,
+   "label": "Folha 2",
+   "weight": 3
+  },
+  {
+   "id": "f3",
+   "x": 0,
+   "y": -10,
+   "label": "Folha 3",
+   "weight": 4
+  },
+  {
+   "id": "f4",
+   "x": 7,
+   "y": 7,
+   "label": "Folha 4",
+   "weight": 5
+  }
+ ],
+ "flows": [
+  {
+   "origin": "f0",
+   "destination": "f1",
+   "value": 3,
+   "category": "bus"
+  },
+  {
+   "origin": "f0",
+   "destination": "f2",
+   "value": 4,
+   "category": "car"
+  },
+  {
+   "origin": "f0",
+   "destination": "f3",
+   "value": 5,
+   "category": "bus"
+  },
+  {
+   "origin": "f0",
+   "destination": "f4",
+   "value": 6,
+   "category": "car"
+  },
+  {
+   "origin": "f1",
+   "destination": "f0",
+   "value": 4,
+   "category": "bus"
+  },
+  {
+   "origin": "f1",
+   "destination": "f2",
+   "value": 8,
+   "category": "bus"
+  },
+  {
+   "origin": "f1",
+   "destination": "f3",
+   "value": 10,
+   "category": "car"
+  },
+  {
+   "origin": "f1",
+   "destination": "f4",
+   "value": 12,
+   "category": "bus"
+  },
+  {
+   "origin": "f2",
+   "destination": "f0",
+   "value": 6,
+   "category": "car"
+  },
+  {
+   "origin": "f2",
+   "destination": "f1",
+   "value": 9,
+   "category": "bus"
+  },
+  {
+   "origin": "f2",
+   "destination": "f3",
+   "value": 15,
+   "category": "bus"
+  },
+  {
+   "origin": "f2",
+   "destination": "f4",
+   "value": 18,
+   "category": "car"
+  },
+  {
+   "origin": "f3",
+   "destination": "f0",
+   "value": 8,
+   "category": "bus"
+  },
+  {
+   "origin": "f3",
+   "destination": "f1",
+   "value": 12,
+   "category": "car"
+  },
+  {
+   "origin": "f3",
+   "destination": "f2",
+   "value": 16,
+   "category": "bus"
+  },
+  {
+   "origin": "f3",
+   "destination": "f4",
+   "value": 24,
+   "category": "bus"
+  },
+  {
+   "origin": "f4",
+   "destination": "f0",
+   "value": 10,
+   "category": "car"
+  },
+  {
+   "origin": "f4",
+   "destination": "f1",
+   "value": 15,
+   "category": "bus"
+  },
+  {
+   "origin": "f4",
+   "destination": "f2",
+   "value": 20,
+   "category": "car"
+  },
+  {
+   "origin": "f4",
+   "destination": "f3",
+   "value": 25,
+   "category": "bus"
+  }
+ ],
+ "skeleton": [
+  [
+   "hub",
+   "f0"
+  ],
+  [
+   "hub",
+   "f1"
+  ],
+  [
+   "hub",
+   "f2"
+  ],
+  [
+   "hub",
+   "f3"
+  ],
+  [
+   "hub",
+   "f4"
+  ]
+ ]
+}

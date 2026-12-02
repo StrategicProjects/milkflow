@@ -1,0 +1,268 @@
+{
+  "version": "0.1",
+  "crs": null,
+  "units": null,
+  "meta": {
+    "params": {
+      "group": false,
+      "k": 3,
+      "max_stretch": null,
+      "mu": 4.0,
+      "represent": "all",
+      "skeleton": "input"
+    },
+    "accounting": {
+      "total": 6300.5,
+      "routed": 6300.5,
+      "internal": 0.0,
+      "filtered": 0.0,
+      "unroutable": 0.0,
+      "pairs": 5,
+      "pairs_routed": 5
+    },
+    "metrics": {
+      "input_nodes": 6,
+      "places": 6,
+      "segments": 5,
+      "drawn_length": 49.89949493661167,
+      "stretch_mean": 1.0654164376146313,
+      "stretch_max": 1.414213562373095,
+      "place_coverage_min": 1.0,
+      "place_coverage_median": 1.0,
+      "classes_used": 2
+    },
+    "warnings": []
+  },
+  "nodes": [
+    {
+      "id": "f0",
+      "kind": "place",
+      "geo": [
+        10.0,
+        0.0
+      ],
+      "pos": [
+        10.0,
+        0.0
+      ],
+      "size": 50.5,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Folha 0",
+      "members": 1
+    },
+    {
+      "id": "f1",
+      "kind": "place",
+      "geo": [
+        0.0,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        10.0
+      ],
+      "size": 50.0,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Folha 1",
+      "members": 1
+    },
+    {
+      "id": "f2",
+      "kind": "place",
+      "geo": [
+        -10.0,
+        0.0
+      ],
+      "pos": [
+        -10.0,
+        0.0
+      ],
+      "size": 5050.0,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Folha 2",
+      "members": 1
+    },
+    {
+      "id": "f3",
+      "kind": "place",
+      "geo": [
+        0.0,
+        -10.0
+      ],
+      "pos": [
+        0.0,
+        -10.0
+      ],
+      "size": 50.5,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Folha 3",
+      "members": 1
+    },
+    {
+      "id": "f4",
+      "kind": "place",
+      "geo": [
+        7.0,
+        7.0
+      ],
+      "pos": [
+        7.0,
+        7.0
+      ],
+      "size": 6200.0,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Folha 4",
+      "members": 1
+    },
+    {
+      "id": "hub",
+      "kind": "place",
+      "geo": [
+        0.0,
+        0.0
+      ],
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": 1200.0,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "hub",
+      "members": 1
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "a": 0,
+      "b": 5,
+      "path": [
+        [
+          10.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "flow_ab": 50.0,
+      "flow_ba": 0.5,
+      "class": 0
+    },
+    {
+      "id": 1,
+      "a": 1,
+      "b": 5,
+      "path": [
+        [
+          0.0,
+          10.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "flow_ab": 50.0,
+      "flow_ba": 0.0,
+      "class": 0
+    },
+    {
+      "id": 2,
+      "a": 2,
+      "b": 5,
+      "path": [
+        [
+          -10.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "flow_ab": 0.0,
+      "flow_ba": 5050.0,
+      "class": 4
+    },
+    {
+      "id": 3,
+      "a": 3,
+      "b": 5,
+      "path": [
+        [
+          0.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "flow_ab": 0.5,
+      "flow_ba": 50.0,
+      "class": 0
+    },
+    {
+      "id": 4,
+      "a": 4,
+      "b": 5,
+      "path": [
+        [
+          7.0,
+          7.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "flow_ab": 5000.0,
+      "flow_ba": 1200.0,
+      "class": 4
+    }
+  ],
+  "legend": {
+    "width_classes": [
+      {
+        "class": 0,
+        "min": 50.0,
+        "max": 100.0
+      },
+      {
+        "class": 1,
+        "min": 100.0,
+        "max": 200.0
+      },
+      {
+        "class": 2,
+        "min": 200.0,
+        "max": 1000.0
+      },
+      {
+        "class": 3,
+        "min": 1000.0,
+        "max": 2000.0
+      },
+      {
+        "class": 4,
+        "min": 2000.0,
+        "max": 6200.0
+      }
+    ]
+  },
+  "boundary": []
+}

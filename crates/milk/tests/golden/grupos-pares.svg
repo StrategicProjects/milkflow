@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900.0" height="625.1" viewBox="0 0 900.0 625.1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" role="img">
+<title>Teste</title>
+<desc>9 linhas retas, uma por par · 76% do volume</desc>
+<rect width="900.0" height="625.1" fill="#FBFAF7"/>
+<clipPath id="mapa"><rect width="900.0" height="554.2"/></clipPath>
+<g clip-path="url(#mapa)">
+<g stroke="#CDCAC1" stroke-width="0.8" stroke-linejoin="round">
+<path d="M57.0 535.2 L843.0 535.2 L843.0 76.8 L57.0 76.8 L57.0 535.2" fill="#F0EFE9"/>
+</g>
+<g fill="none" stroke="#C9372C" stroke-opacity="0.32" stroke-linecap="round">
+<line x1="777.5" y1="437.0" x2="613.8" y2="142.2" stroke-width="0.80"><title>Cabo &amp; &lt;Ipojuca&gt; → Paulista: 1</title></line>
+<line x1="613.8" y1="142.2" x2="777.5" y2="437.0" stroke-width="0.80"><title>Paulista → Cabo &amp; &lt;Ipojuca&gt;: 2</title></line>
+<line x1="122.5" y1="469.8" x2="613.8" y2="142.2" stroke-width="0.80"><title>Jaboatão → Paulista: 3</title></line>
+<line x1="777.5" y1="437.0" x2="316.9" y2="356.2" stroke-width="0.80"><title>Cabo &amp; &lt;Ipojuca&gt; → Recife: 90</title></line>
+<line x1="613.8" y1="142.2" x2="384.5" y2="175.0" stroke-width="3.00"><title>Paulista → Olinda: 120</title></line>
+<line x1="384.5" y1="175.0" x2="316.9" y2="356.2" stroke-width="5.50"><title>Olinda → Recife: 260</title></line>
+<line x1="316.9" y1="356.2" x2="384.5" y2="175.0" stroke-width="5.50"><title>Recife → Olinda: 300</title></line>
+<line x1="316.9" y1="356.2" x2="122.5" y2="469.8" stroke-width="5.50"><title>Recife → Jaboatão: 380</title></line>
+<line x1="122.5" y1="469.8" x2="316.9" y2="356.2" stroke-width="5.50"><title>Jaboatão → Recife: 410</title></line>
+</g>
+<g fill="#FBFAF7">
+<circle cx="384.5" cy="175.0" r="9.36"/>
+<circle cx="316.9" cy="356.2" r="14.80"/>
+<circle cx="777.5" cy="437.0" r="4.80"/>
+<circle cx="122.5" cy="469.8" r="9.96"/>
+<circle cx="613.8" cy="142.2" r="5.04"/>
+</g>
+<g fill="none" stroke="#BFC3C8">
+<circle cx="316.9" cy="356.2" r="12.00" stroke-width="2.00"/>
+</g>
+<g stroke="#9AA0A6" stroke-width="1.6" stroke-linecap="round">
+<line x1="781.4" y1="437.7" x2="795.2" y2="440.1"/>
+<line x1="617.9" y1="141.7" x2="631.8" y2="139.7"/>
+</g>
+<g fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5">
+<g class="place" data-node="0"><circle cx="384.5" cy="175.0" r="7.56"><title>Olinda
+Origem e destino (desenhado): 680</title></circle></g>
+<g class="place" data-node="1"><circle cx="316.9" cy="356.2" r="11.00"><title>Recife
+Origem e destino (desenhado): 1.440
+Interno: 500
+Agrega 2 nós</title></circle></g>
+<g class="place" data-node="2"><circle cx="777.5" cy="437.0" r="3.00"><title>Cabo &amp; &lt;Ipojuca&gt;
+Origem e destino (desenhado): 92
+Não desenhado: sai 1, chega 0</title></circle></g>
+<g class="place" data-node="3"><circle cx="122.5" cy="469.8" r="8.16"><title>Jaboatão
+Origem e destino (desenhado): 793</title></circle></g>
+<g class="place" data-node="4"><circle cx="613.8" cy="142.2" r="3.24"><title>Paulista
+Origem e destino (desenhado): 125
+Não desenhado: sai 0, chega 1</title></circle></g>
+</g>
+</g>
+<g stroke="#FBFAF7" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
+<text class="label" data-node="1" x="328.9" y="378.3" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">Recife</text>
+<text class="label" data-node="3" x="130.9" y="488.2" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">Jaboatão</text>
+<text class="label" data-node="0" x="392.4" y="193.0" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">Olinda</text>
+<text class="label" data-node="4" x="618.4" y="157.1" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">Paulista</text>
+<text class="label" data-node="2" x="782.0" y="429.7" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">Cabo &amp; &lt;Ipojuca&gt;</text>
+</g>
+<text x="40.0" y="42.1" font-size="18.1" font-weight="700" fill="#1D1E20">Teste</text>
+<line x1="40.0" y1="558.2" x2="860.0" y2="558.2" stroke="#E2E0DA" stroke-width="1"/>
+<g font-size="10.4" fill="#5E636A">
+<text x="40.0" y="576.2" font-weight="700" fill="#1D1E20">Espessura = volume</text>
+<line x1="161.3" y1="572.9" x2="185.8" y2="572.9" stroke="#C9372C" stroke-width="1.50" stroke-linecap="round"/>
+<text x="192.6" y="576.2">92–100</text>
+<line x1="246.9" y1="572.9" x2="269.9" y2="572.9" stroke="#C9372C" stroke-width="3.00" stroke-linecap="round"/>
+<text x="277.4" y="576.2">100–200</text>
+<line x1="338.8" y1="572.9" x2="359.3" y2="572.9" stroke="#C9372C" stroke-width="5.50" stroke-linecap="round"/>
+<text x="368.1" y="576.2">200–500</text>
+<line x1="431.3" y1="572.9" x2="448.3" y2="572.9" stroke="#C9372C" stroke-width="9.00" stroke-linecap="round"/>
+<text x="458.8" y="576.2">500–793</text>
+<circle cx="523.4" cy="572.9" r="5" fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5"/>
+<text x="535.4" y="576.2">origem e destino</text>
+<circle cx="637.7" cy="572.9" r="5.5" fill="none" stroke="#BFC3C8" stroke-width="3"/>
+<circle cx="637.7" cy="572.9" r="4" fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5"/>
+<text x="650.7" y="576.2">fluxo interno</text>
+<line x1="735.1" y1="572.9" x2="742.6" y2="572.9" stroke="#9AA0A6" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="729.6" cy="572.9" r="4" fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5"/>
+<text x="749.6" y="576.2">fluxo não desenhado</text>
+<text x="40.0" y="596.8">9 linhas retas, uma por par · 76% do volume</text>
+</g>
+</svg>

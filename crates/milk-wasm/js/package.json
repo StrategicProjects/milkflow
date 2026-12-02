@@ -1,0 +1,52 @@
+{
+  "name": "milkflow",
+  "version": "0.1.0",
+  "description": "Simplified flow maps in the style of a metro map: aggregate, filter, route origin-destination flows through shared corridors, draw SVG (WebAssembly)",
+  "license": "MIT OR Apache-2.0",
+  "author": "André Leite <leite@castlab.org>",
+  "homepage": "https://strategicprojects.github.io/milkflow/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StrategicProjects/milkflow.git"
+  },
+  "keywords": [
+    "flow map",
+    "origin-destination",
+    "metro map",
+    "schematic",
+    "svg",
+    "cartography",
+    "webassembly"
+  ],
+  "type": "module",
+  "main": "./node.js",
+  "module": "./index.js",
+  "browser": "./index.js",
+  "types": "./milkflow.d.ts",
+  "exports": {
+    ".": {
+      "types": "./milkflow.d.ts",
+      "node": "./node.js",
+      "default": "./index.js"
+    },
+    "./milkflow_bg.wasm": "./wasm/milkflow_bg.wasm",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "node.js",
+    "core.js",
+    "milkflow.d.ts",
+    "wasm/milkflow.js",
+    "wasm/milkflow_bg.wasm",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "sideEffects": [
+    "./node.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "milkflow-tests",
+  "private": true,
+  "type": "module",
+  "description": "Tests of the built npm package: installs pkg/milkflow-<version>.tgz like a user would.",
+  "scripts": {
+    "test": "node --test && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "milkflow": "file:../../pkg/milkflow-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

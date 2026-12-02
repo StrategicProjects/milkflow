@@ -1,0 +1,74 @@
+The authors of the Rust crates bundled in src/rust/vendor.tar.xz.
+Emails removed; see each crate's manifest (vendor/<crate>/Cargo.toml).
+
+milkflow (version 0.1.0), the core crate: the milkflow authors (see DESCRIPTION)
+
+delaunator (version 1.0.2):
+  Vladimir Agafonkin
+
+extendr-api (version 0.9.0):
+  the extendr-api developers
+
+extendr-ffi (version 0.9.0):
+  the extendr-ffi developers
+
+extendr-macros (version 0.9.0):
+  the extendr-macros developers
+
+itoa (version 1.0.19):
+  David Tolnay
+
+lazy_static (version 1.5.1):
+  Marvin Löbel
+
+memchr (version 2.8.3):
+  Andrew Gallant
+  bluss
+
+once_cell (version 1.21.4):
+  Aleksey Kladov
+
+paste (version 1.0.15):
+  David Tolnay
+
+proc-macro2 (version 1.0.107):
+  David Tolnay
+  Alex Crichton
+
+quote (version 1.0.47):
+  David Tolnay
+
+readonly (version 0.2.14):
+  David Tolnay
+
+robust (version 0.2.3):
+  The Spade Developers
+  The GeoRust Developers
+
+serde (version 1.0.229):
+  Erick Tryzelaar
+  David Tolnay
+
+serde_core (version 1.0.229):
+  Erick Tryzelaar
+  David Tolnay
+
+serde_derive (version 1.0.229):
+  Erick Tryzelaar
+  David Tolnay
+
+serde_json (version 1.0.154):
+  the serde_json developers
+
+syn (version 2.0.119):
+  David Tolnay
+
+syn (version 3.0.10):
+  David Tolnay
+
+unicode-ident (version 1.0.27):
+  David Tolnay
+
+zmij (version 1.0.23):
+  David Tolnay
+

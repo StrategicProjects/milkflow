@@ -1,0 +1,4 @@
+/build/
+/pkg/
+/tests/js/node_modules/
+/tests/js/package-lock.json

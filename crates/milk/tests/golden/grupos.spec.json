@@ -1,0 +1,250 @@
+{
+  "version": "0.1",
+  "crs": "EPSG:31985",
+  "units": "km",
+  "meta": {
+    "params": {
+      "group": true,
+      "k": 1,
+      "max_stretch": null,
+      "mu": 4.0,
+      "represent": "design",
+      "skeleton": "delaunay"
+    },
+    "accounting": {
+      "total": 2066.0,
+      "routed": 1565.0,
+      "internal": 500.0,
+      "filtered": 1.0,
+      "unroutable": 0.0,
+      "pairs": 9,
+      "pairs_routed": 8
+    },
+    "metrics": {
+      "input_nodes": 6,
+      "places": 5,
+      "segments": 4,
+      "drawn_length": 68.26029906717821,
+      "stretch_mean": 1.0022990968464505,
+      "stretch_max": 2.647426762365557,
+      "place_coverage_min": 0.989247311827957,
+      "place_coverage_median": 1.0,
+      "classes_used": 3
+    },
+    "warnings": []
+  },
+  "nodes": [
+    {
+      "id": "Olinda",
+      "kind": "place",
+      "geo": [
+        6.0,
+        12.0
+      ],
+      "pos": [
+        6.0,
+        12.0
+      ],
+      "size": 680.0,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Olinda",
+      "members": 1
+    },
+    {
+      "id": "Recife",
+      "kind": "place",
+      "geo": [
+        1.869140625,
+        0.9345703125
+      ],
+      "pos": [
+        1.869140625,
+        0.9345703125
+      ],
+      "size": 1440.0,
+      "internal": 500.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Recife",
+      "members": 2
+    },
+    {
+      "id": "c",
+      "kind": "place",
+      "geo": [
+        30.0,
+        -4.0
+      ],
+      "pos": [
+        30.0,
+        -4.0
+      ],
+      "size": 92.0,
+      "internal": 0.0,
+      "residual_out": 1.0,
+      "residual_in": 0.0,
+      "label": "Cabo & <Ipojuca>",
+      "members": 1
+    },
+    {
+      "id": "j",
+      "kind": "place",
+      "geo": [
+        -10.0,
+        -6.0
+      ],
+      "pos": [
+        -10.0,
+        -6.0
+      ],
+      "size": 793.0,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Jaboatão",
+      "members": 1
+    },
+    {
+      "id": "p",
+      "kind": "place",
+      "geo": [
+        20.0,
+        14.0
+      ],
+      "pos": [
+        20.0,
+        14.0
+      ],
+      "size": 125.0,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 1.0,
+      "label": "Paulista",
+      "members": 1
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "a": 0,
+      "b": 1,
+      "path": [
+        [
+          6.0,
+          12.0
+        ],
+        [
+          1.869140625,
+          0.9345703125
+        ]
+      ],
+      "flow_ab": 262.0,
+      "flow_ba": 303.0,
+      "class": 3
+    },
+    {
+      "id": 1,
+      "a": 0,
+      "b": 4,
+      "path": [
+        [
+          6.0,
+          12.0
+        ],
+        [
+          20.0,
+          14.0
+        ]
+      ],
+      "flow_ab": 3.0,
+      "flow_ba": 122.0,
+      "class": 1
+    },
+    {
+      "id": 2,
+      "a": 1,
+      "b": 2,
+      "path": [
+        [
+          1.869140625,
+          0.9345703125
+        ],
+        [
+          30.0,
+          -4.0
+        ]
+      ],
+      "flow_ab": 2.0,
+      "flow_ba": 90.0,
+      "class": 0
+    },
+    {
+      "id": 3,
+      "a": 1,
+      "b": 3,
+      "path": [
+        [
+          1.869140625,
+          0.9345703125
+        ],
+        [
+          -10.0,
+          -6.0
+        ]
+      ],
+      "flow_ab": 380.0,
+      "flow_ba": 413.0,
+      "class": 3
+    }
+  ],
+  "legend": {
+    "width_classes": [
+      {
+        "class": 0,
+        "min": 92.0,
+        "max": 100.0
+      },
+      {
+        "class": 1,
+        "min": 100.0,
+        "max": 200.0
+      },
+      {
+        "class": 2,
+        "min": 200.0,
+        "max": 500.0
+      },
+      {
+        "class": 3,
+        "min": 500.0,
+        "max": 793.0
+      }
+    ]
+  },
+  "boundary": [
+    [
+      [
+        -14.0,
+        -10.0
+      ],
+      [
+        34.0,
+        -10.0
+      ],
+      [
+        34.0,
+        18.0
+      ],
+      [
+        -14.0,
+        18.0
+      ],
+      [
+        -14.0,
+        -10.0
+      ]
+    ]
+  ]
+}

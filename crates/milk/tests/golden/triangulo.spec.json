@@ -1,0 +1,186 @@
+{
+  "version": "0.1",
+  "crs": null,
+  "units": null,
+  "meta": {
+    "params": {
+      "group": false,
+      "k": 3,
+      "max_stretch": null,
+      "mu": 4.0,
+      "represent": "all",
+      "skeleton": "delaunay"
+    },
+    "accounting": {
+      "total": 271.5,
+      "routed": 262.5,
+      "internal": 9.0,
+      "filtered": 0.0,
+      "unroutable": 0.0,
+      "pairs": 5,
+      "pairs_routed": 5
+    },
+    "metrics": {
+      "input_nodes": 4,
+      "places": 4,
+      "segments": 3,
+      "drawn_length": 116.36680149613264,
+      "stretch_mean": 1.0049963962620363,
+      "stretch_max": 1.1748738691712715,
+      "place_coverage_min": 1.0,
+      "place_coverage_median": 1.0,
+      "classes_used": 2
+    },
+    "warnings": []
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "place",
+      "geo": [
+        0.0,
+        0.0
+      ],
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": 222.5,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Alfa",
+      "members": 1
+    },
+    {
+      "id": "b",
+      "kind": "place",
+      "geo": [
+        40.0,
+        0.0
+      ],
+      "pos": [
+        40.0,
+        0.0
+      ],
+      "size": 200.0,
+      "internal": 9.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Beta",
+      "members": 1
+    },
+    {
+      "id": "c",
+      "kind": "place",
+      "geo": [
+        20.0,
+        30.0
+      ],
+      "pos": [
+        20.0,
+        30.0
+      ],
+      "size": 55.0,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Gama",
+      "members": 1
+    },
+    {
+      "id": "d",
+      "kind": "place",
+      "geo": [
+        60.0,
+        25.0
+      ],
+      "pos": [
+        60.0,
+        25.0
+      ],
+      "size": 47.5,
+      "internal": 0.0,
+      "residual_out": 0.0,
+      "residual_in": 0.0,
+      "label": "Delta",
+      "members": 1
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "a": 0,
+      "b": 1,
+      "path": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          0.0
+        ]
+      ],
+      "flow_ab": 120.0,
+      "flow_ba": 80.0,
+      "class": 2
+    },
+    {
+      "id": 1,
+      "a": 0,
+      "b": 2,
+      "path": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          30.0
+        ]
+      ],
+      "flow_ab": 15.0,
+      "flow_ba": 7.5,
+      "class": 0
+    },
+    {
+      "id": 2,
+      "a": 2,
+      "b": 3,
+      "path": [
+        [
+          20.0,
+          30.0
+        ],
+        [
+          60.0,
+          25.0
+        ]
+      ],
+      "flow_ab": 40.0,
+      "flow_ba": 7.5,
+      "class": 0
+    }
+  ],
+  "legend": {
+    "width_classes": [
+      {
+        "class": 0,
+        "min": 22.5,
+        "max": 50.0
+      },
+      {
+        "class": 1,
+        "min": 50.0,
+        "max": 100.0
+      },
+      {
+        "class": 2,
+        "min": 100.0,
+        "max": 200.0
+      }
+    ]
+  },
+  "boundary": []
+}

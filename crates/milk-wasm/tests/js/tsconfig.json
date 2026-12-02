@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": false,
+    "types": []
+  },
+  "files": ["full.ts", "usage.ts"]
+}

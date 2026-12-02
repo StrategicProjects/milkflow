@@ -1,0 +1,40 @@
+TARGET_DIR = ./rust/target
+LIBDIR = $(TARGET_DIR)/@LIBDIR@
+STATLIB = $(LIBDIR)/libmilkflow.a
+PKG_LIBS = -L$(LIBDIR) -lmilkflow
+
+all: $(SHLIB) rust_clean
+
+.PHONY: $(STATLIB)
+
+$(SHLIB): $(STATLIB)
+
+CARGOTMP = $(CURDIR)/.cargo
+VENDOR_DIR = $(CURDIR)/vendor
+MILK_DIR = $(CURDIR)/milk
+
+# The versions of cargo and rustc are reported by tools/msrv.R at configure
+# time. With rust/vendor.tar.xz (a source tarball) the vendored crates and
+# the core crate `milk` are unpacked here and cargo builds offline, with
+# CARGO_HOME inside the build directory; nothing is downloaded or written
+# outside it.
+$(STATLIB):
+	if [ -f ./rust/vendor.tar.xz ]; then \
+		echo "=== Using the vendored Rust sources (offline) ==="; \
+		rm -Rf $(VENDOR_DIR) $(MILK_DIR) && \
+		tar xf rust/vendor.tar.xz && \
+		mkdir -p $(CARGOTMP) && \
+		cp rust/vendor-config.toml $(CARGOTMP)/config.toml; \
+	fi
+
+	@CARGO_HOME_EXPORT@\
+	export PATH="$(PATH):$(HOME)/.cargo/bin" && \
+	@PANIC_EXPORTS@RUSTFLAGS="$(RUSTFLAGS) --print=native-static-libs" cargo build @CRAN_FLAGS@ --lib @PROFILE@ --manifest-path=./rust/Cargo.toml --target-dir $(TARGET_DIR) @TARGET@
+
+	rm -Rf $(CARGOTMP)
+
+rust_clean: $(SHLIB)
+	rm -Rf $(CARGOTMP) $(VENDOR_DIR) $(MILK_DIR) @CLEAN_TARGET@
+
+clean:
+	rm -Rf $(SHLIB) $(STATLIB) $(OBJECTS) $(TARGET_DIR) $(VENDOR_DIR) $(MILK_DIR)

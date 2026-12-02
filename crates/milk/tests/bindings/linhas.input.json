@@ -1,0 +1,658 @@
+{
+ "crs": "local",
+ "units": "km",
+ "nodes": [
+  {
+   "id": "centro",
+   "x": 0,
+   "y": 0,
+   "label": "Centro"
+  },
+  {
+   "id": "b0",
+   "x": 0,
+   "y": 10,
+   "label": "Bairro N"
+  },
+  {
+   "id": "b1",
+   "x": 8,
+   "y": 7,
+   "label": "Bairro NE"
+  },
+  {
+   "id": "b2",
+   "x": 11,
+   "y": 0,
+   "label": "Bairro L"
+  },
+  {
+   "id": "b3",
+   "x": 7,
+   "y": -8,
+   "label": "Bairro SE"
+  },
+  {
+   "id": "b4",
+   "x": 0,
+   "y": -11,
+   "label": "Bairro S"
+  },
+  {
+   "id": "b5",
+   "x": -8,
+   "y": -7,
+   "label": "Bairro SO"
+  },
+  {
+   "id": "b6",
+   "x": -10,
+   "y": 1,
+   "label": "Bairro O"
+  },
+  {
+   "id": "b7",
+   "x": -7,
+   "y": 8,
+   "label": "Bairro NO"
+  },
+  {
+   "id": "p0",
+   "x": 0,
+   "y": 22,
+   "label": "Periferia 0"
+  },
+  {
+   "id": "p1",
+   "x": 16,
+   "y": 15,
+   "label": "Periferia 1"
+  },
+  {
+   "id": "p2",
+   "x": 23,
+   "y": -1,
+   "label": "Periferia 2"
+  },
+  {
+   "id": "p3",
+   "x": 15,
+   "y": -17,
+   "label": "Periferia 3"
+  },
+  {
+   "id": "p4",
+   "x": -1,
+   "y": -23,
+   "label": "Periferia 4"
+  },
+  {
+   "id": "p5",
+   "x": -17,
+   "y": -15,
+   "label": "Periferia 5"
+  },
+  {
+   "id": "p6",
+   "x": -22,
+   "y": 2,
+   "label": "Periferia 6"
+  },
+  {
+   "id": "p7",
+   "x": -15,
+   "y": 17,
+   "label": "Periferia 7"
+  }
+ ],
+ "flows": [
+  {
+   "origin": "centro",
+   "destination": "b1",
+   "value": 42,
+   "category": "carro"
+  },
+  {
+   "origin": "centro",
+   "destination": "b5",
+   "value": 258,
+   "category": "onibus"
+  },
+  {
+   "origin": "centro",
+   "destination": "b6",
+   "value": 247
+  },
+  {
+   "origin": "centro",
+   "destination": "p3",
+   "value": 225
+  },
+  {
+   "origin": "centro",
+   "destination": "p4",
+   "value": 223,
+   "category": "onibus"
+  },
+  {
+   "origin": "centro",
+   "destination": "p5",
+   "value": 245,
+   "category": "metro"
+  },
+  {
+   "origin": "centro",
+   "destination": "p7",
+   "value": 165,
+   "category": "carro"
+  },
+  {
+   "origin": "b0",
+   "destination": "centro",
+   "value": 225,
+   "category": "carro"
+  },
+  {
+   "origin": "b0",
+   "destination": "b5",
+   "value": 175,
+   "category": "carro"
+  },
+  {
+   "origin": "b0",
+   "destination": "p2",
+   "value": 43,
+   "category": "onibus"
+  },
+  {
+   "origin": "b0",
+   "destination": "p4",
+   "value": 32,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b0",
+   "destination": "p5",
+   "value": 175,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b0",
+   "destination": "p7",
+   "value": 103,
+   "category": "onibus"
+  },
+  {
+   "origin": "b1",
+   "destination": "centro",
+   "value": 248,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b1",
+   "destination": "b2",
+   "value": 58,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b1",
+   "destination": "b6",
+   "value": 26
+  },
+  {
+   "origin": "b1",
+   "destination": "b7",
+   "value": 308,
+   "category": "metro"
+  },
+  {
+   "origin": "b1",
+   "destination": "p0",
+   "value": 202,
+   "category": "metro"
+  },
+  {
+   "origin": "b1",
+   "destination": "p5",
+   "value": 11,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b1",
+   "destination": "p6",
+   "value": 75,
+   "category": "metro"
+  },
+  {
+   "origin": "b1",
+   "destination": "p7",
+   "value": 224,
+   "category": "carro"
+  },
+  {
+   "origin": "b2",
+   "destination": "centro",
+   "value": 190,
+   "category": "carro"
+  },
+  {
+   "origin": "b2",
+   "destination": "b0",
+   "value": 177
+  },
+  {
+   "origin": "b2",
+   "destination": "b4",
+   "value": 228,
+   "category": "onibus"
+  },
+  {
+   "origin": "b3",
+   "destination": "b1",
+   "value": 146,
+   "category": "onibus"
+  },
+  {
+   "origin": "b3",
+   "destination": "p5",
+   "value": 105,
+   "category": "metro"
+  },
+  {
+   "origin": "b3",
+   "destination": "p7",
+   "value": 186,
+   "category": "carro"
+  },
+  {
+   "origin": "b4",
+   "destination": "b1",
+   "value": 233
+  },
+  {
+   "origin": "b4",
+   "destination": "b5",
+   "value": 199,
+   "category": "carro"
+  },
+  {
+   "origin": "b4",
+   "destination": "b6",
+   "value": 83,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b4",
+   "destination": "p2",
+   "value": 19,
+   "category": "metro"
+  },
+  {
+   "origin": "b4",
+   "destination": "p4",
+   "value": 283,
+   "category": "onibus"
+  },
+  {
+   "origin": "b4",
+   "destination": "p5",
+   "value": 241
+  },
+  {
+   "origin": "b5",
+   "destination": "centro",
+   "value": 56,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b5",
+   "destination": "p0",
+   "value": 266,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b5",
+   "destination": "p1",
+   "value": 132,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b5",
+   "destination": "p2",
+   "value": 50,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b5",
+   "destination": "p4",
+   "value": 154,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b5",
+   "destination": "p5",
+   "value": 122,
+   "category": "carro"
+  },
+  {
+   "origin": "b5",
+   "destination": "p7",
+   "value": 281,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b6",
+   "destination": "centro",
+   "value": 70,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b6",
+   "destination": "p0",
+   "value": 265,
+   "category": "carro"
+  },
+  {
+   "origin": "b6",
+   "destination": "p2",
+   "value": 163
+  },
+  {
+   "origin": "b6",
+   "destination": "p5",
+   "value": 15
+  },
+  {
+   "origin": "b6",
+   "destination": "p7",
+   "value": 43,
+   "category": "onibus"
+  },
+  {
+   "origin": "b7",
+   "destination": "centro",
+   "value": 51,
+   "category": "metro"
+  },
+  {
+   "origin": "b7",
+   "destination": "b0",
+   "value": 128,
+   "category": "onibus"
+  },
+  {
+   "origin": "b7",
+   "destination": "b1",
+   "value": 106,
+   "category": "onibus"
+  },
+  {
+   "origin": "b7",
+   "destination": "b2",
+   "value": 175,
+   "category": "carro"
+  },
+  {
+   "origin": "b7",
+   "destination": "b4",
+   "value": 164,
+   "category": "onibus"
+  },
+  {
+   "origin": "b7",
+   "destination": "b6",
+   "value": 61,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b7",
+   "destination": "p1",
+   "value": 208,
+   "category": "carro"
+  },
+  {
+   "origin": "b7",
+   "destination": "p2",
+   "value": 245,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b7",
+   "destination": "p5",
+   "value": 58,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "b7",
+   "destination": "p6",
+   "value": 121,
+   "category": "onibus"
+  },
+  {
+   "origin": "b7",
+   "destination": "p7",
+   "value": 288,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "p0",
+   "destination": "b3",
+   "value": 76,
+   "category": "onibus"
+  },
+  {
+   "origin": "p0",
+   "destination": "p2",
+   "value": 170,
+   "category": "onibus"
+  },
+  {
+   "origin": "p0",
+   "destination": "p3",
+   "value": 86,
+   "category": "carro"
+  },
+  {
+   "origin": "p0",
+   "destination": "p4",
+   "value": 136,
+   "category": "carro"
+  },
+  {
+   "origin": "p0",
+   "destination": "p5",
+   "value": 19,
+   "category": "carro"
+  },
+  {
+   "origin": "p0",
+   "destination": "p7",
+   "value": 245,
+   "category": "metro"
+  },
+  {
+   "origin": "p1",
+   "destination": "b0",
+   "value": 153,
+   "category": "metro"
+  },
+  {
+   "origin": "p1",
+   "destination": "b3",
+   "value": 278,
+   "category": "onibus"
+  },
+  {
+   "origin": "p2",
+   "destination": "b1",
+   "value": 167,
+   "category": "metro"
+  },
+  {
+   "origin": "p2",
+   "destination": "b3",
+   "value": 221,
+   "category": "metro"
+  },
+  {
+   "origin": "p2",
+   "destination": "b5",
+   "value": 10,
+   "category": "metro"
+  },
+  {
+   "origin": "p2",
+   "destination": "p1",
+   "value": 215,
+   "category": "onibus"
+  },
+  {
+   "origin": "p2",
+   "destination": "p3",
+   "value": 75,
+   "category": "metro"
+  },
+  {
+   "origin": "p3",
+   "destination": "p0",
+   "value": 38,
+   "category": "carro"
+  },
+  {
+   "origin": "p4",
+   "destination": "centro",
+   "value": 81,
+   "category": "metro"
+  },
+  {
+   "origin": "p4",
+   "destination": "b0",
+   "value": 265,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "p4",
+   "destination": "b3",
+   "value": 77,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "p4",
+   "destination": "b4",
+   "value": 240,
+   "category": "metro"
+  },
+  {
+   "origin": "p4",
+   "destination": "b7",
+   "value": 247,
+   "category": "metro"
+  },
+  {
+   "origin": "p4",
+   "destination": "p3",
+   "value": 145,
+   "category": "metro"
+  },
+  {
+   "origin": "p4",
+   "destination": "p7",
+   "value": 79,
+   "category": "carro"
+  },
+  {
+   "origin": "p5",
+   "destination": "b2",
+   "value": 222,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "p5",
+   "destination": "b3",
+   "value": 119,
+   "category": "onibus"
+  },
+  {
+   "origin": "p5",
+   "destination": "b4",
+   "value": 61,
+   "category": "onibus"
+  },
+  {
+   "origin": "p5",
+   "destination": "b7",
+   "value": 187,
+   "category": "carro"
+  },
+  {
+   "origin": "p5",
+   "destination": "p2",
+   "value": 221
+  },
+  {
+   "origin": "p5",
+   "destination": "p3",
+   "value": 298,
+   "category": "metro"
+  },
+  {
+   "origin": "p6",
+   "destination": "b2",
+   "value": 162,
+   "category": "metro"
+  },
+  {
+   "origin": "p6",
+   "destination": "b7",
+   "value": 53
+  },
+  {
+   "origin": "p6",
+   "destination": "p0",
+   "value": 29,
+   "category": "onibus"
+  },
+  {
+   "origin": "p6",
+   "destination": "p3",
+   "value": 140,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "p6",
+   "destination": "p5",
+   "value": 33,
+   "category": "metro"
+  },
+  {
+   "origin": "p7",
+   "destination": "b0",
+   "value": 235,
+   "category": "onibus"
+  },
+  {
+   "origin": "p7",
+   "destination": "b2",
+   "value": 293,
+   "category": "metro"
+  },
+  {
+   "origin": "p7",
+   "destination": "b3",
+   "value": 134,
+   "category": "bicicleta"
+  },
+  {
+   "origin": "p7",
+   "destination": "b5",
+   "value": 252,
+   "category": "metro"
+  },
+  {
+   "origin": "p7",
+   "destination": "p6",
+   "value": 182,
+   "category": "metro"
+  }
+ ]
+}

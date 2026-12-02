@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>milkflow in the browser</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; background: #fbfaf7; color: #222; }
+  #figure svg { max-width: 100%; height: auto; }
+  #status { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>milkflow</h1>
+<p id="status">Loading…</p>
+<div id="figure"></div>
+<script type="module">
+  // Serve the directory crates/milk-wasm/ over HTTP after `build.sh`
+  // (e.g. `python3 -m http.server -d crates/milk-wasm`) and open
+  // /examples/browser.html. In an application, import from "milkflow".
+  import { init, flowmap, version } from "../pkg/index.js";
+
+  const input = {
+    nodes: [
+      { id: "a", x: 0, y: 0, label: "Alfa" },
+      { id: "b", x: 40, y: 0, label: "Beta" },
+      { id: "c", x: 20, y: 30, label: "Gama" },
+      { id: "d", x: 60, y: 25, label: "Delta" },
+    ],
+    flows: [
+      { origin: "a", destination: "b", value: 120 },
+      { origin: "b", destination: "a", value: 80 },
+      { origin: "a", destination: "c", value: 15 },
+      { origin: "c", destination: "d", value: 40 },
+      { origin: "d", destination: "a", value: 7.5 },
+    ],
+  };
+
+  const status = document.getElementById("status");
+  try {
+    await init();
+    const { svg, spec } = flowmap(input, { style: { title: "Four places" } });
+    document.getElementById("figure").innerHTML = svg;
+    const a = spec.meta.accounting;
+    status.textContent = `milkflow ${version()}: ${spec.segments.length} segments carry ${a.routed} of ${a.total}.`;
+    document.body.dataset.status = "ok";
+  } catch (e) {
+    status.textContent = `Error: ${e.message}`;
+    document.body.dataset.status = "error";
+  }
+</script>
+</body>
+</html>

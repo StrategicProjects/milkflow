@@ -1,0 +1,27 @@
+[package]
+name = "milk-wasm"
+description = "WebAssembly binding of milk (npm package `milkflow`): simplified flow maps"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+# Distributed through npm (see `js/package.json`), not crates.io.
+publish = false
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lib]
+# `cdylib` for wasm-pack; `rlib` so that the native unit tests and clippy
+# build it like any other member of the workspace.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+milkflow = { path = "../milk" }
+wasm-bindgen = "0.2.130"
+
+# wasm-opt (binaryen) runs after wasm-bindgen; `-Os` matches the profile.
+# `--enable-bulk-memory` / `--enable-nontrapping-float-to-int` accept what
+# current rustc emits for wasm32-unknown-unknown.
+[package.metadata.wasm-pack.profile.custom]
+wasm-opt = ["-Os", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals"]

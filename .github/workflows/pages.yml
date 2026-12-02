@@ -1,0 +1,56 @@
+name: pages
+
+# Builds the documentation site (site/build.sh: the figures are drawn by the
+# command line and by the WebAssembly package, and checked against each
+# other) and publishes site/dist to GitHub Pages on every push to main.
+# Pages must have "GitHub Actions" as its source (Settings → Pages).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "crates/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+      - name: Build the site
+        # Without TeX the TikZ figures are the PNGs kept in site/src/tikz.
+        run: SKIP_TEX=1 site/build.sh
+      - name: Disable Jekyll
+        run: touch site/dist/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

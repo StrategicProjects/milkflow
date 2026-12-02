@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900.0" height="559.6" viewBox="0 0 900.0 559.6" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" role="img">
+<title>Teste</title>
+<desc>100% do volume em 5 trechos</desc>
+<rect width="900.0" height="559.6" fill="#FBFAF7"/>
+<clipPath id="mapa"><rect width="900.0" height="488.8"/></clipPath>
+<g clip-path="url(#mapa)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#FBFAF7">
+<path d="M57.0 469.8 L214.2 391.2" stroke-width="4.50"/>
+<path d="M214.2 391.2 L371.4 312.6" stroke-width="4.50"/>
+<path d="M371.4 312.6 L528.6 234.0" stroke-width="4.50"/>
+<path d="M528.6 234.0 L685.8 155.4" stroke-width="4.50"/>
+<path d="M685.8 155.4 L843.0 76.8" stroke-width="4.50"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#C9372C">
+<g class="seg" data-seg="0" data-a="0" data-b="1" data-d="M57.0 469.8 L214.2 391.2">
+<path d="M57.0 469.8 L214.2 391.2" stroke-width="1.50"><title>L0 → L1: 1.000.000
+L1 → L0: 2
+Total: 1.000.002 · classe 1 (1 mi–1 mi)</title></path>
+</g>
+<g class="seg" data-seg="1" data-a="1" data-b="2" data-d="M214.2 391.2 L371.4 312.6">
+<path d="M214.2 391.2 L371.4 312.6" stroke-width="1.50"><title>L1 → L2: 1.004.500
+L2 → L1: 352
+Total: 1.004.852 · classe 1 (1 mi–1 mi)</title></path>
+</g>
+<g class="seg" data-seg="2" data-a="2" data-b="3" data-d="M371.4 312.6 L528.6 234.0">
+<path d="M371.4 312.6 L528.6 234.0" stroke-width="1.50"><title>L2 → L3: 1.016.500
+L3 → L2: 352
+Total: 1.016.852 · classe 1 (1 mi–1 mi)</title></path>
+</g>
+<g class="seg" data-seg="3" data-a="3" data-b="4" data-d="M528.6 234.0 L685.8 155.4">
+<path d="M528.6 234.0 L685.8 155.4" stroke-width="1.50"><title>L3 → L4: 1.012.000
+L4 → L3: 352
+Total: 1.012.352 · classe 1 (1 mi–1 mi)</title></path>
+</g>
+<g class="seg" data-seg="4" data-a="4" data-b="5" data-d="M685.8 155.4 L843.0 76.8">
+<path d="M685.8 155.4 L843.0 76.8" stroke-width="1.50"><title>L4 → L5: 1.000.000
+L5 → L4: 2
+Total: 1.000.002 · classe 1 (1 mi–1 mi)</title></path>
+</g>
+</g>
+<g fill="#FBFAF7">
+<circle cx="57.0" cy="469.8" r="12.80"/>
+<circle cx="214.2" cy="391.2" r="4.80"/>
+<circle cx="371.4" cy="312.6" r="4.80"/>
+<circle cx="528.6" cy="234.0" r="4.80"/>
+<circle cx="685.8" cy="155.4" r="4.80"/>
+<circle cx="843.0" cy="76.8" r="12.80"/>
+</g>
+<g fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5">
+<g class="place" data-node="0"><circle cx="57.0" cy="469.8" r="11.00"><title>L0
+Origem e destino (desenhado): 1.000.002</title></circle></g>
+<g class="place" data-node="1"><circle cx="214.2" cy="391.2" r="3.00"><title>L1
+Origem e destino (desenhado): 4.850</title></circle></g>
+<g class="place" data-node="2"><circle cx="371.4" cy="312.6" r="3.00"><title>L2
+Origem e destino (desenhado): 12.000</title></circle></g>
+<g class="place" data-node="3"><circle cx="528.6" cy="234.0" r="3.00"><title>L3
+Origem e destino (desenhado): 4.500</title></circle></g>
+<g class="place" data-node="4"><circle cx="685.8" cy="155.4" r="3.00"><title>L4
+Origem e destino (desenhado): 12.350</title></circle></g>
+<g class="place" data-node="5"><circle cx="843.0" cy="76.8" r="11.00"><title>L5
+Origem e destino (desenhado): 1.000.002</title></circle></g>
+</g>
+</g>
+<g stroke="#FBFAF7" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
+<text class="label" data-node="0" x="43.0" y="473.4" text-anchor="end" font-size="12.6" font-weight="700" fill="#1D1E20">L0</text>
+<text class="label" data-node="5" x="857.0" y="80.4" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">L5</text>
+<text class="label" data-node="4" x="690.3" y="170.0" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">L4</text>
+<text class="label" data-node="2" x="375.9" y="327.2" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">L2</text>
+<text class="label" data-node="1" x="218.7" y="405.8" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">L1</text>
+<text class="label" data-node="3" x="533.1" y="247.3" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">L3</text>
+</g>
+<text x="40.0" y="42.1" font-size="18.1" font-weight="700" fill="#1D1E20">Teste</text>
+<line x1="40.0" y1="492.8" x2="860.0" y2="492.8" stroke="#E2E0DA" stroke-width="1"/>
+<g font-size="10.4" fill="#5E636A">
+<text x="40.0" y="510.8" font-weight="700" fill="#1D1E20">Espessura = volume</text>
+<line x1="161.3" y1="507.4" x2="185.8" y2="507.4" stroke="#C9372C" stroke-width="1.50" stroke-linecap="round"/>
+<text x="192.6" y="510.8">1 mi–1 mi</text>
+<circle cx="261.8" cy="507.4" r="5" fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5"/>
+<text x="273.8" y="510.8">origem e destino</text>
+<text x="40.0" y="531.2">100% do volume em 5 trechos</text>
+</g>
+</svg>

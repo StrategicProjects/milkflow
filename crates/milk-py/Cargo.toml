@@ -1,0 +1,28 @@
+[package]
+name = "milk-py"
+description = "Python binding of milk (PyPI package `milkflow`): simplified flow maps"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+# Distributed through PyPI (see `pyproject.toml`), not crates.io.
+publish = false
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lib]
+# The extension module `milkflow._milkflow`; the Python API is in
+# `python/milkflow/`.
+name = "_milkflow"
+crate-type = ["cdylib"]
+# Tested from Python (`tests/`, pytest): a Rust test binary would have to
+# link libpython.
+test = false
+doctest = false
+
+[dependencies]
+milkflow = { path = "../milk" }
+# `abi3-py39`: one wheel per platform for every CPython >= 3.9. maturin
+# sets `PYO3_BUILD_EXTENSION_MODULE`, so the wheel does not link libpython.
+pyo3 = { version = "0.30.1", features = ["abi3-py39"] }

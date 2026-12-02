@@ -1,0 +1,4 @@
+{"nodes":[{"id":"a","x":0,"y":0,"label":"Alpha"},{"id":"b","x":10,"y":0.1},{"id":"c","x":5,"y":8.333333333333334},{"id":"d","x":15.25,"y":9,"label":"Delta \"quoted\""}],
+ "flows":[{"origin":"a","destination":"b","value":5,"category":"car"},{"origin":"b","destination":"c","value":0.3333333333333333,"category":"bus"},
+          {"origin":"c","destination":"d","value":2},{"origin":"a","destination":"d","value":1.1,"category":"bike"},{"origin":"d","destination":"a","value":7,"category":"bus"},
+          {"origin":"a","destination":"b","value":2.5,"category":"bus"},{"origin":"b","destination":"a","value":0.7,"category":"walk"}]}

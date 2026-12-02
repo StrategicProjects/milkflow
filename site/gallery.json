@@ -1,0 +1,147 @@
+[
+  {
+    "name": "cidade",
+    "data": "cidade.json",
+    "args": ["--group", "--schematic", "--html"],
+    "show": ["corredores", "esquematico", "todas", "filtradas"],
+    "title": {
+      "pt": "Cidade sintética, agrupada",
+      "en": "Synthetic city, grouped",
+      "es": "Ciudad sintética, agrupada",
+      "fr": "Ville synthétique, regroupée"
+    },
+    "text": {
+      "pt": "A cidade inventada de “Como funciona”: 36 lugares, três deles agregados em grupos. Corredores, o mesmo no esquemático e, para comparar, todas as linhas retas e só as maiores, com a mesma quantidade de traços que a figura de corredores.",
+      "en": "The invented city of “How it works”: 36 places, some merged into three groups. Corridors, the same as a schematic map and, for comparison, every straight line and only the largest ones, as many strokes as the corridor figure has.",
+      "es": "La ciudad inventada de «Cómo funciona»: 36 lugares, algunos agregados en tres grupos. Corredores, lo mismo en el esquemático y, para comparar, todas las líneas rectas y solo las más grandes, con tantos trazos como tiene la figura de corredores.",
+      "fr": "La ville inventée de « Fonctionnement » : 36 lieux, dont certains regroupés en trois groupes. Les corridors, la même chose en schématique et, pour comparer, toutes les lignes droites puis seulement les plus grandes, avec autant de traits que la figure des corridors."
+    },
+    "source": {
+      "pt": "Dado sintético, gerado por um modelo gravitacional (site/tools/figuras).",
+      "en": "Synthetic data, from a gravity model (site/tools/figuras).",
+      "es": "Datos sintéticos, generados por un modelo gravitacional (site/tools/figuras).",
+      "fr": "Données synthétiques, issues d’un modèle gravitaire (site/tools/figuras)."
+    }
+  },
+  {
+    "name": "rmr",
+    "data": "rmr_municipios.json",
+    "args": ["--schematic", "--html"],
+    "show": ["corredores", "esquematico", "todas", "filtradas"],
+    "title": {
+      "pt": "Região Metropolitana do Recife, entre municípios",
+      "en": "Recife metropolitan region, between municipalities",
+      "es": "Región Metropolitana de Recife, entre municipios",
+      "fr": "Région métropolitaine de Recife, entre communes"
+    },
+    "text": {
+      "pt": "Jornadas por dia útil no transporte público entre os 15 municípios da região. A maior parte do volume é interna aos municípios (o anel cinza); os corredores mostram o que cruza fronteiras municipais.",
+      "en": "Public-transport journeys per working day between the region's 15 municipalities. Most of the volume stays inside each municipality (the grey ring); the corridors show what crosses municipal borders.",
+      "es": "Viajes por día laborable en el transporte público entre los 15 municipios de la región. La mayor parte del volumen es interna a los municipios (el anillo gris); los corredores muestran lo que cruza los límites municipales.",
+      "fr": "Déplacements par jour ouvrable en transports en commun entre les 15 communes de la région. L’essentiel du volume reste interne aux communes (l’anneau gris) ; les corridors montrent ce qui franchit les limites communales."
+    },
+    "source": {
+      "pt": "Fonte: tabela pública de origem e destino entre municípios, agregada da bilhetagem eletrônica do transporte público (dia útil, 2026); posições e contornos dos municípios a partir da malha municipal pública, simplificados e projetados em SIRGAS 2000 / UTM 25S.",
+      "en": "Source: public origin–destination table between municipalities, aggregated from the electronic ticketing of public transport (working day, 2026); municipal positions and outlines from the public municipal boundaries, simplified and projected to SIRGAS 2000 / UTM 25S.",
+      "es": "Fuente: tabla pública de origen y destino entre municipios, agregada a partir del billetaje electrónico del transporte público (día laborable, 2026); posiciones y contornos de los municipios a partir de la malla municipal pública, simplificados y proyectados en SIRGAS 2000 / UTM 25S.",
+      "fr": "Source : table publique d’origine et de destination entre communes, agrégée à partir de la billettique électronique des transports en commun (jour ouvrable, 2026) ; positions et contours des communes tirés du maillage communal public, simplifiés et projetés en SIRGAS 2000 / UTM 25S."
+    }
+  },
+  {
+    "name": "rmr-trilhos-escuro",
+    "data": "rmr_municipios.json",
+    "args": ["--theme", "dark", "--stroke", "rails"],
+    "show": ["corredores"],
+    "paper": "dark",
+    "title": {
+      "pt": "O mesmo, em trilhos e tema escuro",
+      "en": "The same, as rails on the dark theme",
+      "es": "Lo mismo, en rieles y con tema oscuro",
+      "fr": "La même chose, en rails sur thème sombre"
+    },
+    "text": {
+      "pt": "Mesmo cálculo, outro estilo: cada classe vira um feixe de trilhos finos (classe c, c + 1 trilhos) sobre papel escuro.",
+      "en": "Same computation, another style: each class becomes a bundle of thin rails (class c, c + 1 rails) on dark paper.",
+      "es": "El mismo cálculo, otro estilo: cada clase se convierte en un haz de rieles finos (clase c, c + 1 rieles) sobre papel oscuro.",
+      "fr": "Même calcul, autre style : chaque classe devient un faisceau de rails fins (classe c, c + 1 rails) sur papier sombre."
+    },
+    "source": {
+      "pt": "Mesma fonte do exemplo anterior.",
+      "en": "Same source as the previous example.",
+      "es": "La misma fuente que el ejemplo anterior.",
+      "fr": "Même source que l’exemple précédent."
+    }
+  },
+  {
+    "name": "rmr-sentidos",
+    "data": "rmr_municipios.json",
+    "args": ["--directions", "split"],
+    "show": ["corredores"],
+    "title": {
+      "pt": "O mesmo, com os dois sentidos lado a lado",
+      "en": "The same, with both directions side by side",
+      "es": "Lo mismo, con los dos sentidos lado a lado",
+      "fr": "La même chose, avec les deux sens côte à côte"
+    },
+    "text": {
+      "pt": "Uma faixa por sentido, mão direita, cada uma com a classe do seu próprio volume: a assimetria entre ida e volta aparece. Em centro denso as faixas ainda ficam largas demais.",
+      "en": "One lane per direction, keeping right, each with the class of its own volume: the asymmetry between the two directions shows. In a dense centre the lanes are still too wide.",
+      "es": "Un carril por sentido, por la derecha, cada uno con la clase de su propio volumen: aparece la asimetría entre ida y vuelta. En un centro denso los carriles siguen quedando demasiado anchos.",
+      "fr": "Une voie par sens, circulation à droite, chacune avec la classe de son propre volume : l’asymétrie entre l’aller et le retour apparaît. Dans un centre dense, les voies restent encore trop larges."
+    },
+    "source": {
+      "pt": "Mesma fonte.",
+      "en": "Same source.",
+      "es": "La misma fuente.",
+      "fr": "Même source."
+    }
+  },
+  {
+    "name": "regic",
+    "data": "regic_pe.json",
+    "args": ["--k", "1", "--frame", "boundary", "--labels", "40", "--html"],
+    "show": ["corredores", "todas"],
+    "title": {
+      "pt": "Rede de influência das cidades de Pernambuco",
+      "en": "Network of urban influence in Pernambuco",
+      "es": "Red de influencia de las ciudades de Pernambuco",
+      "fr": "Réseau d’influence des villes du Pernambouc"
+    },
+    "text": {
+      "pt": "Ligações do questionário da REGIC com origem nos municípios de Pernambuco, com <code>k = 1</code> (o maior vínculo de cada lugar desenha o esqueleto) e o enquadramento no contorno do estado: destinos em outros estados ficam fora da tela e os seus trechos saem pela borda.",
+      "en": "Links of the REGIC survey that start in the municipalities of Pernambuco, with <code>k = 1</code> (each place's largest link designs the skeleton) and framed on the state outline: destinations in other states fall off the canvas and their segments leave through the edge.",
+      "es": "Vínculos del cuestionario de la REGIC con origen en los municipios de Pernambuco, con <code>k = 1</code> (el mayor vínculo de cada lugar traza el esqueleto) y el encuadre en el contorno del estado: los destinos en otros estados quedan fuera del lienzo y sus tramos salen por el borde.",
+      "fr": "Liens de l’enquête REGIC partant des communes du Pernambouc, avec <code>k = 1</code> (le plus grand lien de chaque lieu dessine le squelette) et un cadrage sur le contour de l’État : les destinations situées dans d’autres États sortent du cadre et leurs tronçons sortent par le bord."
+    },
+    "source": {
+      "pt": "Fonte: IBGE, Regiões de Influência das Cidades (REGIC) 2018, questionário de ligações. O percentual de cada ligação, que não se soma, foi convertido em “pessoas-equivalentes” (percentual × população da origem, IBGE 2022) para poder ser somado num corredor. Projeção SIRGAS 2000 / UTM 24S.",
+      "en": "Source: IBGE, Regions of Influence of Cities (REGIC) 2018, survey of links. The percentage of each link, which does not add up, was converted into “person-equivalents” (percentage × population of the origin, IBGE 2022) so that it can be summed along a corridor. Projection SIRGAS 2000 / UTM 24S.",
+      "es": "Fuente: IBGE, Regiones de Influencia de las Ciudades (REGIC) 2018, cuestionario de vínculos. El porcentaje de cada vínculo, que no se suma, se convirtió en «personas equivalentes» (porcentaje × población del origen, IBGE 2022) para poder sumarse a lo largo de un corredor. Proyección SIRGAS 2000 / UTM 24S.",
+      "fr": "Source : IBGE, Régions d’influence des villes (REGIC) 2018, questionnaire sur les liens. Le pourcentage de chaque lien, qui ne s’additionne pas, a été converti en « équivalents-personnes » (pourcentage × population de l’origine, IBGE 2022) afin de pouvoir être sommé le long d’un corridor. Projection SIRGAS 2000 / UTM 24S."
+    }
+  },
+  {
+    "name": "regic-hierarquia",
+    "data": "regic_pe.json",
+    "args": ["--k", "1", "--frame", "boundary", "--labels", "40", "--skeleton", "input"],
+    "show": ["corredores"],
+    "title": {
+      "pt": "A mesma rede, com a hierarquia como esqueleto",
+      "en": "The same network, with the hierarchy as skeleton",
+      "es": "La misma red, con la jerarquía como esqueleto",
+      "fr": "Le même réseau, avec la hiérarchie pour squelette"
+    },
+    "text": {
+      "pt": "Com <code>--skeleton input</code> os corredores são os dados na entrada: aqui, o vínculo imediato oficial de cada município. A figura vira a da hierarquia, em estrela; os troncos compartilhados só aparecem com o esqueleto podado do exemplo anterior.",
+      "en": "With <code>--skeleton input</code> the corridors are the ones given in the input: here, each municipality's official immediate link. The figure becomes the hierarchy's, a star; shared trunks only appear with the pruned skeleton of the previous example.",
+      "es": "Con <code>--skeleton input</code> los corredores son los que vienen en la entrada: aquí, el vínculo inmediato oficial de cada municipio. La figura pasa a ser la de la jerarquía, en estrella; los troncos compartidos solo aparecen con el esqueleto podado del ejemplo anterior.",
+      "fr": "Avec <code>--skeleton input</code>, les corridors sont ceux donnés en entrée : ici, le lien immédiat officiel de chaque commune. La figure devient celle de la hiérarchie, en étoile ; les troncs partagés n’apparaissent qu’avec le squelette élagué de l’exemple précédent."
+    },
+    "source": {
+      "pt": "Mesma fonte; esqueleto: vínculos imediatos da REGIC 2018.",
+      "en": "Same source; skeleton: the immediate links of REGIC 2018.",
+      "es": "La misma fuente; esqueleto: los vínculos inmediatos de la REGIC 2018.",
+      "fr": "Même source ; squelette : les liens immédiats de la REGIC 2018."
+    }
+  }
+]

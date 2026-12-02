@@ -1,0 +1,18 @@
+[package]
+name = "milkflow-cli"
+description = "Command line of milkflow: simplified flow maps in the style of a metro map (SVG, HTML, TikZ)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "milkflow"
+path = "src/main.rs"
+
+[dependencies]
+milkflow = { path = "../milk" }
+serde_json.workspace = true

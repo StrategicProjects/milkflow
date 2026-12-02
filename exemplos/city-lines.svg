@@ -1,0 +1,1365 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900.0" height="1500.0" viewBox="0 0 900.0 1500.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" role="img">
+<title>A synthetic city: one line per transport mode</title>
+<desc>90% of the volume in 48 segments · 10% internal to the places</desc>
+<rect width="900.0" height="1500.0" fill="#FBFAF7"/>
+<clipPath id="mapa"><rect width="900.0" height="1429.1"/></clipPath>
+<g clip-path="url(#mapa)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#FBFAF7">
+<path d="M756.0 710.6 L756.0 579.5" stroke-width="14.00"/>
+<path d="M756.0 710.6 L690.4 645.1" stroke-width="14.00"/>
+<path d="M756.0 710.6 L624.9 710.6" stroke-width="14.00"/>
+<path d="M756.0 710.6 L668.6 798.1" stroke-width="10.00"/>
+<path d="M756.0 710.6 L756.0 798.1 L712.3 841.8" stroke-width="14.00"/>
+<path d="M756.0 710.6 L777.9 732.5 L777.9 907.4" stroke-width="14.00"/>
+<path d="M690.4 645.1 L624.9 710.6" stroke-width="14.00"/>
+<path d="M624.9 710.6 L624.9 754.4 L668.6 798.1" stroke-width="14.00"/>
+<path d="M624.9 710.6 L537.4 623.2" stroke-width="14.00"/>
+<path d="M668.6 798.1 L712.3 841.8" stroke-width="14.00"/>
+<path d="M712.3 841.8 L777.9 907.4" stroke-width="14.00"/>
+<path d="M712.3 841.8 L624.9 929.2" stroke-width="14.00"/>
+<path d="M756.0 579.5 L690.4 645.1" stroke-width="14.00"/>
+<path d="M756.0 579.5 L756.0 535.8 L734.2 513.9 L734.2 470.2" stroke-width="14.00"/>
+<path d="M690.4 645.1 L690.4 513.9" stroke-width="14.00"/>
+<path d="M624.9 710.6 L493.7 710.6" stroke-width="14.00"/>
+<path d="M777.9 907.4 L777.9 994.8" stroke-width="14.00"/>
+<path d="M799.7 470.2 L734.2 470.2" stroke-width="14.00"/>
+<path d="M734.2 470.2 L690.4 513.9" stroke-width="14.00"/>
+<path d="M734.2 470.2 L734.2 382.8" stroke-width="14.00"/>
+<path d="M537.4 557.6 L537.4 623.2" stroke-width="14.00"/>
+<path d="M537.4 623.2 L493.7 666.9" stroke-width="14.00"/>
+<path d="M537.4 623.2 L471.9 557.6" stroke-width="14.00"/>
+<path d="M493.7 666.9 L493.7 710.6" stroke-width="14.00"/>
+<path d="M493.7 710.6 L493.7 798.1" stroke-width="14.00"/>
+<path d="M493.7 710.6 L406.3 710.6" stroke-width="14.00"/>
+<path d="M493.7 798.1 L559.3 863.6" stroke-width="14.00"/>
+<path d="M559.3 863.6 L624.9 929.2" stroke-width="14.00"/>
+<path d="M624.9 929.2 L690.4 994.8" stroke-width="14.00"/>
+<path d="M624.9 929.2 L559.3 994.8" stroke-width="14.00"/>
+<path d="M690.4 994.8 L777.9 994.8" stroke-width="14.00"/>
+<path d="M777.9 994.8 L777.9 1060.4" stroke-width="14.00"/>
+<path d="M471.9 557.6 L384.4 470.2" stroke-width="14.00"/>
+<path d="M406.3 710.6 L340.7 710.6" stroke-width="14.00"/>
+<path d="M559.3 994.8 L493.7 1060.4" stroke-width="14.00"/>
+<path d="M777.9 1060.4 L777.9 1147.8" stroke-width="14.00"/>
+<path d="M734.2 382.8 L734.2 273.5" stroke-width="14.00"/>
+<path d="M734.2 273.5 L734.2 186.0" stroke-width="14.00"/>
+<path d="M384.4 470.2 L318.9 404.6" stroke-width="10.00"/>
+<path d="M340.7 710.6 L231.4 819.9" stroke-width="14.00"/>
+<path d="M231.4 819.9 L165.8 885.5" stroke-width="10.00"/>
+<path d="M493.7 1060.4 L450.0 1104.1" stroke-width="14.00"/>
+<path d="M777.9 1147.8 L777.9 1257.1" stroke-width="14.00"/>
+<path d="M777.9 1257.1 L712.3 1322.7" stroke-width="10.00"/>
+<path d="M712.3 1322.7 L624.9 1410.1" stroke-width="6.00"/>
+<path d="M734.2 186.0 L734.2 76.8" stroke-width="6.00"/>
+<path d="M318.9 404.6 L318.9 295.3" stroke-width="6.00"/>
+<path d="M165.8 885.5 L100.3 951.1" stroke-width="6.00"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#C9372C">
+<g class="seg" data-seg="0" data-a="0" data-b="1" data-d="M756.0 710.6 L756.0 579.5">
+<path class="line" data-cat="3" d="M752.0 694.4 L752.0 595.8" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Centro Velho → Porto Novo: 265
+Porto Novo → Centro Velho: 7,371
+Total: 7,636 · 50% of the segment</title></path>
+<path class="line" data-cat="2" d="M756.0 694.4 L756.0 595.8" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Centro Velho → Porto Novo: 386
+Porto Novo → Centro Velho: 922
+Total: 1,308 · 9% of the segment</title></path>
+<path class="line" data-cat="1" d="M760.0 694.4 L760.0 595.8" stroke="#0072B2" stroke-width="3.00"><title>carro
+Centro Velho → Porto Novo: 3,603
+Porto Novo → Centro Velho: 2,739
+Total: 6,342 · 41% of the segment</title></path>
+</g>
+<g class="seg" data-seg="1" data-a="0" data-b="2" data-d="M756.0 710.6 L690.4 645.1">
+<path class="line" data-cat="3" d="M741.7 702.0 L692.7 653.0" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Centro Velho → Alto da Sé: 2,960
+Alto da Sé → Centro Velho: 0
+Total: 2,960 · 17% of the segment</title></path>
+<path class="line" data-cat="2" d="M744.5 699.1 L696.5 651.1" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Centro Velho → Alto da Sé: 134
+Alto da Sé → Centro Velho: 47
+Total: 181 · 1% of the segment</title></path>
+<path class="line" data-cat="1" d="M747.3 696.3 L699.3 648.2" stroke="#0072B2" stroke-width="3.00"><title>carro
+Centro Velho → Alto da Sé: 158
+Alto da Sé → Centro Velho: 13,944
+Total: 14,102 · 82% of the segment</title></path>
+</g>
+<g class="seg" data-seg="2" data-a="0" data-b="3" data-d="M756.0 710.6 L624.9 710.6">
+<path class="line" data-cat="1" d="M743.6 714.6 L641.1 714.6" stroke="#0072B2" stroke-width="3.00"><title>carro
+Centro Velho → Campina: 4,518
+Campina → Centro Velho: 16,368
+Total: 20,886 · 78% of the segment</title></path>
+<path class="line" data-cat="2" d="M743.0 710.6 L641.1 710.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Centro Velho → Campina: 38
+Campina → Centro Velho: 489
+Total: 527 · 2% of the segment</title></path>
+<path class="line" data-cat="3" d="M743.6 706.6 L641.1 706.6" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Centro Velho → Campina: 349
+Campina → Centro Velho: 5,078
+Total: 5,427 · 20% of the segment</title></path>
+</g>
+<g class="seg" data-seg="3" data-a="0" data-b="4" data-d="M756.0 710.6 L668.6 798.1">
+<path class="line" data-cat="1" d="M748.3 721.1 L676.2 793.3" stroke="#0072B2" stroke-width="3.00"><title>carro
+Centro Velho → Boa Esperança: 0
+Boa Esperança → Centro Velho: 15,946
+Total: 15,946 · 83% of the segment</title></path>
+<path class="line" data-cat="3" d="M745.5 718.3 L673.3 790.5" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Centro Velho → Boa Esperança: 3,160
+Boa Esperança → Centro Velho: 0
+Total: 3,160 · 17% of the segment</title></path>
+</g>
+<g class="seg" data-seg="4" data-a="0" data-b="5" data-d="M756.0 710.6 L756.0 798.1 L712.3 841.8">
+<path class="line" data-cat="1" d="M760.0 726.9 L760.0 799.7 L719.6 840.2" stroke="#0072B2" stroke-width="3.00"><title>carro
+Centro Velho → Várzea Fria: 0
+Várzea Fria → Centro Velho: 330
+Total: 330 · 2% of the segment</title></path>
+<path class="line" data-cat="2" d="M756.0 726.9 L756.0 798.1 L718.3 835.8" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Centro Velho → Várzea Fria: 153
+Várzea Fria → Centro Velho: 766
+Total: 919 · 6% of the segment</title></path>
+<path class="line" data-cat="3" d="M752.0 726.9 L752.0 796.4 L715.5 832.9" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Centro Velho → Várzea Fria: 2,885
+Várzea Fria → Centro Velho: 12,196
+Total: 15,081 · 92% of the segment</title></path>
+</g>
+<g class="seg" data-seg="5" data-a="0" data-b="6" data-d="M756.0 710.6 L777.9 732.5 L777.9 907.4">
+<path class="line" data-cat="1" d="M770.4 719.3 L781.9 730.8 L781.9 891.1" stroke="#0072B2" stroke-width="3.00"><title>carro
+Centro Velho → Jardim Botânico: 1,132
+Jardim Botânico → Centro Velho: 10,579
+Total: 11,711 · 64% of the segment</title></path>
+<path class="line" data-cat="2" d="M767.5 722.1 L777.9 732.5 L777.9 891.1" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Centro Velho → Jardim Botânico: 330
+Jardim Botânico → Centro Velho: 545
+Total: 875 · 5% of the segment</title></path>
+<path class="line" data-cat="3" d="M764.7 725.0 L773.9 734.2 L773.9 891.1" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Centro Velho → Jardim Botânico: 3,684
+Jardim Botânico → Centro Velho: 1,999
+Total: 5,683 · 31% of the segment</title></path>
+</g>
+<g class="seg" data-seg="8" data-a="2" data-b="3" data-d="M690.4 645.1 L624.9 710.6">
+<path class="line" data-cat="1" d="M687.3 653.9 L639.2 702.0" stroke="#0072B2" stroke-width="3.00"><title>carro
+Alto da Sé → Campina: 2,620
+Campina → Alto da Sé: 5,575
+Total: 8,195 · 41% of the segment</title></path>
+<path class="line" data-cat="2" d="M684.4 651.1 L636.4 699.1" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Alto da Sé → Campina: 175
+Campina → Alto da Sé: 277
+Total: 452 · 2% of the segment</title></path>
+<path class="line" data-cat="3" d="M681.6 648.2 L633.5 696.3" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Alto da Sé → Campina: 5,979
+Campina → Alto da Sé: 5,587
+Total: 11,566 · 57% of the segment</title></path>
+</g>
+<g class="seg" data-seg="10" data-a="3" data-b="4" data-d="M624.9 710.6 L624.9 754.4 L668.6 798.1">
+<path class="line" data-cat="1" d="M628.9 719.1 L628.9 752.7 L665.4 789.2" stroke="#0072B2" stroke-width="3.00"><title>carro
+Campina → Boa Esperança: 7,868
+Boa Esperança → Campina: 1,677
+Total: 9,545 · 45% of the segment</title></path>
+<path class="line" data-cat="2" d="M624.9 719.1 L624.9 754.4 L662.6 792.1" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Campina → Boa Esperança: 303
+Boa Esperança → Campina: 282
+Total: 585 · 3% of the segment</title></path>
+<path class="line" data-cat="3" d="M620.9 719.1 L620.9 756.0 L659.7 794.9" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Campina → Boa Esperança: 3,687
+Boa Esperança → Campina: 7,582
+Total: 11,269 · 53% of the segment</title></path>
+</g>
+<g class="seg" data-seg="11" data-a="3" data-b="11" data-d="M624.9 710.6 L537.4 623.2">
+<path class="line" data-cat="1" d="M610.5 702.0 L540.6 632.0" stroke="#0072B2" stroke-width="3.00"><title>carro
+Campina → Pedra Branca: 1,211
+Pedra Branca → Campina: 3,297
+Total: 4,508 · 34% of the segment</title></path>
+<path class="line" data-cat="2" d="M613.4 699.1 L543.4 629.2" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Campina → Pedra Branca: 124
+Pedra Branca → Campina: 463
+Total: 587 · 4% of the segment</title></path>
+<path class="line" data-cat="3" d="M616.2 696.3 L546.3 626.4" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Campina → Pedra Branca: 1,907
+Pedra Branca → Campina: 6,193
+Total: 8,100 · 61% of the segment</title></path>
+</g>
+<g class="seg" data-seg="13" data-a="4" data-b="5" data-d="M668.6 798.1 L712.3 841.8">
+<path class="line" data-cat="1" d="M677.4 801.3 L709.1 832.9" stroke="#0072B2" stroke-width="3.00"><title>carro
+Boa Esperança → Várzea Fria: 4,042
+Várzea Fria → Boa Esperança: 3,696
+Total: 7,738 · 44% of the segment</title></path>
+<path class="line" data-cat="2" d="M674.6 804.1 L706.3 835.8" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Boa Esperança → Várzea Fria: 274
+Várzea Fria → Boa Esperança: 324
+Total: 598 · 3% of the segment</title></path>
+<path class="line" data-cat="3" d="M671.8 806.9 L703.5 838.6" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Boa Esperança → Várzea Fria: 4,154
+Várzea Fria → Boa Esperança: 5,211
+Total: 9,365 · 53% of the segment</title></path>
+</g>
+<g class="seg" data-seg="14" data-a="5" data-b="6" data-d="M712.3 841.8 L777.9 907.4">
+<path class="line" data-cat="1" d="M721.1 845.0 L769.2 893.0" stroke="#0072B2" stroke-width="3.00"><title>carro
+Várzea Fria → Jardim Botânico: 2,931
+Jardim Botânico → Várzea Fria: 2,078
+Total: 5,009 · 43% of the segment</title></path>
+<path class="line" data-cat="2" d="M718.3 847.8 L766.4 895.9" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Várzea Fria → Jardim Botânico: 266
+Jardim Botânico → Várzea Fria: 195
+Total: 461 · 4% of the segment</title></path>
+<path class="line" data-cat="3" d="M715.5 850.6 L763.5 898.7" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Várzea Fria → Jardim Botânico: 2,602
+Jardim Botânico → Várzea Fria: 3,595
+Total: 6,197 · 53% of the segment</title></path>
+</g>
+<g class="seg" data-seg="15" data-a="5" data-b="16" data-d="M712.3 841.8 L624.9 929.2">
+<path class="line" data-cat="1" d="M709.1 850.6 L633.7 926.0" stroke="#0072B2" stroke-width="3.00"><title>carro
+Várzea Fria → Ribeira: 779
+Ribeira → Várzea Fria: 1,172
+Total: 1,951 · 19% of the segment</title></path>
+<path class="line" data-cat="2" d="M706.3 847.8 L630.9 923.2" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Várzea Fria → Ribeira: 124
+Ribeira → Várzea Fria: 989
+Total: 1,113 · 11% of the segment</title></path>
+<path class="line" data-cat="3" d="M703.5 845.0 L628.0 920.4" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Várzea Fria → Ribeira: 1,197
+Ribeira → Várzea Fria: 6,228
+Total: 7,425 · 71% of the segment</title></path>
+</g>
+<g class="seg" data-seg="6" data-a="1" data-b="2" data-d="M756.0 579.5 L690.4 645.1">
+<path class="line" data-cat="1" d="M754.9 586.2 L704.8 636.4" stroke="#0072B2" stroke-width="3.00"><title>carro
+Porto Novo → Alto da Sé: 3,685
+Alto da Sé → Porto Novo: 127
+Total: 3,812 · 49% of the segment</title></path>
+<path class="line" data-cat="2" d="M751.2 584.3 L702.0 633.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Porto Novo → Alto da Sé: 0
+Alto da Sé → Porto Novo: 56
+Total: 56 · 1% of the segment</title></path>
+<path class="line" data-cat="3" d="M749.3 580.6 L699.1 630.7" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Porto Novo → Alto da Sé: 240
+Alto da Sé → Porto Novo: 3,597
+Total: 3,837 · 50% of the segment</title></path>
+</g>
+<g class="seg" data-seg="7" data-a="1" data-b="8" data-d="M756.0 579.5 L756.0 535.8 L734.2 513.9 L734.2 470.2">
+<path class="line" data-cat="3" d="M752.0 571.0 L752.0 537.4 L730.2 515.6 L730.2 486.5" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Porto Novo → Cajueiro: 507
+Cajueiro → Porto Novo: 1,367
+Total: 1,874 · 34% of the segment</title></path>
+<path class="line" data-cat="2" d="M756.0 571.0 L756.0 535.8 L734.2 513.9 L734.2 486.5" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Porto Novo → Cajueiro: 153
+Cajueiro → Porto Novo: 913
+Total: 1,066 · 19% of the segment</title></path>
+<path class="line" data-cat="1" d="M760.0 571.0 L760.0 534.1 L738.2 512.3 L738.2 486.5" stroke="#0072B2" stroke-width="3.00"><title>carro
+Porto Novo → Cajueiro: 247
+Cajueiro → Porto Novo: 2,367
+Total: 2,614 · 47% of the segment</title></path>
+</g>
+<g class="seg" data-seg="9" data-a="2" data-b="9" data-d="M690.4 645.1 L690.4 513.9">
+<path class="line" data-cat="3" d="M686.4 628.8 L686.4 522.4" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Alto da Sé → Mangueira: 1,246
+Mangueira → Alto da Sé: 1,944
+Total: 3,190 · 47% of the segment</title></path>
+<path class="line" data-cat="2" d="M690.4 628.8 L690.4 522.4" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Alto da Sé → Mangueira: 146
+Mangueira → Alto da Sé: 125
+Total: 271 · 4% of the segment</title></path>
+<path class="line" data-cat="1" d="M694.4 628.8 L694.4 522.4" stroke="#0072B2" stroke-width="3.00"><title>carro
+Alto da Sé → Mangueira: 555
+Mangueira → Alto da Sé: 2,700
+Total: 3,255 · 48% of the segment</title></path>
+</g>
+<g class="seg" data-seg="12" data-a="3" data-b="13" data-d="M624.9 710.6 L493.7 710.6">
+<path class="line" data-cat="1" d="M608.6 714.6 L502.2 714.6" stroke="#0072B2" stroke-width="3.00"><title>carro
+Campina → Santa Luzia: 540
+Santa Luzia → Campina: 1,523
+Total: 2,063 · 26% of the segment</title></path>
+<path class="line" data-cat="2" d="M608.6 710.6 L502.2 710.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Campina → Santa Luzia: 77
+Santa Luzia → Campina: 434
+Total: 511 · 7% of the segment</title></path>
+<path class="line" data-cat="3" d="M608.6 706.6 L502.2 706.6" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Campina → Santa Luzia: 1,057
+Santa Luzia → Campina: 4,202
+Total: 5,259 · 67% of the segment</title></path>
+</g>
+<g class="seg" data-seg="16" data-a="6" data-b="18" data-d="M777.9 907.4 L777.9 994.8">
+<path class="line" data-cat="1" d="M781.9 915.9 L781.9 986.3" stroke="#0072B2" stroke-width="3.00"><title>carro
+Jardim Botânico → Coqueiral: 393
+Coqueiral → Jardim Botânico: 1,048
+Total: 1,441 · 31% of the segment</title></path>
+<path class="line" data-cat="2" d="M777.9 915.9 L777.9 986.3" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Jardim Botânico → Coqueiral: 119
+Coqueiral → Jardim Botânico: 685
+Total: 804 · 17% of the segment</title></path>
+<path class="line" data-cat="3" d="M773.9 915.9 L773.9 986.3" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Jardim Botânico → Coqueiral: 508
+Coqueiral → Jardim Botânico: 1,956
+Total: 2,464 · 52% of the segment</title></path>
+</g>
+<g class="seg" data-seg="17" data-a="7" data-b="8" data-d="M799.7 470.2 L734.2 470.2">
+<path class="line" data-cat="2" d="M796.7 474.2 L742.7 474.2" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Areal → Cajueiro: 68
+Cajueiro → Areal: 18
+Total: 86 · 3% of the segment</title></path>
+<path class="line" data-cat="3" d="M794.7 470.2 L742.7 470.2" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Areal → Cajueiro: 927
+Cajueiro → Areal: 506
+Total: 1,433 · 49% of the segment</title></path>
+<path class="line" data-cat="1" d="M796.7 466.2 L742.7 466.2" stroke="#0072B2" stroke-width="3.00"><title>carro
+Areal → Cajueiro: 1,139
+Cajueiro → Areal: 268
+Total: 1,407 · 48% of the segment</title></path>
+</g>
+<g class="seg" data-seg="18" data-a="8" data-b="9" data-d="M734.2 470.2 L690.4 513.9">
+<path class="line" data-cat="3" d="M725.5 484.5 L699.3 510.7" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Cajueiro → Mangueira: 1,095
+Mangueira → Cajueiro: 1,151
+Total: 2,246 · 55% of the segment</title></path>
+<path class="line" data-cat="1" d="M722.6 481.7 L696.5 507.9" stroke="#0072B2" stroke-width="3.00"><title>carro
+Cajueiro → Mangueira: 1,185
+Mangueira → Cajueiro: 437
+Total: 1,622 · 40% of the segment</title></path>
+<path class="line" data-cat="2" d="M719.8 478.9 L693.6 505.1" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Cajueiro → Mangueira: 125
+Mangueira → Cajueiro: 87
+Total: 212 · 5% of the segment</title></path>
+</g>
+<g class="seg" data-seg="19" data-a="8" data-b="19" data-d="M734.2 470.2 L734.2 382.8">
+<path class="line" data-cat="2" d="M730.2 461.7 L730.2 391.3" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Cajueiro → Cruzeiro: 222
+Cruzeiro → Cajueiro: 814
+Total: 1,036 · 39% of the segment</title></path>
+<path class="line" data-cat="3" d="M734.2 461.7 L734.2 391.3" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Cajueiro → Cruzeiro: 221
+Cruzeiro → Cajueiro: 654
+Total: 875 · 33% of the segment</title></path>
+<path class="line" data-cat="1" d="M738.2 461.7 L738.2 391.3" stroke="#0072B2" stroke-width="3.00"><title>carro
+Cajueiro → Cruzeiro: 362
+Cruzeiro → Cajueiro: 414
+Total: 776 · 29% of the segment</title></path>
+</g>
+<g class="seg" data-seg="20" data-a="10" data-b="11" data-d="M537.4 557.6 L537.4 623.2">
+<path class="line" data-cat="2" d="M541.4 560.6 L541.4 606.9" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Vila Rica → Pedra Branca: 129
+Pedra Branca → Vila Rica: 0
+Total: 129 · 2% of the segment</title></path>
+<path class="line" data-cat="1" d="M537.4 562.6 L537.4 606.9" stroke="#0072B2" stroke-width="3.00"><title>carro
+Vila Rica → Pedra Branca: 266
+Pedra Branca → Vila Rica: 1,109
+Total: 1,375 · 24% of the segment</title></path>
+<path class="line" data-cat="3" d="M533.4 560.6 L533.4 606.9" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Vila Rica → Pedra Branca: 3,317
+Pedra Branca → Vila Rica: 852
+Total: 4,169 · 73% of the segment</title></path>
+</g>
+<g class="seg" data-seg="21" data-a="11" data-b="12" data-d="M537.4 623.2 L493.7 666.9">
+<path class="line" data-cat="2" d="M534.3 632.0 L502.6 663.7" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Pedra Branca → Lagoa Seca: 72
+Lagoa Seca → Pedra Branca: 23
+Total: 95 · 2% of the segment</title></path>
+<path class="line" data-cat="1" d="M531.4 629.2 L499.7 660.9" stroke="#0072B2" stroke-width="3.00"><title>carro
+Pedra Branca → Lagoa Seca: 533
+Lagoa Seca → Pedra Branca: 3,103
+Total: 3,636 · 59% of the segment</title></path>
+<path class="line" data-cat="3" d="M528.6 626.4 L496.9 658.1" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Pedra Branca → Lagoa Seca: 1,585
+Lagoa Seca → Pedra Branca: 796
+Total: 2,381 · 39% of the segment</title></path>
+</g>
+<g class="seg" data-seg="22" data-a="11" data-b="23" data-d="M537.4 623.2 L471.9 557.6">
+<path class="line" data-cat="1" d="M523.1 614.5 L475.0 566.5" stroke="#0072B2" stroke-width="3.00"><title>carro
+Pedra Branca → Capibaribe: 429
+Capibaribe → Pedra Branca: 340
+Total: 769 · 26% of the segment</title></path>
+<path class="line" data-cat="2" d="M525.9 611.7 L477.9 563.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Pedra Branca → Capibaribe: 105
+Capibaribe → Pedra Branca: 353
+Total: 458 · 15% of the segment</title></path>
+<path class="line" data-cat="3" d="M528.8 608.9 L480.7 560.8" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Pedra Branca → Capibaribe: 361
+Capibaribe → Pedra Branca: 1,398
+Total: 1,759 · 59% of the segment</title></path>
+</g>
+<g class="seg" data-seg="23" data-a="12" data-b="13" data-d="M493.7 666.9 L493.7 710.6">
+<path class="line" data-cat="1" d="M497.7 675.4 L497.7 702.1" stroke="#0072B2" stroke-width="3.00"><title>carro
+Lagoa Seca → Santa Luzia: 107
+Santa Luzia → Lagoa Seca: 372
+Total: 479 · 21% of the segment</title></path>
+<path class="line" data-cat="2" d="M493.7 675.4 L493.7 702.1" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Lagoa Seca → Santa Luzia: 88
+Santa Luzia → Lagoa Seca: 38
+Total: 126 · 6% of the segment</title></path>
+<path class="line" data-cat="3" d="M489.7 675.4 L489.7 702.1" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Lagoa Seca → Santa Luzia: 951
+Santa Luzia → Lagoa Seca: 709
+Total: 1,660 · 73% of the segment</title></path>
+</g>
+<g class="seg" data-seg="24" data-a="13" data-b="14" data-d="M493.7 710.6 L493.7 798.1">
+<path class="line" data-cat="1" d="M497.7 719.1 L497.7 789.6" stroke="#0072B2" stroke-width="3.00"><title>carro
+Santa Luzia → Bela Vista: 230
+Bela Vista → Santa Luzia: 343
+Total: 573 · 16% of the segment</title></path>
+<path class="line" data-cat="3" d="M493.7 719.1 L493.7 789.6" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Santa Luzia → Bela Vista: 976
+Bela Vista → Santa Luzia: 1,811
+Total: 2,787 · 79% of the segment</title></path>
+<path class="line" data-cat="2" d="M489.7 719.1 L489.7 789.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Santa Luzia → Bela Vista: 128
+Bela Vista → Santa Luzia: 38
+Total: 166 · 5% of the segment</title></path>
+</g>
+<g class="seg" data-seg="25" data-a="13" data-b="26" data-d="M493.7 710.6 L406.3 710.6">
+<path class="line" data-cat="1" d="M485.2 714.6 L414.8 714.6" stroke="#0072B2" stroke-width="3.00"><title>carro
+Santa Luzia → Matadouro: 304
+Matadouro → Santa Luzia: 961
+Total: 1,265 · 35% of the segment</title></path>
+<path class="line" data-cat="2" d="M485.2 710.6 L414.8 710.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Santa Luzia → Matadouro: 77
+Matadouro → Santa Luzia: 451
+Total: 528 · 15% of the segment</title></path>
+<path class="line" data-cat="3" d="M485.2 706.6 L414.8 706.6" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Santa Luzia → Matadouro: 694
+Matadouro → Santa Luzia: 1,134
+Total: 1,828 · 50% of the segment</title></path>
+</g>
+<g class="seg" data-seg="26" data-a="14" data-b="15" data-d="M493.7 798.1 L559.3 863.6">
+<path class="line" data-cat="1" d="M502.6 801.3 L556.1 854.8" stroke="#0072B2" stroke-width="3.00"><title>carro
+Bela Vista → Morro Azul: 147
+Morro Azul → Bela Vista: 447
+Total: 594 · 23% of the segment</title></path>
+<path class="line" data-cat="2" d="M499.7 804.1 L553.3 857.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Bela Vista → Morro Azul: 128
+Morro Azul → Bela Vista: 38
+Total: 166 · 7% of the segment</title></path>
+<path class="line" data-cat="3" d="M496.9 806.9 L550.5 860.5" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Bela Vista → Morro Azul: 946
+Morro Azul → Bela Vista: 845
+Total: 1,791 · 70% of the segment</title></path>
+</g>
+<g class="seg" data-seg="27" data-a="15" data-b="16" data-d="M559.3 863.6 L624.9 929.2">
+<path class="line" data-cat="1" d="M568.1 866.8 L621.7 920.4" stroke="#0072B2" stroke-width="3.00"><title>carro
+Morro Azul → Ribeira: 858
+Ribeira → Morro Azul: 442
+Total: 1,300 · 26% of the segment</title></path>
+<path class="line" data-cat="2" d="M565.3 869.7 L618.9 923.2" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Morro Azul → Ribeira: 171
+Ribeira → Morro Azul: 38
+Total: 209 · 4% of the segment</title></path>
+<path class="line" data-cat="3" d="M562.5 872.5 L616.0 926.0" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Morro Azul → Ribeira: 2,289
+Ribeira → Morro Azul: 1,197
+Total: 3,486 · 70% of the segment</title></path>
+</g>
+<g class="seg" data-seg="28" data-a="16" data-b="17" data-d="M624.9 929.2 L690.4 994.8">
+<path class="line" data-cat="1" d="M633.7 932.4 L687.3 986.0" stroke="#0072B2" stroke-width="3.00"><title>carro
+Ribeira → Engenho Velho: 314
+Engenho Velho → Ribeira: 999
+Total: 1,313 · 25% of the segment</title></path>
+<path class="line" data-cat="2" d="M630.9 935.2 L684.4 988.8" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Ribeira → Engenho Velho: 88
+Engenho Velho → Ribeira: 143
+Total: 231 · 4% of the segment</title></path>
+<path class="line" data-cat="3" d="M628.0 938.1 L681.6 991.6" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Ribeira → Engenho Velho: 1,312
+Engenho Velho → Ribeira: 2,430
+Total: 3,742 · 71% of the segment</title></path>
+</g>
+<g class="seg" data-seg="29" data-a="16" data-b="30" data-d="M624.9 929.2 L559.3 994.8">
+<path class="line" data-cat="1" d="M621.7 938.1 L568.1 991.6" stroke="#0072B2" stroke-width="3.00"><title>carro
+Ribeira → Sítio Novo: 380
+Sítio Novo → Ribeira: 241
+Total: 621 · 18% of the segment</title></path>
+<path class="line" data-cat="2" d="M618.9 935.2 L565.3 988.8" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Ribeira → Sítio Novo: 80
+Sítio Novo → Ribeira: 816
+Total: 896 · 26% of the segment</title></path>
+<path class="line" data-cat="3" d="M616.0 932.4 L562.5 986.0" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Ribeira → Sítio Novo: 648
+Sítio Novo → Ribeira: 1,309
+Total: 1,957 · 56% of the segment</title></path>
+</g>
+<g class="seg" data-seg="30" data-a="17" data-b="18" data-d="M690.4 994.8 L777.9 994.8">
+<path class="line" data-cat="1" d="M698.9 990.8 L769.4 990.8" stroke="#0072B2" stroke-width="3.00"><title>carro
+Engenho Velho → Coqueiral: 76
+Coqueiral → Engenho Velho: 443
+Total: 519 · 25% of the segment</title></path>
+<path class="line" data-cat="2" d="M698.9 994.8 L772.9 994.8" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Engenho Velho → Coqueiral: 23
+Coqueiral → Engenho Velho: 17
+Total: 40 · 2% of the segment</title></path>
+<path class="line" data-cat="3" d="M698.9 998.8 L769.4 998.8" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Engenho Velho → Coqueiral: 982
+Coqueiral → Engenho Velho: 557
+Total: 1,539 · 73% of the segment</title></path>
+</g>
+<g class="seg" data-seg="31" data-a="18" data-b="33" data-d="M777.9 994.8 L777.9 1060.4">
+<path class="line" data-cat="1" d="M781.9 1003.3 L781.9 1051.9" stroke="#0072B2" stroke-width="3.00"><title>carro
+Coqueiral → Imbiribeira: 253
+Imbiribeira → Coqueiral: 314
+Total: 567 · 26% of the segment</title></path>
+<path class="line" data-cat="2" d="M777.9 1003.3 L777.9 1051.9" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Coqueiral → Imbiribeira: 87
+Imbiribeira → Coqueiral: 524
+Total: 611 · 28% of the segment</title></path>
+<path class="line" data-cat="3" d="M773.9 1003.3 L773.9 1051.9" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Coqueiral → Imbiribeira: 307
+Imbiribeira → Coqueiral: 711
+Total: 1,018 · 46% of the segment</title></path>
+</g>
+<g class="seg" data-seg="35" data-a="23" data-b="24" data-d="M471.9 557.6 L384.4 470.2">
+<path class="line" data-cat="1" d="M463.0 554.4 L383.7 475.1" stroke="#0072B2" stroke-width="3.00"><title>carro
+Capibaribe → Ponte Alta: 68
+Ponte Alta → Capibaribe: 167
+Total: 235 · 28% of the segment</title></path>
+<path class="line" data-cat="2" d="M465.8 551.6 L390.4 476.2" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Capibaribe → Ponte Alta: 59
+Ponte Alta → Capibaribe: 353
+Total: 412 · 50% of the segment</title></path>
+<path class="line" data-cat="3" d="M468.7 548.8 L393.3 473.4" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Capibaribe → Ponte Alta: 61
+Ponte Alta → Capibaribe: 122
+Total: 183 · 22% of the segment</title></path>
+</g>
+<g class="seg" data-seg="38" data-a="26" data-b="27" data-d="M406.3 710.6 L340.7 710.6">
+<path class="line" data-cat="1" d="M397.8 714.6 L343.7 714.6" stroke="#0072B2" stroke-width="3.00"><title>carro
+Matadouro → Engenho Novo: 47
+Engenho Novo → Matadouro: 32
+Total: 79 · 12% of the segment</title></path>
+<path class="line" data-cat="2" d="M397.8 710.6 L349.2 710.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Matadouro → Engenho Novo: 18
+Engenho Novo → Matadouro: 279
+Total: 297 · 45% of the segment</title></path>
+<path class="line" data-cat="3" d="M397.8 706.6 L349.2 706.6" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Matadouro → Engenho Novo: 31
+Engenho Novo → Matadouro: 248
+Total: 279 · 43% of the segment</title></path>
+</g>
+<g class="seg" data-seg="42" data-a="30" data-b="31" data-d="M559.3 994.8 L493.7 1060.4">
+<path class="line" data-cat="1" d="M556.1 1003.6 L498.7 1061.1" stroke="#0072B2" stroke-width="3.00"><title>carro
+Sítio Novo → Jaguaré: 143
+Jaguaré → Sítio Novo: 35
+Total: 178 · 19% of the segment</title></path>
+<path class="line" data-cat="2" d="M553.3 1000.8 L499.7 1054.4" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Sítio Novo → Jaguaré: 64
+Jaguaré → Sítio Novo: 141
+Total: 205 · 22% of the segment</title></path>
+<path class="line" data-cat="3" d="M550.5 998.0 L496.9 1051.5" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Sítio Novo → Jaguaré: 68
+Jaguaré → Sítio Novo: 473
+Total: 541 · 59% of the segment</title></path>
+</g>
+<g class="seg" data-seg="44" data-a="33" data-b="34" data-d="M777.9 1060.4 L777.9 1147.8">
+<path class="line" data-cat="1" d="M781.9 1068.9 L781.9 1139.3" stroke="#0072B2" stroke-width="3.00"><title>carro
+Imbiribeira → Muribeca: 45
+Muribeca → Imbiribeira: 132
+Total: 177 · 19% of the segment</title></path>
+<path class="line" data-cat="2" d="M777.9 1068.9 L777.9 1139.3" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Imbiribeira → Muribeca: 0
+Muribeca → Imbiribeira: 438
+Total: 438 · 48% of the segment</title></path>
+<path class="line" data-cat="3" d="M773.9 1068.9 L773.9 1139.3" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Imbiribeira → Muribeca: 140
+Muribeca → Imbiribeira: 166
+Total: 306 · 33% of the segment</title></path>
+</g>
+<g class="seg" data-seg="32" data-a="19" data-b="20" data-d="M734.2 382.8 L734.2 273.5">
+<path class="line" data-cat="2" d="M730.2 374.3 L730.2 282.0" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Cruzeiro → Tabuleiro: 19
+Tabuleiro → Cruzeiro: 103
+Total: 122 · 24% of the segment</title></path>
+<path class="line" data-cat="3" d="M734.2 374.3 L734.2 282.0" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Cruzeiro → Tabuleiro: 76
+Tabuleiro → Cruzeiro: 213
+Total: 289 · 58% of the segment</title></path>
+<path class="line" data-cat="1" d="M738.2 374.3 L738.2 276.5" stroke="#0072B2" stroke-width="3.00"><title>carro
+Cruzeiro → Tabuleiro: 0
+Tabuleiro → Cruzeiro: 87
+Total: 87 · 17% of the segment</title></path>
+</g>
+<g class="seg" data-seg="33" data-a="20" data-b="21" data-d="M734.2 273.5 L734.2 186.0">
+<path class="line" data-cat="1" d="M730.2 270.5 L730.2 189.0" stroke="#0072B2" stroke-width="3.00"><title>carro
+Tabuleiro → Serra do Norte: 18
+Serra do Norte → Tabuleiro: 17
+Total: 35 · 26% of the segment</title></path>
+<path class="line" data-cat="2" d="M734.2 265.0 L734.2 191.0" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Tabuleiro → Serra do Norte: 0
+Serra do Norte → Tabuleiro: 68
+Total: 68 · 50% of the segment</title></path>
+<path class="line" data-cat="3" d="M738.2 265.0 L738.2 194.5" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Tabuleiro → Serra do Norte: 0
+Serra do Norte → Tabuleiro: 33
+Total: 33 · 24% of the segment</title></path>
+</g>
+<g class="seg" data-seg="36" data-a="24" data-b="25" data-d="M384.4 470.2 L318.9 404.6">
+<path class="line" data-cat="2" d="M377.0 465.6 L320.7 409.3" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Ponte Alta → Arraial: 0
+Arraial → Ponte Alta: 65
+Total: 65 · 34% of the segment</title></path>
+<path class="line" data-cat="3" d="M379.8 462.8 L324.9 407.8" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Ponte Alta → Arraial: 28
+Arraial → Ponte Alta: 100
+Total: 128 · 66% of the segment</title></path>
+</g>
+<g class="seg" data-seg="39" data-a="27" data-b="28" data-d="M340.7 710.6 L231.4 819.9">
+<path class="line" data-cat="1" d="M341.4 715.6 L236.4 820.6" stroke="#0072B2" stroke-width="3.00"><title>carro
+Engenho Novo → Campo Grande: 0
+Campo Grande → Engenho Novo: 26
+Total: 26 · 9% of the segment</title></path>
+<path class="line" data-cat="2" d="M334.7 716.6 L237.4 813.9" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Engenho Novo → Campo Grande: 0
+Campo Grande → Engenho Novo: 73
+Total: 73 · 26% of the segment</title></path>
+<path class="line" data-cat="3" d="M331.9 713.8 L234.6 811.1" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Engenho Novo → Campo Grande: 16
+Campo Grande → Engenho Novo: 169
+Total: 185 · 65% of the segment</title></path>
+</g>
+<g class="seg" data-seg="40" data-a="28" data-b="29" data-d="M231.4 819.9 L165.8 885.5">
+<path class="line" data-cat="2" d="M226.8 827.4 L171.9 882.3" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Campo Grande → Usina Santa Rita: 0
+Usina Santa Rita → Campo Grande: 73
+Total: 73 · 61% of the segment</title></path>
+<path class="line" data-cat="3" d="M224.0 824.5 L167.7 880.8" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Campo Grande → Usina Santa Rita: 16
+Usina Santa Rita → Campo Grande: 31
+Total: 47 · 39% of the segment</title></path>
+</g>
+<g class="seg" data-seg="43" data-a="31" data-b="32" data-d="M493.7 1060.4 L450.0 1104.1">
+<path class="line" data-cat="1" d="M494.4 1065.3 L454.9 1104.8" stroke="#0072B2" stroke-width="3.00"><title>carro
+Jaguaré → Moenda: 30
+Moenda → Jaguaré: 0
+Total: 30 · 23% of the segment</title></path>
+<path class="line" data-cat="2" d="M487.7 1066.4 L453.5 1100.5" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Jaguaré → Moenda: 0
+Moenda → Jaguaré: 16
+Total: 16 · 12% of the segment</title></path>
+<path class="line" data-cat="3" d="M484.9 1063.6 L449.3 1099.1" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Jaguaré → Moenda: 0
+Moenda → Jaguaré: 83
+Total: 83 · 64% of the segment</title></path>
+</g>
+<g class="seg" data-seg="45" data-a="34" data-b="35" data-d="M777.9 1147.8 L777.9 1257.1">
+<path class="line" data-cat="1" d="M781.9 1156.3 L781.9 1254.1" stroke="#0072B2" stroke-width="3.00"><title>carro
+Muribeca → Cabo Fundo: 25
+Cabo Fundo → Muribeca: 66
+Total: 91 · 28% of the segment</title></path>
+<path class="line" data-cat="2" d="M777.9 1156.3 L777.9 1248.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Muribeca → Cabo Fundo: 0
+Cabo Fundo → Muribeca: 149
+Total: 149 · 46% of the segment</title></path>
+<path class="line" data-cat="3" d="M773.9 1156.3 L773.9 1248.6" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Muribeca → Cabo Fundo: 0
+Cabo Fundo → Muribeca: 85
+Total: 85 · 26% of the segment</title></path>
+</g>
+<g class="seg" data-seg="46" data-a="35" data-b="36" data-d="M777.9 1257.1 L712.3 1322.7">
+<path class="line" data-cat="2" d="M773.3 1264.5 L718.3 1319.5" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Cabo Fundo → Porto Sul: 0
+Porto Sul → Cabo Fundo: 134
+Total: 134 · 64% of the segment</title></path>
+<path class="line" data-cat="3" d="M770.4 1261.7 L714.1 1318.0" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Cabo Fundo → Porto Sul: 0
+Porto Sul → Cabo Fundo: 76
+Total: 76 · 36% of the segment</title></path>
+</g>
+<g class="seg" data-seg="47" data-a="36" data-b="39" data-d="M712.3 1322.7 L624.9 1410.1">
+<path class="line" data-cat="2" d="M707.7 1327.3 L628.4 1406.6" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Porto Sul → Bom Jardim: 0
+Bom Jardim → Porto Sul: 134
+Total: 134 · 100% of the segment</title></path>
+</g>
+<g class="seg" data-seg="34" data-a="21" data-b="22" data-d="M734.2 186.0 L734.2 76.8">
+<path class="line" data-cat="3" d="M734.2 177.5 L734.2 81.8" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Serra do Norte → Vila do Norte: 0
+Vila do Norte → Serra do Norte: 33
+Total: 33 · 100% of the segment</title></path>
+</g>
+<g class="seg" data-seg="37" data-a="25" data-b="37" data-d="M318.9 404.6 L318.9 295.3">
+<path class="line" data-cat="3" d="M318.9 398.1 L318.9 300.3" stroke="#009E73" stroke-width="3.00"><title>ônibus
+Arraial → Nova Aurora: 0
+Nova Aurora → Arraial: 68
+Total: 68 · 100% of the segment</title></path>
+</g>
+<g class="seg" data-seg="41" data-a="29" data-b="38" data-d="M165.8 885.5 L100.3 951.1">
+<path class="line" data-cat="2" d="M161.2 890.1 L103.8 947.5" stroke="#D55E00" stroke-width="3.00"><title>metrô
+Usina Santa Rita → Pau Ferro: 0
+Pau Ferro → Usina Santa Rita: 73
+Total: 73 · 100% of the segment</title></path>
+</g>
+</g>
+<g class="links" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="link-casing" data-cat="1" data-node="0" d="M760.0 694.4 C760.0 705.2 762.7 711.7 770.4 719.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="0" d="M760.0 694.4 C760.0 705.2 762.7 711.7 770.4 719.3" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="0" d="M756.0 694.4 C756.0 706.4 759.0 713.6 767.5 722.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="0" d="M756.0 694.4 C756.0 706.4 759.0 713.6 767.5 722.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="0" d="M752.0 694.4 C752.0 707.6 755.3 715.6 764.7 725.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="0" d="M752.0 694.4 C752.0 707.6 755.3 715.6 764.7 725.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="0" d="M760.0 694.4 C760.0 707.4 760.0 713.9 760.0 726.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="0" d="M760.0 694.4 C760.0 707.4 760.0 713.9 760.0 726.9" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="0" d="M747.3 696.3 C756.5 705.5 761.1 710.1 770.4 719.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="0" d="M747.3 696.3 C756.5 705.5 761.1 710.1 770.4 719.3" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="0" d="M756.0 694.4 C756.0 707.4 756.0 713.9 756.0 726.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="0" d="M756.0 694.4 C756.0 707.4 756.0 713.9 756.0 726.9" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="0" d="M744.5 699.1 C753.7 708.3 758.3 712.9 767.5 722.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="0" d="M744.5 699.1 C753.7 708.3 758.3 712.9 767.5 722.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="0" d="M752.0 694.4 C752.0 707.4 752.0 713.9 752.0 726.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="0" d="M752.0 694.4 C752.0 707.4 752.0 713.9 752.0 726.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="0" d="M741.7 702.0 C750.9 711.2 755.5 715.8 764.7 725.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="0" d="M741.7 702.0 C750.9 711.2 755.5 715.8 764.7 725.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="1" d="M760.0 595.8 C760.0 585.9 760.0 580.9 760.0 571.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="1" d="M760.0 595.8 C760.0 585.9 760.0 580.9 760.0 571.0" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="1" d="M756.0 595.8 C756.0 585.9 756.0 580.9 756.0 571.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="1" d="M756.0 595.8 C756.0 585.9 756.0 580.9 756.0 571.0" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="1" d="M752.0 595.8 C752.0 585.9 752.0 580.9 752.0 571.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="1" d="M752.0 595.8 C752.0 585.9 752.0 580.9 752.0 571.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="2" d="M699.3 648.2 C693.6 642.6 694.4 636.8 694.4 628.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="2" d="M699.3 648.2 C693.6 642.6 694.4 636.8 694.4 628.8" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="2" d="M696.5 651.1 C689.9 644.5 690.4 638.0 690.4 628.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="2" d="M696.5 651.1 C689.9 644.5 690.4 638.0 690.4 628.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="2" d="M687.3 653.9 C694.6 646.5 694.4 639.2 694.4 628.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="2" d="M687.3 653.9 C694.6 646.5 694.4 639.2 694.4 628.8" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="2" d="M684.4 651.1 C691.0 644.5 690.4 638.0 690.4 628.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="2" d="M684.4 651.1 C691.0 644.5 690.4 638.0 690.4 628.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="2" d="M681.6 648.2 C687.3 642.6 686.4 636.8 686.4 628.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="2" d="M681.6 648.2 C687.3 642.6 686.4 636.8 686.4 628.8" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="2" d="M704.8 636.4 C697.8 643.4 694.3 646.9 687.3 653.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="2" d="M704.8 636.4 C697.8 643.4 694.3 646.9 687.3 653.9" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="2" d="M699.1 630.7 C692.1 637.7 688.6 641.2 681.6 648.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="2" d="M699.1 630.7 C692.1 637.7 688.6 641.2 681.6 648.2" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="2" d="M702.0 633.6 C694.9 640.6 691.4 644.1 684.4 651.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="2" d="M702.0 633.6 C694.9 640.6 691.4 644.1 684.4 651.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="3" d="M636.4 699.1 C629.9 705.6 619.9 705.6 613.4 699.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="3" d="M636.4 699.1 C629.9 705.6 619.9 705.6 613.4 699.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="3" d="M639.2 702.0 C631.1 710.1 618.6 710.1 610.5 702.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="3" d="M639.2 702.0 C631.1 710.1 618.6 710.1 610.5 702.0" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="3" d="M633.5 696.3 C628.6 701.2 621.1 701.2 616.2 696.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="3" d="M633.5 696.3 C628.6 701.2 621.1 701.2 616.2 696.3" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="3" d="M628.9 719.1 C628.9 710.8 616.9 714.6 608.6 714.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="3" d="M628.9 719.1 C628.9 710.8 616.9 714.6 608.6 714.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="3" d="M624.9 719.1 C624.9 711.8 615.9 710.6 608.6 710.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="3" d="M624.9 719.1 C624.9 711.8 615.9 710.6 608.6 710.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="3" d="M620.9 719.1 C620.9 712.1 615.6 706.6 608.6 706.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="3" d="M620.9 719.1 C620.9 712.1 615.6 706.6 608.6 706.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="3" d="M639.2 702.0 C629.8 711.3 621.8 714.6 608.6 714.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="3" d="M639.2 702.0 C629.8 711.3 621.8 714.6 608.6 714.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="3" d="M636.4 699.1 C627.9 707.6 620.6 710.6 608.6 710.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="3" d="M636.4 699.1 C627.9 707.6 620.6 710.6 608.6 710.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="3" d="M633.5 696.3 C625.9 703.9 619.4 706.6 608.6 706.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="3" d="M633.5 696.3 C625.9 703.9 619.4 706.6 608.6 706.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="3" d="M641.1 710.6 C629.1 710.6 621.9 707.6 613.4 699.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="3" d="M641.1 710.6 C629.1 710.6 621.9 707.6 613.4 699.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="3" d="M641.1 714.6 C627.9 714.6 619.9 711.3 610.5 702.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="3" d="M641.1 714.6 C627.9 714.6 619.9 711.3 610.5 702.0" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="3" d="M641.1 706.6 C630.3 706.6 623.8 703.9 616.2 696.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="3" d="M641.1 706.6 C630.3 706.6 623.8 703.9 616.2 696.3" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="3" d="M628.9 719.1 C628.9 709.1 617.6 709.1 610.5 702.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="3" d="M628.9 719.1 C628.9 709.1 617.6 709.1 610.5 702.0" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="3" d="M620.9 719.1 C620.9 709.8 622.8 702.9 616.2 696.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="3" d="M620.9 719.1 C620.9 709.8 622.8 702.9 616.2 696.3" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="3" d="M624.9 719.1 C624.9 709.9 619.9 705.7 613.4 699.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="3" d="M624.9 719.1 C624.9 709.9 619.9 705.7 613.4 699.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="3" d="M639.2 702.0 C633.5 707.6 628.9 711.1 628.9 719.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="3" d="M639.2 702.0 C633.5 707.6 628.9 711.1 628.9 719.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="3" d="M636.4 699.1 C629.8 705.7 624.9 709.9 624.9 719.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="3" d="M636.4 699.1 C629.8 705.7 624.9 709.9 624.9 719.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="3" d="M633.5 696.3 C626.2 703.7 620.9 708.7 620.9 719.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="3" d="M633.5 696.3 C626.2 703.7 620.9 708.7 620.9 719.1" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="3" d="M641.1 714.6 C628.1 714.6 621.6 714.6 608.6 714.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="3" d="M641.1 714.6 C628.1 714.6 621.6 714.6 608.6 714.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="3" d="M641.1 710.6 C628.1 710.6 621.6 710.6 608.6 710.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="3" d="M641.1 710.6 C628.1 710.6 621.6 710.6 608.6 710.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="3" d="M641.1 706.6 C628.1 706.6 621.6 706.6 608.6 706.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="3" d="M641.1 706.6 C628.1 706.6 621.6 706.6 608.6 706.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="4" d="M662.6 792.1 C667.4 796.9 669.8 799.3 674.6 804.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="4" d="M662.6 792.1 C667.4 796.9 669.8 799.3 674.6 804.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="4" d="M659.7 794.9 C664.6 799.7 667.0 802.1 671.8 806.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="4" d="M659.7 794.9 C664.6 799.7 667.0 802.1 671.8 806.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="4" d="M665.4 789.2 C670.2 794.0 672.6 796.4 677.4 801.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="4" d="M665.4 789.2 C670.2 794.0 672.6 796.4 677.4 801.3" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="5" d="M709.1 832.9 C714.1 837.9 714.1 845.6 709.1 850.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="5" d="M709.1 832.9 C714.1 837.9 714.1 845.6 709.1 850.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="5" d="M706.3 835.8 C709.7 839.2 709.7 844.4 706.3 847.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="5" d="M706.3 835.8 C709.7 839.2 709.7 844.4 706.3 847.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="5" d="M703.5 838.6 C705.3 840.4 705.3 843.2 703.5 845.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="5" d="M703.5 838.6 C705.3 840.4 705.3 843.2 703.5 845.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="5" d="M721.1 845.0 C717.4 841.2 712.9 846.9 709.1 850.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="5" d="M721.1 845.0 C717.4 841.2 712.9 846.9 709.1 850.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="5" d="M718.3 847.8 C714.9 844.4 709.7 844.4 706.3 847.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="5" d="M718.3 847.8 C714.9 844.4 709.7 844.4 706.3 847.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="5" d="M715.5 850.6 C711.7 846.9 707.2 841.2 703.5 845.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="5" d="M715.5 850.6 C711.7 846.9 707.2 841.2 703.5 845.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="5" d="M718.3 835.8 C713.5 840.6 711.1 843.0 706.3 847.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="5" d="M718.3 835.8 C713.5 840.6 711.1 843.0 706.3 847.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="5" d="M715.5 832.9 C710.7 837.8 708.3 840.2 703.5 845.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="5" d="M715.5 832.9 C710.7 837.8 708.3 840.2 703.5 845.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="5" d="M709.1 832.9 C713.9 837.8 716.3 840.2 721.1 845.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="5" d="M709.1 832.9 C713.9 837.8 716.3 840.2 721.1 845.0" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="5" d="M706.3 835.8 C711.1 840.6 713.5 843.0 718.3 847.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="5" d="M706.3 835.8 C711.1 840.6 713.5 843.0 718.3 847.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="5" d="M703.5 838.6 C708.3 843.4 710.7 845.8 715.5 850.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="5" d="M703.5 838.6 C708.3 843.4 710.7 845.8 715.5 850.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="6" d="M769.2 893.0 C776.6 900.4 781.9 905.4 781.9 915.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="6" d="M769.2 893.0 C776.6 900.4 781.9 905.4 781.9 915.9" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="6" d="M766.4 895.9 C772.9 902.4 777.9 906.6 777.9 915.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="6" d="M766.4 895.9 C772.9 902.4 777.9 906.6 777.9 915.9" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="6" d="M763.5 898.7 C769.2 904.4 773.9 907.8 773.9 915.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="6" d="M763.5 898.7 C769.2 904.4 773.9 907.8 773.9 915.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="6" d="M781.9 891.1 C781.9 901.0 781.9 906.0 781.9 915.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="6" d="M781.9 891.1 C781.9 901.0 781.9 906.0 781.9 915.9" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="6" d="M777.9 891.1 C777.9 901.0 777.9 906.0 777.9 915.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="6" d="M777.9 891.1 C777.9 901.0 777.9 906.0 777.9 915.9" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="6" d="M773.9 891.1 C773.9 901.0 773.9 906.0 773.9 915.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="6" d="M773.9 891.1 C773.9 901.0 773.9 906.0 773.9 915.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="8" d="M730.2 486.5 C730.2 484.4 726.9 483.1 725.5 484.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="8" d="M730.2 486.5 C730.2 484.4 726.9 483.1 725.5 484.5" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="8" d="M738.2 486.5 C738.2 478.2 734.3 466.2 742.7 466.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="8" d="M738.2 486.5 C738.2 478.2 734.3 466.2 742.7 466.2" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="8" d="M734.2 486.5 C734.2 480.5 736.7 474.2 742.7 474.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="8" d="M734.2 486.5 C734.2 480.5 736.7 474.2 742.7 474.2" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="8" d="M730.2 486.5 C730.2 478.3 734.4 470.2 742.7 470.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="8" d="M730.2 486.5 C730.2 478.3 734.4 470.2 742.7 470.2" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="8" d="M742.7 466.2 C740.1 466.2 738.2 464.2 738.2 461.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="8" d="M742.7 466.2 C740.1 466.2 738.2 464.2 738.2 461.7" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="8" d="M722.6 481.7 C729.8 474.5 738.2 471.8 738.2 461.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="8" d="M722.6 481.7 C729.8 474.5 738.2 471.8 738.2 461.7" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="8" d="M719.8 478.9 C725.5 473.2 730.2 469.7 730.2 461.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="8" d="M719.8 478.9 C725.5 473.2 730.2 469.7 730.2 461.7" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="8" d="M725.5 484.5 C732.4 477.6 734.2 471.5 734.2 461.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="8" d="M725.5 484.5 C732.4 477.6 734.2 471.5 734.2 461.7" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="8" d="M742.7 466.2 C732.5 466.2 729.8 474.5 722.6 481.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="8" d="M742.7 466.2 C732.5 466.2 729.8 474.5 722.6 481.7" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="8" d="M742.7 470.2 C733.7 470.2 731.8 478.2 725.5 484.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="8" d="M742.7 470.2 C733.7 470.2 731.8 478.2 725.5 484.5" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="8" d="M738.2 486.5 C738.2 476.6 738.2 471.6 738.2 461.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="8" d="M738.2 486.5 C738.2 476.6 738.2 471.6 738.2 461.7" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="8" d="M734.2 486.5 C734.2 476.4 730.2 471.7 730.2 461.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="8" d="M734.2 486.5 C734.2 476.4 730.2 471.7 730.2 461.7" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="8" d="M730.2 486.5 C730.2 476.4 734.2 471.7 734.2 461.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="8" d="M730.2 486.5 C730.2 476.4 734.2 471.7 734.2 461.7" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="9" d="M694.4 522.4 C694.4 516.6 692.3 512.0 696.5 507.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="9" d="M694.4 522.4 C694.4 516.6 692.3 512.0 696.5 507.9" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="9" d="M690.4 522.4 C690.4 515.4 688.6 510.1 693.6 505.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="9" d="M690.4 522.4 C690.4 515.4 688.6 510.1 693.6 505.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="9" d="M686.4 522.4 C686.4 515.5 694.4 515.6 699.3 510.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="9" d="M686.4 522.4 C686.4 515.5 694.4 515.6 699.3 510.7" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="11" d="M537.4 606.9 C537.4 613.4 527.7 619.1 523.1 614.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="11" d="M537.4 606.9 C537.4 613.4 527.7 619.1 523.1 614.5" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="11" d="M533.4 606.9 C533.4 609.0 530.2 610.3 528.8 608.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="11" d="M533.4 606.9 C533.4 609.0 530.2 610.3 528.8 608.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="11" d="M531.4 629.2 C536.2 624.4 527.9 619.3 523.1 614.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="11" d="M531.4 629.2 C536.2 624.4 527.9 619.3 523.1 614.5" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="11" d="M528.6 626.4 C533.5 621.4 533.7 613.8 528.8 608.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="11" d="M528.6 626.4 C533.5 621.4 533.7 613.8 528.8 608.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="11" d="M546.3 626.4 C541.3 621.4 533.6 621.4 528.6 626.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="11" d="M546.3 626.4 C541.3 621.4 533.6 621.4 528.6 626.4" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="11" d="M543.4 629.2 C540.7 626.5 537.0 629.3 534.3 632.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="11" d="M543.4 629.2 C540.7 626.5 537.0 629.3 534.3 632.0" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="11" d="M540.6 632.0 C537.9 629.3 534.1 626.5 531.4 629.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="11" d="M540.6 632.0 C537.9 629.3 534.1 626.5 531.4 629.2" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="11" d="M537.4 606.9 C537.4 616.2 538.0 622.7 531.4 629.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="11" d="M537.4 606.9 C537.4 616.2 538.0 622.7 531.4 629.2" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="11" d="M541.4 606.9 C541.4 617.4 541.6 624.7 534.3 632.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="11" d="M541.4 606.9 C541.4 617.4 541.6 624.7 534.3 632.0" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="11" d="M533.4 606.9 C533.4 614.9 534.3 620.7 528.6 626.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="11" d="M533.4 606.9 C533.4 614.9 534.3 620.7 528.6 626.4" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="11" d="M540.6 632.0 C533.5 624.9 537.4 617.1 537.4 606.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="11" d="M540.6 632.0 C533.5 624.9 537.4 617.1 537.4 606.9" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="11" d="M546.3 626.4 C539.7 619.8 533.4 616.3 533.4 606.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="11" d="M546.3 626.4 C539.7 619.8 533.4 616.3 533.4 606.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="11" d="M543.4 629.2 C537.1 622.9 541.4 615.9 541.4 606.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="11" d="M543.4 629.2 C537.1 622.9 541.4 615.9 541.4 606.9" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="11" d="M540.6 632.0 C533.6 625.0 530.1 621.5 523.1 614.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="11" d="M540.6 632.0 C533.6 625.0 530.1 621.5 523.1 614.5" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="11" d="M543.4 629.2 C536.4 622.2 532.9 618.7 525.9 611.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="11" d="M543.4 629.2 C536.4 622.2 532.9 618.7 525.9 611.7" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="11" d="M546.3 626.4 C539.3 619.4 535.8 615.9 528.8 608.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="11" d="M546.3 626.4 C539.3 619.4 535.8 615.9 528.8 608.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="12" d="M499.7 660.9 C495.6 665.1 497.7 669.6 497.7 675.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="12" d="M499.7 660.9 C495.6 665.1 497.7 669.6 497.7 675.4" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="12" d="M502.6 663.7 C498.4 667.9 493.7 669.6 493.7 675.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="12" d="M502.6 663.7 C498.4 667.9 493.7 669.6 493.7 675.4" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="12" d="M496.9 658.1 C491.6 663.4 489.7 667.9 489.7 675.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="12" d="M496.9 658.1 C491.6 663.4 489.7 667.9 489.7 675.4" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="13" d="M502.2 714.6 C499.7 714.6 497.7 716.6 497.7 719.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="13" d="M502.2 714.6 C499.7 714.6 497.7 716.6 497.7 719.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="13" d="M502.2 706.6 C496.2 706.6 493.7 713.1 493.7 719.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="13" d="M502.2 706.6 C496.2 706.6 493.7 713.1 493.7 719.1" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="13" d="M497.7 719.1 C497.7 713.8 490.5 714.6 485.2 714.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="13" d="M497.7 719.1 C497.7 713.8 490.5 714.6 485.2 714.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="13" d="M489.7 719.1 C489.7 715.3 489.1 710.6 485.2 710.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="13" d="M489.7 719.1 C489.7 715.3 489.1 710.6 485.2 710.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="13" d="M489.7 702.1 C489.7 704.7 487.8 706.6 485.2 706.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="13" d="M489.7 702.1 C489.7 704.7 487.8 706.6 485.2 706.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="13" d="M493.7 719.1 C493.7 713.1 491.3 706.6 485.2 706.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="13" d="M493.7 719.1 C493.7 713.1 491.3 706.6 485.2 706.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="13" d="M502.2 714.6 C495.4 714.6 492.0 714.6 485.2 714.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="13" d="M502.2 714.6 C495.4 714.6 492.0 714.6 485.2 714.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="13" d="M497.7 702.1 C497.7 708.9 497.7 712.3 497.7 719.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="13" d="M497.7 702.1 C497.7 708.9 497.7 712.3 497.7 719.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="13" d="M502.2 710.6 C495.4 710.6 492.0 710.6 485.2 710.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="13" d="M502.2 710.6 C495.4 710.6 492.0 710.6 485.2 710.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="13" d="M493.7 702.1 C493.7 709.1 489.7 712.2 489.7 719.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="13" d="M493.7 702.1 C493.7 709.1 489.7 712.2 489.7 719.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="13" d="M502.2 706.6 C495.4 706.6 492.0 706.6 485.2 706.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="13" d="M502.2 706.6 C495.4 706.6 492.0 706.6 485.2 706.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="13" d="M489.7 702.1 C489.7 709.1 493.7 712.2 493.7 719.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="13" d="M489.7 702.1 C489.7 709.1 493.7 712.2 493.7 719.1" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="14" d="M497.7 789.6 C497.7 794.6 499.0 797.7 502.6 801.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="14" d="M497.7 789.6 C497.7 794.6 499.0 797.7 502.6 801.3" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="14" d="M489.7 789.6 C489.7 796.6 494.7 799.1 499.7 804.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="14" d="M489.7 789.6 C489.7 796.6 494.7 799.1 499.7 804.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="14" d="M493.7 789.6 C493.7 796.6 491.9 801.9 496.9 806.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="14" d="M493.7 789.6 C493.7 796.6 491.9 801.9 496.9 806.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="15" d="M556.1 854.8 C560.9 859.6 563.3 862.0 568.1 866.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="15" d="M556.1 854.8 C560.9 859.6 563.3 862.0 568.1 866.8" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="15" d="M553.3 857.6 C558.1 862.4 560.5 864.8 565.3 869.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="15" d="M553.3 857.6 C558.1 862.4 560.5 864.8 565.3 869.7" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="15" d="M550.5 860.5 C555.3 865.3 557.7 867.7 562.5 872.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="15" d="M550.5 860.5 C555.3 865.3 557.7 867.7 562.5 872.5" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="16" d="M633.7 932.4 C629.9 928.6 625.4 934.3 621.7 938.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="16" d="M633.7 932.4 C629.9 928.6 625.4 934.3 621.7 938.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="16" d="M628.0 938.1 C624.3 934.3 619.8 928.6 616.0 932.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="16" d="M628.0 938.1 C624.3 934.3 619.8 928.6 616.0 932.4" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="16" d="M621.7 920.4 C626.7 925.4 626.7 933.1 621.7 938.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="16" d="M621.7 920.4 C626.7 925.4 626.7 933.1 621.7 938.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="16" d="M618.9 923.2 C622.3 926.6 622.3 931.8 618.9 935.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="16" d="M618.9 923.2 C622.3 926.6 622.3 931.8 618.9 935.2" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="16" d="M616.0 926.0 C617.8 927.8 617.8 930.6 616.0 932.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="16" d="M616.0 926.0 C617.8 927.8 617.8 930.6 616.0 932.4" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="16" d="M633.7 926.0 C631.9 927.8 631.9 930.6 633.7 932.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="16" d="M633.7 926.0 C631.9 927.8 631.9 930.6 633.7 932.4" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="16" d="M630.9 923.2 C627.5 926.6 627.5 931.8 630.9 935.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="16" d="M630.9 923.2 C627.5 926.6 627.5 931.8 630.9 935.2" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="16" d="M628.0 920.4 C623.0 925.4 623.0 933.1 628.0 938.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="16" d="M628.0 920.4 C623.0 925.4 623.0 933.1 628.0 938.1" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="16" d="M633.7 926.0 C629.9 929.8 625.4 924.1 621.7 920.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="16" d="M633.7 926.0 C629.9 929.8 625.4 924.1 621.7 920.4" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="16" d="M630.9 923.2 C627.5 926.6 622.3 926.6 618.9 923.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="16" d="M630.9 923.2 C627.5 926.6 622.3 926.6 618.9 923.2" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="16" d="M628.0 920.4 C624.3 924.1 619.8 929.8 616.0 926.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="16" d="M628.0 920.4 C624.3 924.1 619.8 929.8 616.0 926.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="16" d="M633.7 926.0 C628.9 930.8 626.5 933.3 621.7 938.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="16" d="M633.7 926.0 C628.9 930.8 626.5 933.3 621.7 938.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="16" d="M630.9 923.2 C626.1 928.0 623.7 930.4 618.9 935.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="16" d="M630.9 923.2 C626.1 928.0 623.7 930.4 618.9 935.2" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="16" d="M628.0 920.4 C623.2 925.2 620.8 927.6 616.0 932.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="16" d="M628.0 920.4 C623.2 925.2 620.8 927.6 616.0 932.4" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="16" d="M621.7 920.4 C626.5 925.2 628.9 927.6 633.7 932.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="16" d="M621.7 920.4 C626.5 925.2 628.9 927.6 633.7 932.4" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="16" d="M618.9 923.2 C623.7 928.0 626.1 930.4 630.9 935.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="16" d="M618.9 923.2 C623.7 928.0 626.1 930.4 630.9 935.2" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="16" d="M616.0 926.0 C620.8 930.8 623.2 933.3 628.0 938.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="16" d="M616.0 926.0 C620.8 930.8 623.2 933.3 628.0 938.1" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="17" d="M687.3 986.0 C690.8 989.5 693.9 990.8 698.9 990.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="17" d="M687.3 986.0 C690.8 989.5 693.9 990.8 698.9 990.8" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="17" d="M684.4 988.8 C688.9 993.2 692.7 994.8 698.9 994.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="17" d="M684.4 988.8 C688.9 993.2 692.7 994.8 698.9 994.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="17" d="M681.6 991.6 C686.9 996.9 691.4 998.8 698.9 998.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="17" d="M681.6 991.6 C686.9 996.9 691.4 998.8 698.9 998.8" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="18" d="M769.4 990.8 C776.4 990.8 781.9 996.2 781.9 1003.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="18" d="M769.4 990.8 C776.4 990.8 781.9 996.2 781.9 1003.3" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="18" d="M773.9 986.3 C773.9 991.6 774.7 998.8 769.4 998.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="18" d="M773.9 986.3 C773.9 991.6 774.7 998.8 769.4 998.8" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="18" d="M769.4 998.8 C771.9 998.8 773.9 1000.7 773.9 1003.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="18" d="M769.4 998.8 C771.9 998.8 773.9 1000.7 773.9 1003.3" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="18" d="M781.9 986.3 C781.9 993.1 781.9 996.5 781.9 1003.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="18" d="M781.9 986.3 C781.9 993.1 781.9 996.5 781.9 1003.3" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="18" d="M777.9 986.3 C777.9 993.1 777.9 996.5 777.9 1003.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="18" d="M777.9 986.3 C777.9 993.1 777.9 996.5 777.9 1003.3" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="18" d="M773.9 986.3 C773.9 993.1 773.9 996.5 773.9 1003.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="18" d="M773.9 986.3 C773.9 993.1 773.9 996.5 773.9 1003.3" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="19" d="M738.2 391.3 C738.2 384.5 738.2 381.1 738.2 374.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="19" d="M738.2 391.3 C738.2 384.5 738.2 381.1 738.2 374.3" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="19" d="M730.2 391.3 C730.2 384.5 730.2 381.1 730.2 374.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="19" d="M730.2 391.3 C730.2 384.5 730.2 381.1 730.2 374.3" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="19" d="M734.2 391.3 C734.2 384.5 734.2 381.1 734.2 374.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="19" d="M734.2 391.3 C734.2 384.5 734.2 381.1 734.2 374.3" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="20" d="M730.2 282.0 C730.2 275.0 734.2 272.0 734.2 265.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="20" d="M730.2 282.0 C730.2 275.0 734.2 272.0 734.2 265.0" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="20" d="M734.2 282.0 C734.2 275.0 738.2 272.0 738.2 265.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="20" d="M734.2 282.0 C734.2 275.0 738.2 272.0 738.2 265.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="21" d="M738.2 194.5 C738.2 187.6 734.2 184.5 734.2 177.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="21" d="M738.2 194.5 C738.2 187.6 734.2 184.5 734.2 177.5" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="23" d="M477.9 563.6 C473.1 558.8 470.7 556.4 465.8 551.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="23" d="M477.9 563.6 C473.1 558.8 470.7 556.4 465.8 551.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="23" d="M480.7 560.8 C475.9 556.0 473.5 553.6 468.7 548.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="23" d="M480.7 560.8 C475.9 556.0 473.5 553.6 468.7 548.8" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="23" d="M475.0 566.5 C470.2 561.7 467.8 559.3 463.0 554.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="23" d="M475.0 566.5 C470.2 561.7 467.8 559.3 463.0 554.4" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="24" d="M393.3 473.4 C388.4 468.5 384.7 467.6 379.8 462.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="24" d="M393.3 473.4 C388.4 468.5 384.7 467.6 379.8 462.8" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="24" d="M390.4 476.2 C385.6 471.4 381.8 470.4 377.0 465.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="24" d="M390.4 476.2 C385.6 471.4 381.8 470.4 377.0 465.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="25" d="M324.9 407.8 C321.6 404.6 318.9 402.7 318.9 398.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="25" d="M324.9 407.8 C321.6 404.6 318.9 402.7 318.9 398.1" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="26" d="M414.8 714.6 C408.0 714.6 404.6 714.6 397.8 714.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="26" d="M414.8 714.6 C408.0 714.6 404.6 714.6 397.8 714.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="26" d="M414.8 710.6 C408.0 710.6 404.6 710.6 397.8 710.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="26" d="M414.8 710.6 C408.0 710.6 404.6 710.6 397.8 710.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="26" d="M414.8 706.6 C408.0 706.6 404.6 706.6 397.8 706.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="26" d="M414.8 706.6 C408.0 706.6 404.6 706.6 397.8 706.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="27" d="M349.2 710.6 C342.9 710.6 339.1 712.2 334.7 716.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="27" d="M349.2 710.6 C342.9 710.6 339.1 712.2 334.7 716.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="27" d="M349.2 706.6 C341.7 706.6 337.2 708.5 331.9 713.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="27" d="M349.2 706.6 C341.7 706.6 337.2 708.5 331.9 713.8" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="28" d="M237.4 813.9 C232.6 818.8 231.7 822.5 226.8 827.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="28" d="M237.4 813.9 C232.6 818.8 231.7 822.5 226.8 827.4" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="28" d="M234.6 811.1 C229.8 815.9 228.8 819.7 224.0 824.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="28" d="M234.6 811.1 C229.8 815.9 228.8 819.7 224.0 824.5" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="29" d="M171.9 882.3 C168.1 886.0 165.0 886.4 161.2 890.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="29" d="M171.9 882.3 C168.1 886.0 165.0 886.4 161.2 890.1" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="30" d="M562.5 986.0 C557.7 990.8 555.3 993.2 550.5 998.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="30" d="M562.5 986.0 C557.7 990.8 555.3 993.2 550.5 998.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="30" d="M565.3 988.8 C560.5 993.6 558.1 996.0 553.3 1000.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="30" d="M565.3 988.8 C560.5 993.6 558.1 996.0 553.3 1000.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="30" d="M568.1 991.6 C563.3 996.4 560.9 998.8 556.1 1003.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="30" d="M568.1 991.6 C563.3 996.4 560.9 998.8 556.1 1003.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="31" d="M499.7 1054.4 C494.9 1059.2 492.5 1061.6 487.7 1066.4" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="31" d="M499.7 1054.4 C494.9 1059.2 492.5 1061.6 487.7 1066.4" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="31" d="M496.9 1051.5 C492.1 1056.3 489.7 1058.7 484.9 1063.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="31" d="M496.9 1051.5 C492.1 1056.3 489.7 1058.7 484.9 1063.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="33" d="M781.9 1051.9 C781.9 1058.7 781.9 1062.1 781.9 1068.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="33" d="M781.9 1051.9 C781.9 1058.7 781.9 1062.1 781.9 1068.9" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="33" d="M777.9 1051.9 C777.9 1058.7 777.9 1062.1 777.9 1068.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="33" d="M777.9 1051.9 C777.9 1058.7 777.9 1062.1 777.9 1068.9" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="33" d="M773.9 1051.9 C773.9 1058.7 773.9 1062.1 773.9 1068.9" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="33" d="M773.9 1051.9 C773.9 1058.7 773.9 1062.1 773.9 1068.9" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="1" data-node="34" d="M781.9 1139.3 C781.9 1146.1 781.9 1149.5 781.9 1156.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="1" data-node="34" d="M781.9 1139.3 C781.9 1146.1 781.9 1149.5 781.9 1156.3" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="34" d="M777.9 1139.3 C777.9 1146.1 777.9 1149.5 777.9 1156.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="34" d="M777.9 1139.3 C777.9 1146.1 777.9 1149.5 777.9 1156.3" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="34" d="M773.9 1139.3 C773.9 1146.1 773.9 1149.5 773.9 1156.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="34" d="M773.9 1139.3 C773.9 1146.1 773.9 1149.5 773.9 1156.3" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="3" data-node="35" d="M773.9 1248.6 C773.9 1254.0 774.3 1257.9 770.4 1261.7" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="3" data-node="35" d="M773.9 1248.6 C773.9 1254.0 774.3 1257.9 770.4 1261.7" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="35" d="M777.9 1248.6 C777.9 1255.2 778.0 1259.8 773.3 1264.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="35" d="M777.9 1248.6 C777.9 1255.2 778.0 1259.8 773.3 1264.5" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing" data-cat="2" data-node="36" d="M718.3 1319.5 C714.6 1323.2 711.4 1323.5 707.7 1327.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link" data-cat="2" data-node="36" d="M718.3 1319.5 C714.6 1323.2 711.4 1323.5 707.7 1327.3" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="0" d="M743.6 714.6 L739.7 714.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="0" d="M743.6 714.6 L739.7 714.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="2" data-node="0" d="M743.0 710.6 L739.7 710.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="2" data-node="0" d="M743.0 710.6 L739.7 710.6" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="3" data-node="0" d="M743.6 706.6 L739.7 706.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="3" data-node="0" d="M743.6 706.6 L739.7 706.6" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="0" d="M748.3 721.1 L747.3 722.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="0" d="M748.3 721.1 L747.3 722.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="3" data-node="0" d="M745.5 718.3 L744.5 719.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="3" data-node="0" d="M745.5 718.3 L744.5 719.3" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="1" d="M754.9 586.2 L747.3 593.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="1" d="M754.9 586.2 L747.3 593.8" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="2" data-node="1" d="M751.2 584.3 L744.5 591.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="2" data-node="1" d="M751.2 584.3 L744.5 591.0" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="3" data-node="1" d="M749.3 580.6 L741.7 588.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="3" data-node="1" d="M749.3 580.6 L741.7 588.2" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="3" data-node="2" d="M693.6 653.9 L692.7 653.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="3" data-node="2" d="M693.6 653.9 L692.7 653.0" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="5" d="M721.1 838.6 L719.6 840.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="5" d="M721.1 838.6 L719.6 840.2" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="2" data-node="18" d="M769.4 994.8 L772.9 994.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="2" data-node="18" d="M769.4 994.8 L772.9 994.8" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="20" d="M738.2 282.0 L738.2 276.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="20" d="M738.2 282.0 L738.2 276.5" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="20" d="M730.2 270.5 L730.2 265.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="20" d="M730.2 270.5 L730.2 265.0" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="21" d="M730.2 194.5 L730.2 189.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="21" d="M730.2 194.5 L730.2 189.0" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="2" data-node="21" d="M734.2 194.5 L734.2 191.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="2" data-node="21" d="M734.2 194.5 L734.2 191.0" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="24" d="M387.6 479.0 L383.7 475.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="24" d="M387.6 479.0 L383.7 475.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="2" data-node="25" d="M322.0 410.6 L320.7 409.3" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="2" data-node="25" d="M322.0 410.6 L320.7 409.3" stroke="#D55E00" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="27" d="M349.2 714.6 L343.7 714.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="27" d="M349.2 714.6 L343.7 714.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="27" d="M341.4 715.6 L337.5 719.5" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="27" d="M341.4 715.6 L337.5 719.5" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="28" d="M240.3 816.7 L236.4 820.6" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="28" d="M240.3 816.7 L236.4 820.6" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="3" data-node="29" d="M169.0 879.5 L167.7 880.8" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="3" data-node="29" d="M169.0 879.5 L167.7 880.8" stroke="#009E73" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="31" d="M502.6 1057.2 L498.7 1061.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="31" d="M502.6 1057.2 L498.7 1061.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="31" d="M494.4 1065.3 L490.5 1069.2" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="31" d="M494.4 1065.3 L490.5 1069.2" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="1" data-node="35" d="M781.9 1248.6 L781.9 1254.1" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="1" data-node="35" d="M781.9 1248.6 L781.9 1254.1" stroke="#0072B2" stroke-width="3.00"/>
+<path class="link-casing line-end" data-cat="3" data-node="36" d="M715.5 1316.7 L714.1 1318.0" stroke="#FBFAF7" stroke-width="4.00" stroke-linecap="butt"/>
+<path class="link line-end" data-cat="3" data-node="36" d="M715.5 1316.7 L714.1 1318.0" stroke="#009E73" stroke-width="3.00"/>
+</g>
+<g fill="#FBFAF7">
+<circle cx="756.0" cy="710.6" r="14.80"/>
+<circle cx="756.0" cy="579.5" r="8.64"/>
+<circle cx="690.4" cy="645.1" r="10.00"/>
+<circle cx="624.9" cy="710.6" r="10.83"/>
+<circle cx="668.6" cy="798.1" r="10.75"/>
+<circle cx="712.3" cy="841.8" r="9.24"/>
+<circle cx="777.9" cy="907.4" r="9.47"/>
+<circle cx="799.7" cy="470.2" r="6.80"/>
+<circle cx="734.2" cy="470.2" r="6.80"/>
+<circle cx="690.4" cy="513.9" r="6.80"/>
+<circle cx="537.4" cy="557.6" r="6.80"/>
+<circle cx="537.4" cy="623.2" r="6.80"/>
+<circle cx="493.7" cy="666.9" r="6.80"/>
+<circle cx="493.7" cy="710.6" r="6.80"/>
+<circle cx="493.7" cy="798.1" r="6.80"/>
+<circle cx="559.3" cy="863.6" r="6.80"/>
+<circle cx="624.9" cy="929.2" r="6.80"/>
+<circle cx="690.4" cy="994.8" r="6.80"/>
+<circle cx="777.9" cy="994.8" r="6.80"/>
+<circle cx="734.2" cy="382.8" r="6.80"/>
+<circle cx="734.2" cy="273.5" r="6.80"/>
+<circle cx="734.2" cy="186.0" r="6.80"/>
+<circle cx="734.2" cy="76.8" r="6.80"/>
+<circle cx="471.9" cy="557.6" r="6.80"/>
+<circle cx="384.4" cy="470.2" r="6.80"/>
+<circle cx="318.9" cy="404.6" r="6.80"/>
+<circle cx="406.3" cy="710.6" r="6.80"/>
+<circle cx="340.7" cy="710.6" r="6.80"/>
+<circle cx="231.4" cy="819.9" r="6.80"/>
+<circle cx="165.8" cy="885.5" r="6.80"/>
+<circle cx="559.3" cy="994.8" r="6.80"/>
+<circle cx="493.7" cy="1060.4" r="6.80"/>
+<circle cx="450.0" cy="1104.1" r="6.80"/>
+<circle cx="777.9" cy="1060.4" r="6.80"/>
+<circle cx="777.9" cy="1147.8" r="6.80"/>
+<circle cx="777.9" cy="1257.1" r="6.80"/>
+<circle cx="712.3" cy="1322.7" r="6.80"/>
+<circle cx="318.9" cy="295.3" r="6.80"/>
+<circle cx="100.3" cy="951.1" r="6.80"/>
+<circle cx="624.9" cy="1410.1" r="6.80"/>
+</g>
+<g fill="none" stroke="#BFC3C8">
+<circle cx="756.0" cy="710.6" r="12.00" stroke-width="2.00"/>
+<circle cx="756.0" cy="579.5" r="5.84" stroke-width="2.00"/>
+<circle cx="690.4" cy="645.1" r="7.20" stroke-width="2.00"/>
+<circle cx="624.9" cy="710.6" r="8.03" stroke-width="2.00"/>
+<circle cx="668.6" cy="798.1" r="7.95" stroke-width="2.00"/>
+<circle cx="712.3" cy="841.8" r="6.44" stroke-width="2.00"/>
+<circle cx="777.9" cy="907.4" r="6.67" stroke-width="2.00"/>
+<circle cx="799.7" cy="470.2" r="4.00" stroke-width="2.00"/>
+<circle cx="734.2" cy="470.2" r="4.00" stroke-width="2.00"/>
+<circle cx="690.4" cy="513.9" r="4.00" stroke-width="2.00"/>
+<circle cx="537.4" cy="557.6" r="4.00" stroke-width="2.00"/>
+<circle cx="537.4" cy="623.2" r="4.00" stroke-width="2.00"/>
+<circle cx="493.7" cy="666.9" r="4.00" stroke-width="2.00"/>
+<circle cx="493.7" cy="710.6" r="4.00" stroke-width="2.00"/>
+<circle cx="493.7" cy="798.1" r="4.00" stroke-width="2.00"/>
+<circle cx="559.3" cy="863.6" r="4.00" stroke-width="2.00"/>
+<circle cx="624.9" cy="929.2" r="4.00" stroke-width="2.00"/>
+<circle cx="690.4" cy="994.8" r="4.00" stroke-width="2.00"/>
+<circle cx="777.9" cy="994.8" r="4.00" stroke-width="2.00"/>
+<circle cx="734.2" cy="382.8" r="4.00" stroke-width="2.00"/>
+<circle cx="734.2" cy="273.5" r="4.00" stroke-width="2.00"/>
+<circle cx="734.2" cy="186.0" r="4.00" stroke-width="2.00"/>
+<circle cx="734.2" cy="76.8" r="4.00" stroke-width="2.00"/>
+<circle cx="471.9" cy="557.6" r="4.00" stroke-width="2.00"/>
+<circle cx="384.4" cy="470.2" r="4.00" stroke-width="2.00"/>
+<circle cx="318.9" cy="404.6" r="4.00" stroke-width="2.00"/>
+<circle cx="406.3" cy="710.6" r="4.00" stroke-width="2.00"/>
+<circle cx="340.7" cy="710.6" r="4.00" stroke-width="2.00"/>
+<circle cx="231.4" cy="819.9" r="4.00" stroke-width="2.00"/>
+<circle cx="165.8" cy="885.5" r="4.00" stroke-width="2.00"/>
+<circle cx="559.3" cy="994.8" r="4.00" stroke-width="2.00"/>
+<circle cx="493.7" cy="1060.4" r="4.00" stroke-width="2.00"/>
+<circle cx="450.0" cy="1104.1" r="4.00" stroke-width="2.00"/>
+<circle cx="777.9" cy="1060.4" r="4.00" stroke-width="2.00"/>
+<circle cx="777.9" cy="1147.8" r="4.00" stroke-width="2.00"/>
+<circle cx="777.9" cy="1257.1" r="4.00" stroke-width="2.00"/>
+<circle cx="712.3" cy="1322.7" r="4.00" stroke-width="2.00"/>
+<circle cx="318.9" cy="295.3" r="4.00" stroke-width="2.00"/>
+<circle cx="100.3" cy="951.1" r="4.00" stroke-width="2.00"/>
+<circle cx="624.9" cy="1410.1" r="4.00" stroke-width="2.00"/>
+</g>
+<g fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5">
+<g class="place" data-node="0"><circle cx="756.0" cy="710.6" r="11.00"><title>Centro Velho
+Origin and destination (drawn): 105,946
+Internal: 2,160</title></circle></g>
+<g class="place" data-node="1"><circle cx="756.0" cy="579.5" r="4.84"><title>Porto Novo
+Origin and destination (drawn): 20,551
+Internal: 767</title></circle></g>
+<g class="place" data-node="2"><circle cx="690.4" cy="645.1" r="6.20"><title>Alto da Sé
+Origin and destination (drawn): 33,705
+Internal: 960</title></circle></g>
+<g class="place" data-node="3"><circle cx="624.9" cy="710.6" r="7.03"><title>Campina
+Origin and destination (drawn): 43,220
+Internal: 1,063</title></circle></g>
+<g class="place" data-node="4"><circle cx="668.6" cy="798.1" r="6.95"><title>Boa Esperança
+Origin and destination (drawn): 42,248
+Internal: 972</title></circle></g>
+<g class="place" data-node="5"><circle cx="712.3" cy="841.8" r="5.44"><title>Várzea Fria
+Origin and destination (drawn): 25,873
+Internal: 759</title></circle></g>
+<g class="place" data-node="6"><circle cx="777.9" cy="907.4" r="5.67"><title>Jardim Botânico
+Origin and destination (drawn): 28,123
+Internal: 1,176</title></circle></g>
+<g class="place" data-node="7"><circle cx="799.7" cy="470.2" r="3.00"><title>Areal
+Origin and destination (drawn): 2,926
+Internal: 335</title></circle></g>
+<g class="place" data-node="8"><circle cx="734.2" cy="470.2" r="3.00"><title>Cajueiro
+Origin and destination (drawn): 5,031
+Internal: 541</title></circle></g>
+<g class="place" data-node="9"><circle cx="690.4" cy="513.9" r="3.00"><title>Mangueira
+Origin and destination (drawn): 5,414
+Internal: 468</title></circle></g>
+<g class="place" data-node="10"><circle cx="537.4" cy="557.6" r="3.00"><title>Vila Rica
+Origin and destination (drawn): 5,673
+Internal: 654</title></circle></g>
+<g class="place" data-node="11"><circle cx="537.4" cy="623.2" r="3.00"><title>Pedra Branca
+Origin and destination (drawn): 6,572
+Internal: 571</title></circle></g>
+<g class="place" data-node="12"><circle cx="493.7" cy="666.9" r="3.00"><title>Lagoa Seca
+Origin and destination (drawn): 5,933
+Internal: 524</title></circle></g>
+<g class="place" data-node="13"><circle cx="493.7" cy="710.6" r="3.00"><title>Santa Luzia
+Origin and destination (drawn): 5,727
+Internal: 524</title></circle></g>
+<g class="place" data-node="14"><circle cx="493.7" cy="798.1" r="3.00"><title>Bela Vista
+Origin and destination (drawn): 2,839
+Internal: 350</title></circle></g>
+<g class="place" data-node="15"><circle cx="559.3" cy="863.6" r="3.00"><title>Morro Azul
+Origin and destination (drawn): 5,120
+Internal: 575</title></circle></g>
+<g class="place" data-node="16"><circle cx="624.9" cy="929.2" r="3.00"><title>Ribeira
+Origin and destination (drawn): 5,756
+Internal: 625</title></circle></g>
+<g class="place" data-node="17"><circle cx="690.4" cy="994.8" r="3.00"><title>Engenho Velho
+Origin and destination (drawn): 5,588
+Internal: 519</title></circle></g>
+<g class="place" data-node="18"><circle cx="777.9" cy="994.8" r="3.00"><title>Coqueiral
+Origin and destination (drawn): 4,229
+Internal: 562</title></circle></g>
+<g class="place" data-node="19"><circle cx="734.2" cy="382.8" r="3.00"><title>Cruzeiro
+Origin and destination (drawn): 2,409
+Internal: 560</title></circle></g>
+<g class="place" data-node="20"><circle cx="734.2" cy="273.5" r="3.00"><title>Tabuleiro
+Origin and destination (drawn): 432
+Internal: 210</title></circle></g>
+<g class="place" data-node="21"><circle cx="734.2" cy="186.0" r="3.00"><title>Serra do Norte
+Origin and destination (drawn): 103
+Internal: 190</title></circle></g>
+<g class="place" data-node="22"><circle cx="734.2" cy="76.8" r="3.00"><title>Vila do Norte
+Origin and destination (drawn): 33
+Internal: 138</title></circle></g>
+<g class="place" data-node="23"><circle cx="471.9" cy="557.6" r="3.00"><title>Capibaribe
+Origin and destination (drawn): 2,310
+Internal: 390</title></circle></g>
+<g class="place" data-node="24"><circle cx="384.4" cy="470.2" r="3.00"><title>Ponte Alta
+Origin and destination (drawn): 757
+Internal: 364</title></circle></g>
+<g class="place" data-node="25"><circle cx="318.9" cy="404.6" r="3.00"><title>Arraial
+Origin and destination (drawn): 125
+Internal: 148</title></circle></g>
+<g class="place" data-node="26"><circle cx="406.3" cy="710.6" r="3.00"><title>Matadouro
+Origin and destination (drawn): 3,140
+Internal: 534</title></circle></g>
+<g class="place" data-node="27"><circle cx="340.7" cy="710.6" r="3.00"><title>Engenho Novo
+Origin and destination (drawn): 455
+Internal: 220</title></circle></g>
+<g class="place" data-node="28"><circle cx="231.4" cy="819.9" r="3.00"><title>Campo Grande
+Origin and destination (drawn): 196
+Internal: 238</title></circle></g>
+<g class="place" data-node="29"><circle cx="165.8" cy="885.5" r="3.00"><title>Usina Santa Rita
+Origin and destination (drawn): 47
+Internal: 146</title></circle></g>
+<g class="place" data-node="30"><circle cx="559.3" cy="994.8" r="3.00"><title>Sítio Novo
+Origin and destination (drawn): 2,764
+Internal: 420</title></circle></g>
+<g class="place" data-node="31"><circle cx="493.7" cy="1060.4" r="3.00"><title>Jaguaré
+Origin and destination (drawn): 925
+Internal: 405</title></circle></g>
+<g class="place" data-node="32"><circle cx="450.0" cy="1104.1" r="3.00"><title>Moenda
+Origin and destination (drawn): 129
+Internal: 164</title></circle></g>
+<g class="place" data-node="33"><circle cx="777.9" cy="1060.4" r="3.00"><title>Imbiribeira
+Origin and destination (drawn): 1,449
+Internal: 327</title></circle></g>
+<g class="place" data-node="34"><circle cx="777.9" cy="1147.8" r="3.00"><title>Muribeca
+Origin and destination (drawn): 700
+Internal: 343</title></circle></g>
+<g class="place" data-node="35"><circle cx="777.9" cy="1257.1" r="3.00"><title>Cabo Fundo
+Origin and destination (drawn): 151
+Internal: 181</title></circle></g>
+<g class="place" data-node="36"><circle cx="712.3" cy="1322.7" r="3.00"><title>Porto Sul
+Origin and destination (drawn): 76
+Internal: 189</title></circle></g>
+<g class="place" data-node="37"><circle cx="318.9" cy="295.3" r="3.00"><title>Nova Aurora
+Origin and destination (drawn): 68
+Internal: 382</title></circle></g>
+<g class="place" data-node="38"><circle cx="100.3" cy="951.1" r="3.00"><title>Pau Ferro
+Origin and destination (drawn): 73
+Internal: 376</title></circle></g>
+<g class="place" data-node="39"><circle cx="624.9" cy="1410.1" r="3.00"><title>Bom Jardim
+Origin and destination (drawn): 134
+Internal: 498</title></circle></g>
+</g>
+</g>
+<g stroke="#FBFAF7" stroke-width="2.6" stroke-linecap="round">
+<line class="leader-casing" data-node="5" x1="703.4" y1="841.8" x2="692.9" y2="841.8"/>
+<line class="leader-casing" data-node="11" x1="542.6" y1="619.3" x2="551.0" y2="613.0"/>
+<line class="leader-casing" data-node="16" x1="631.4" y1="929.2" x2="649.9" y2="929.2"/>
+<line class="leader-casing" data-node="13" x1="498.3" y1="706.0" x2="511.4" y2="693.0"/>
+<line class="leader-casing" data-node="15" x1="563.9" y1="859.0" x2="571.3" y2="851.6"/>
+<line class="leader-casing" data-node="8" x1="727.9" y1="468.6" x2="717.7" y2="466.1"/>
+<line class="leader-casing" data-node="30" x1="563.9" y1="999.4" x2="571.3" y2="1006.8"/>
+<line class="leader-casing" data-node="23" x1="467.3" y1="562.2" x2="459.8" y2="569.7"/>
+<line class="leader-casing" data-node="31" x1="498.3" y1="1065.0" x2="505.7" y2="1072.4"/>
+<line class="leader-casing" data-node="24" x1="377.9" y1="470.2" x2="367.4" y2="470.2"/>
+<line class="leader-casing" data-node="27" x1="336.1" y1="706.0" x2="328.7" y2="698.6"/>
+</g>
+<g stroke="#7D838A" stroke-width="0.9" stroke-linecap="round">
+<line class="leader" data-node="5" x1="703.4" y1="841.8" x2="692.9" y2="841.8"/>
+<line class="leader" data-node="11" x1="542.6" y1="619.3" x2="551.0" y2="613.0"/>
+<line class="leader" data-node="16" x1="631.4" y1="929.2" x2="649.9" y2="929.2"/>
+<line class="leader" data-node="13" x1="498.3" y1="706.0" x2="511.4" y2="693.0"/>
+<line class="leader" data-node="15" x1="563.9" y1="859.0" x2="571.3" y2="851.6"/>
+<line class="leader" data-node="8" x1="727.9" y1="468.6" x2="717.7" y2="466.1"/>
+<line class="leader" data-node="30" x1="563.9" y1="999.4" x2="571.3" y2="1006.8"/>
+<line class="leader" data-node="23" x1="467.3" y1="562.2" x2="459.8" y2="569.7"/>
+<line class="leader" data-node="31" x1="498.3" y1="1065.0" x2="505.7" y2="1072.4"/>
+<line class="leader" data-node="24" x1="377.9" y1="470.2" x2="367.4" y2="470.2"/>
+<line class="leader" data-node="27" x1="336.1" y1="706.0" x2="328.7" y2="698.6"/>
+</g>
+<g stroke="#FBFAF7" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
+<text class="label" data-node="0" x="768.0" y="695.9" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">Centro Velho</text>
+<text class="label" data-node="3" x="633.9" y="729.8" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">Campina</text>
+<text class="label" data-node="4" x="659.6" y="817.2" text-anchor="end" font-size="12.6" font-weight="700" fill="#1D1E20">Boa Esperança</text>
+<text class="label" data-node="2" x="682.0" y="633.9" text-anchor="end" font-size="12.6" font-weight="700" fill="#1D1E20">Alto da Sé</text>
+<text class="label" data-node="6" x="788.5" y="911.0" text-anchor="start" font-size="12.6" font-weight="700" fill="#1D1E20">Jardim Botânico</text>
+<text class="label" data-node="5" x="691.4" y="845.0" text-anchor="end" font-size="11.0" font-weight="400" fill="#33363A">Várzea Fria</text>
+<text class="label" data-node="1" x="765.9" y="582.7" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Porto Novo</text>
+<text class="label" data-node="11" x="552.5" y="616.2" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Pedra Branca</text>
+<text class="label" data-node="12" x="485.7" y="670.1" text-anchor="end" font-size="11.0" font-weight="400" fill="#33363A">Lagoa Seca</text>
+<text class="label" data-node="16" x="651.4" y="932.4" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Ribeira</text>
+<text class="label" data-node="10" x="545.4" y="560.8" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Vila Rica</text>
+<text class="label" data-node="13" x="512.9" y="696.2" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Santa Luzia</text>
+<text class="label" data-node="17" x="690.4" y="1011.6" text-anchor="middle" font-size="11.0" font-weight="400" fill="#33363A">Engenho Velho</text>
+<text class="label" data-node="9" x="682.4" y="517.1" text-anchor="end" font-size="11.0" font-weight="400" fill="#33363A">Mangueira</text>
+<text class="label" data-node="15" x="572.8" y="854.8" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Morro Azul</text>
+<text class="label" data-node="8" x="716.2" y="469.3" text-anchor="end" font-size="11.0" font-weight="400" fill="#33363A">Cajueiro</text>
+<text class="label" data-node="18" x="785.9" y="998.0" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Coqueiral</text>
+<text class="label" data-node="26" x="406.3" y="700.2" text-anchor="middle" font-size="11.0" font-weight="400" fill="#33363A">Matadouro</text>
+<text class="label" data-node="7" x="807.7" y="473.4" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Areal</text>
+<text class="label" data-node="14" x="485.7" y="801.3" text-anchor="end" font-size="11.0" font-weight="400" fill="#33363A">Bela Vista</text>
+<text class="label" data-node="30" x="572.8" y="1010.0" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Sítio Novo</text>
+<text class="label" data-node="19" x="742.2" y="386.0" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Cruzeiro</text>
+<text class="label" data-node="23" x="458.3" y="572.8" text-anchor="end" font-size="11.0" font-weight="400" fill="#33363A">Capibaribe</text>
+<text class="label" data-node="33" x="785.9" y="1063.6" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Imbiribeira</text>
+<text class="label" data-node="31" x="507.2" y="1075.6" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Jaguaré</text>
+<text class="label" data-node="24" x="365.9" y="473.4" text-anchor="end" font-size="11.0" font-weight="400" fill="#33363A">Ponte Alta</text>
+<text class="label" data-node="34" x="785.9" y="1151.0" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Muribeca</text>
+<text class="label" data-node="27" x="327.2" y="701.8" text-anchor="end" font-size="11.0" font-weight="400" fill="#33363A">Engenho Novo</text>
+<text class="label" data-node="20" x="742.2" y="276.7" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Tabuleiro</text>
+<text class="label" data-node="39" x="630.9" y="1424.9" text-anchor="start" font-size="11.0" font-weight="400" fill="#33363A">Bom Jardim</text>
+</g>
+<text x="40.0" y="42.1" font-size="18.1" font-weight="700" fill="#1D1E20">A synthetic city: one line per transport mode</text>
+<line x1="40.0" y1="1433.1" x2="860.0" y2="1433.1" stroke="#E2E0DA" stroke-width="1"/>
+<g font-size="10.4" fill="#5E636A">
+<text x="40.0" y="1451.1" font-weight="700" fill="#1D1E20">Colour = category</text>
+<g class="cat" data-cat="1"><line x1="149.4" y1="1447.8" x2="163.4" y2="1447.8" stroke="#0072B2" stroke-width="4" stroke-linecap="round"/>
+<text x="171.4" y="1451.1">carro 98k</text></g>
+<g class="cat" data-cat="2"><line x1="234.9" y1="1447.8" x2="248.9" y2="1447.8" stroke="#D55E00" stroke-width="4" stroke-linecap="round"/>
+<text x="256.9" y="1451.1">metrô 4.4k</text></g>
+<g class="cat" data-cat="3"><line x1="326.3" y1="1447.8" x2="340.3" y2="1447.8" stroke="#009E73" stroke-width="4" stroke-linecap="round"/>
+<text x="348.3" y="1451.1">ônibus 86k</text></g>
+<circle cx="422.8" cy="1447.8" r="5" fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5"/>
+<text x="434.8" y="1451.1">origin and destination</text>
+<circle cx="559.2" cy="1447.8" r="5.5" fill="none" stroke="#BFC3C8" stroke-width="3"/>
+<circle cx="559.2" cy="1447.8" r="4" fill="#FFFFFF" stroke="#1D1E20" stroke-width="1.5"/>
+<text x="572.2" y="1451.1">internal flow</text>
+<text x="40.0" y="1471.6">90% of the volume in 48 segments · 10% internal to the places</text>
+</g>
+</svg>

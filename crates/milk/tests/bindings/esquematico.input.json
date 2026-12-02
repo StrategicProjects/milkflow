@@ -1,0 +1,46 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "b",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "c",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "id": "d",
+   "x": 15,
+   "y": 9
+  }
+ ],
+ "flows": [
+  {
+   "origin": "a",
+   "destination": "b",
+   "value": 5
+  },
+  {
+   "origin": "b",
+   "destination": "c",
+   "value": 3
+  },
+  {
+   "origin": "c",
+   "destination": "d",
+   "value": 2
+  },
+  {
+   "origin": "a",
+   "destination": "d",
+   "value": 1
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+# The Rust half of the R package `milkflow`: a static library with one
+# `.Call` entry point over `milk::pipeline::run_json`.
+#
+# `Cargo.toml` is written from this file by `tools/config.R` at configure
+# time, which replaces the MILK_PATH placeholder by where the core crate is:
+#
+# - in a source tarball built after `tools/vendor.R`: `../milk`, a copy of
+#   the core unpacked from `vendor.tar.xz` next to the vendored crates;
+# - in the monorepo (development): the absolute path of `crates/milk`.
+#
+# The core is a path dependency in both cases, so `Cargo.lock` is the same.
+# This crate has its own `[workspace]`: it links against R (extendr) and is
+# kept out of the monorepo workspace, whose `cargo test` must not need R.
+[package]
+name = "milkflow-r"
+version = "0.1.0"
+edition = "2024"
+# Edition 2024 needs 1.85, the minimum of the core too.
+rust-version = "1.85"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["staticlib"]
+name = "milkflow"
+
+[dependencies]
+extendr-api = "=0.9.0"
+milk = { package = "milkflow", path = "@MILK_PATH@" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Never `panic = "abort"`: a panic must not terminate R; the entry point
+# catches it.
+[profile.release]
+lto = true
+codegen-units = 1
+
+[workspace]

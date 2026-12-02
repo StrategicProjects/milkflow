@@ -1,0 +1,201 @@
+This package bundles Rust source code in src/rust/vendor.tar.xz: the core
+crate 'milkflow' (directory milk/; by the milkflow authors, MIT OR
+Apache-2.0, the licence of this package) and the crates.io dependencies
+listed below, with their
+authors and licences as declared in their manifests. Each crate's own
+licence files are kept in its directory inside the archive.
+
+Licences marked 'A OR B' are dual-licensed; this package uses them under
+the MIT licence where that is an option. The 'Unicode-3.0' term of
+unicode-ident covers Unicode data tables it is generated from; see its
+README on crates.io.
+
+===============================
+
+Name:       delaunator
+Version:    1.0.2
+Files:      vendor/delaunator/*
+Authors:    Vladimir Agafonkin
+License:    ISC
+Repository: https://github.com/mourner/delaunator-rs
+
+-------------------------------
+
+Name:       extendr-api
+Version:    0.9.0
+Files:      vendor/extendr-api/*
+Authors:    the extendr-api developers
+License:    MIT
+Repository: https://github.com/extendr/extendr
+
+-------------------------------
+
+Name:       extendr-ffi
+Version:    0.9.0
+Files:      vendor/extendr-ffi/*
+Authors:    the extendr-ffi developers
+License:    MIT
+Repository: https://github.com/extendr/extendr
+
+-------------------------------
+
+Name:       extendr-macros
+Version:    0.9.0
+Files:      vendor/extendr-macros/*
+Authors:    the extendr-macros developers
+License:    MIT
+Repository: https://github.com/extendr/extendr
+
+-------------------------------
+
+Name:       itoa
+Version:    1.0.19
+Files:      vendor/itoa/*
+Authors:    David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/dtolnay/itoa
+
+-------------------------------
+
+Name:       lazy_static
+Version:    1.5.1
+Files:      vendor/lazy_static/*
+Authors:    Marvin Löbel
+License:    MIT OR Apache-2.0
+Repository: https://github.com/rust-lang-nursery/lazy-static.rs
+
+-------------------------------
+
+Name:       memchr
+Version:    2.8.3
+Files:      vendor/memchr/*
+Authors:    Andrew Gallant, bluss
+License:    Unlicense OR MIT
+Repository: https://github.com/BurntSushi/memchr
+
+-------------------------------
+
+Name:       once_cell
+Version:    1.21.4
+Files:      vendor/once_cell/*
+Authors:    Aleksey Kladov
+License:    MIT OR Apache-2.0
+Repository: https://github.com/matklad/once_cell
+
+-------------------------------
+
+Name:       paste
+Version:    1.0.15
+Files:      vendor/paste/*
+Authors:    David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/dtolnay/paste
+
+-------------------------------
+
+Name:       proc-macro2
+Version:    1.0.107
+Files:      vendor/proc-macro2/*
+Authors:    David Tolnay, Alex Crichton
+License:    MIT OR Apache-2.0
+Repository: https://github.com/dtolnay/proc-macro2
+
+-------------------------------
+
+Name:       quote
+Version:    1.0.47
+Files:      vendor/quote/*
+Authors:    David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/dtolnay/quote
+
+-------------------------------
+
+Name:       readonly
+Version:    0.2.14
+Files:      vendor/readonly/*
+Authors:    David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/dtolnay/readonly
+
+-------------------------------
+
+Name:       robust
+Version:    0.2.3
+Files:      vendor/robust/*
+Authors:    The Spade Developers, The GeoRust Developers
+License:    MIT/Apache-2.0
+
+-------------------------------
+
+Name:       serde
+Version:    1.0.229
+Files:      vendor/serde/*
+Authors:    Erick Tryzelaar, David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/serde-rs/serde
+
+-------------------------------
+
+Name:       serde_core
+Version:    1.0.229
+Files:      vendor/serde_core/*
+Authors:    Erick Tryzelaar, David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/serde-rs/serde
+
+-------------------------------
+
+Name:       serde_derive
+Version:    1.0.229
+Files:      vendor/serde_derive/*
+Authors:    Erick Tryzelaar, David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/serde-rs/serde
+
+-------------------------------
+
+Name:       serde_json
+Version:    1.0.154
+Files:      vendor/serde_json/*
+Authors:    the serde_json developers
+License:    MIT OR Apache-2.0
+Repository: https://github.com/serde-rs/json
+
+-------------------------------
+
+Name:       syn
+Version:    2.0.119
+Files:      vendor/syn/*
+Authors:    David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/dtolnay/syn
+
+-------------------------------
+
+Name:       syn
+Version:    3.0.10
+Files:      vendor/syn/*
+Authors:    David Tolnay
+License:    MIT OR Apache-2.0
+Repository: https://github.com/dtolnay/syn
+
+-------------------------------
+
+Name:       unicode-ident
+Version:    1.0.27
+Files:      vendor/unicode-ident/*
+Authors:    David Tolnay
+License:    (MIT OR Apache-2.0) AND Unicode-3.0
+Repository: https://github.com/dtolnay/unicode-ident
+
+-------------------------------
+
+Name:       zmij
+Version:    1.0.23
+Files:      vendor/zmij/*
+Authors:    David Tolnay
+License:    MIT
+Repository: https://github.com/dtolnay/zmij
+
+-------------------------------

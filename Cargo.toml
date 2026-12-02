@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = ["crates/milk", "crates/milk-cli", "crates/milk-wasm", "crates/milk-py"]
+# `milk-exact` builds the Xingó solver from a sibling checkout: it is a
+# stand-alone workspace so that the library never depends on it.
+exclude = ["crates/milk-exact"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# Edition 2024 needs 1.85; nothing newer is used (no let-chains,
+# `is_multiple_of` or `as_chunks`; `delaunator` is pinned to 1.0.2).
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["André Leite <leite@castlab.org>"]
+repository = "https://github.com/StrategicProjects/milkflow"
+homepage = "https://strategicprojects.github.io/milkflow/"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# The WebAssembly build (`crates/milk-wasm/build.sh` passes
+# `--profile wasm-release` to wasm-pack): smaller code, one codegen unit and
+# LTO. A separate profile, so that `release` stays as it is for the other
+# crates. Neither setting changes floating-point results: Rust has no
+# fast-math, so the output bytes are the same as in `release`.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1

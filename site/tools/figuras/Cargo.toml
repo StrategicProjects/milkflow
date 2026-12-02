@@ -1,0 +1,13 @@
+[package]
+name = "milkflow-site-figuras"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Figures of the documentation site, drawn from the public API of the milkflow crate"
+
+# Stand-alone: not a member of the main workspace.
+[workspace]
+
+[dependencies]
+milkflow = { path = "../../../crates/milk" }
+serde_json = "1"

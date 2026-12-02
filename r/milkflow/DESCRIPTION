@@ -1,0 +1,40 @@
+Package: milkflow
+Title: Simplified Flow Maps in the Style of Transit Maps
+Version: 0.1.0
+Authors@R: c(
+    person("André", "Leite", role = c("aut", "cre", "cph"),
+           email = "leite@castlab.org"),
+    person("The authors of the dependency Rust crates", role = c("ctb", "cph"),
+           comment = "Rust crates bundled in src/rust/vendor.tar.xz; see inst/AUTHORS and LICENSE.note"))
+Description: Draws origin-destination flows (commuting, migration, trade)
+    as maps that stay readable: the flows are aggregated, filtered and routed
+    through a few shared corridors, and drawn with classed line widths, in
+    the style of a transit map, optionally on an octilinear schematic
+    layout. Flows with categories become parallel lines along the
+    corridors, ordered to cross little. Reports how much of the volume is
+    drawn, internal or left out. The computation is done by the bundled
+    'Rust' library of the package, so that the same input gives the same
+    figure, byte for byte, in every language that binds it. Output is 'SVG',
+    'TikZ' and a 'JSON' drawing specification.
+License: MIT + file LICENSE | Apache License (== 2.0)
+Depends:
+    R (>= 4.2)
+Imports:
+    jsonlite
+Suggests:
+    htmltools,
+    knitr,
+    rmarkdown,
+    sf,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/rextendr/version: 0.5.0
+Config/milkflow/MSRV: 1.85.0
+SystemRequirements: Cargo (Rust's package manager), rustc (>= 1.85.0), xz
+Encoding: UTF-8
+URL: https://strategicprojects.github.io/milkflow/, https://github.com/StrategicProjects/milkflow
+BugReports: https://github.com/StrategicProjects/milkflow/issues
+LazyData: true
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

@@ -1,0 +1,15 @@
+[package]
+name = "milk-exact"
+description = "Exact models for milk, solved by Xingó: the optimum the heuristics are measured against"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Stand-alone on purpose (see the root Cargo.toml).
+[workspace]
+
+[dependencies]
+milkflow = { path = "../milk" }
+xingo-core = { path = "../../../xingo/crates/core" }
+xingo-mip = { path = "../../../xingo/crates/mip" }

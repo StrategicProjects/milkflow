@@ -1,0 +1,5 @@
+{"nodes":[{"id":"a","x":0,"y":10,"label":"West"},{"id":"b","x":10,"y":20},{"id":"c","x":20,"y":10},{"id":"d","x":10,"y":0},
+          {"id":"x","x":10,"y":10},{"id":"y","x":15,"y":15},{"id":"e","x":40,"y":40}],
+ "flows":[{"origin":"a","destination":"c","value":5},{"origin":"b","destination":"d","value":3},
+          {"origin":"a","destination":"b","value":1},{"origin":"e","destination":"e","value":2}],
+ "skeleton":[["a","x"],["x","y"],["y","b"],["y","c"],["x","d"]]}

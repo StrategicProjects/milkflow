@@ -1,0 +1,17 @@
+/target/
+/data/
+/out/
+.claude/scratch/
+.DS_Store
+/target-exact/
+/target-r/
+/site/dist/
+/site/tools/figuras/target/
+# Local working notes and data-preparation scripts (absolute local paths,
+# sources outside this repository): kept out of the public repository.
+/PLANO.md
+/scripts/
+/tools/navegador/
+/.claude/
+__pycache__/
+*.pyc

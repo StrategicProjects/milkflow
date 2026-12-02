@@ -1,0 +1,6 @@
+/.venv/
+/python/milkflow/*.so
+/python/milkflow/*.pyd
+__pycache__/
+/.pytest_cache/
+/.mypy_cache/

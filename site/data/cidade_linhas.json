@@ -1,0 +1,4075 @@
+{
+ "crs": "EPSG:31985",
+ "units": "m",
+ "additive": true,
+ "nodes": [
+  {
+   "id": "c00",
+   "x": 280000,
+   "y": 9110000,
+   "label": "Centro Velho",
+   "weight": 180000
+  },
+  {
+   "id": "c01",
+   "x": 279910,
+   "y": 9113038,
+   "label": "Porto Novo",
+   "weight": 63878
+  },
+  {
+   "id": "c02",
+   "x": 278271,
+   "y": 9112180,
+   "label": "Alto da Sé",
+   "weight": 80022
+  },
+  {
+   "id": "c03",
+   "x": 277473,
+   "y": 9110733,
+   "label": "Campina",
+   "weight": 88551
+  },
+  {
+   "id": "c04",
+   "x": 277508,
+   "y": 9109116,
+   "label": "Boa Esperança",
+   "weight": 80988
+  },
+  {
+   "id": "c05",
+   "x": 278285,
+   "y": 9107551,
+   "label": "Várzea Fria",
+   "weight": 63249
+  },
+  {
+   "id": "c06",
+   "x": 280128,
+   "y": 9107219,
+   "label": "Jardim Botânico",
+   "weight": 98014
+  },
+  {
+   "id": "c07",
+   "x": 280804,
+   "y": 9116424,
+   "label": "Areal",
+   "weight": 27887
+  },
+  {
+   "id": "c08",
+   "x": 278850,
+   "y": 9116754,
+   "label": "Cajueiro",
+   "weight": 45068
+  },
+  {
+   "id": "c09",
+   "x": 277316,
+   "y": 9115894,
+   "label": "Mangueira",
+   "weight": 39008
+  },
+  {
+   "id": "c10",
+   "x": 274766,
+   "y": 9115086,
+   "label": "Vila Rica",
+   "weight": 54465
+  },
+  {
+   "id": "c11",
+   "x": 274173,
+   "y": 9112894,
+   "label": "Pedra Branca",
+   "weight": 47597
+  },
+  {
+   "id": "c12",
+   "x": 272925,
+   "y": 9111794,
+   "label": "Lagoa Seca",
+   "weight": 43683
+  },
+  {
+   "id": "c13",
+   "x": 273268,
+   "y": 9109950,
+   "label": "Santa Luzia",
+   "weight": 43641
+  },
+  {
+   "id": "c14",
+   "x": 273142,
+   "y": 9107001,
+   "label": "Bela Vista",
+   "weight": 29207
+  },
+  {
+   "id": "c15",
+   "x": 274412,
+   "y": 9105113,
+   "label": "Morro Azul",
+   "weight": 47956
+  },
+  {
+   "id": "c16",
+   "x": 276191,
+   "y": 9103662,
+   "label": "Ribeira",
+   "weight": 52093
+  },
+  {
+   "id": "c17",
+   "x": 277893,
+   "y": 9103160,
+   "label": "Engenho Velho",
+   "weight": 43283
+  },
+  {
+   "id": "c18",
+   "x": 280027,
+   "y": 9102820,
+   "label": "Coqueiral",
+   "weight": 46814
+  },
+  {
+   "id": "c19",
+   "x": 279086,
+   "y": 9119868,
+   "label": "Cruzeiro",
+   "weight": 46708
+  },
+  {
+   "id": "c20",
+   "x": 278553,
+   "y": 9123351,
+   "label": "Tabuleiro",
+   "weight": 17474
+  },
+  {
+   "id": "c21",
+   "x": 278036,
+   "y": 9126938,
+   "label": "Serra do Norte",
+   "weight": 15843
+  },
+  {
+   "id": "c22",
+   "x": 278675,
+   "y": 9130717,
+   "label": "Vila do Norte",
+   "weight": 11477
+  },
+  {
+   "id": "c23",
+   "x": 271759,
+   "y": 9114802,
+   "label": "Capibaribe",
+   "weight": 32537
+  },
+  {
+   "id": "c24",
+   "x": 269236,
+   "y": 9118339,
+   "label": "Ponte Alta",
+   "weight": 30318
+  },
+  {
+   "id": "c25",
+   "x": 265824,
+   "y": 9118856,
+   "label": "Arraial",
+   "weight": 12371
+  },
+  {
+   "id": "c26",
+   "x": 270411,
+   "y": 9108881,
+   "label": "Matadouro",
+   "weight": 44461
+  },
+  {
+   "id": "c27",
+   "x": 266622,
+   "y": 9108488,
+   "label": "Engenho Novo",
+   "weight": 18298
+  },
+  {
+   "id": "c28",
+   "x": 263507,
+   "y": 9106521,
+   "label": "Campo Grande",
+   "weight": 19821
+  },
+  {
+   "id": "c29",
+   "x": 259896,
+   "y": 9105175,
+   "label": "Usina Santa Rita",
+   "weight": 12175
+  },
+  {
+   "id": "c30",
+   "x": 274845,
+   "y": 9101980,
+   "label": "Sítio Novo",
+   "weight": 35023
+  },
+  {
+   "id": "c31",
+   "x": 272432,
+   "y": 9098943,
+   "label": "Jaguaré",
+   "weight": 33727
+  },
+  {
+   "id": "c32",
+   "x": 270786,
+   "y": 9096017,
+   "label": "Moenda",
+   "weight": 13647
+  },
+  {
+   "id": "c33",
+   "x": 279536,
+   "y": 9099945,
+   "label": "Imbiribeira",
+   "weight": 27243
+  },
+  {
+   "id": "c34",
+   "x": 280555,
+   "y": 9096878,
+   "label": "Muribeca",
+   "weight": 28611
+  },
+  {
+   "id": "c35",
+   "x": 279249,
+   "y": 9093070,
+   "label": "Cabo Fundo",
+   "weight": 15061
+  },
+  {
+   "id": "c36",
+   "x": 278117,
+   "y": 9089725,
+   "label": "Porto Sul",
+   "weight": 15752
+  },
+  {
+   "id": "c37",
+   "x": 265087,
+   "y": 9131298,
+   "label": "Nova Aurora",
+   "weight": 31826
+  },
+  {
+   "id": "c38",
+   "x": 259647,
+   "y": 9097282,
+   "label": "Pau Ferro",
+   "weight": 31371
+  },
+  {
+   "id": "c39",
+   "x": 272584,
+   "y": 9087175,
+   "label": "Bom Jardim",
+   "weight": 41535
+  }
+ ],
+ "flows": [
+  {
+   "origin": "c00",
+   "destination": "c00",
+   "value": 2160,
+   "category": "a pé"
+  },
+  {
+   "origin": "c00",
+   "destination": "c01",
+   "value": 2742,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c02",
+   "value": 2388,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c03",
+   "value": 3989,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c04",
+   "value": 3160,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c05",
+   "value": 2032,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c06",
+   "value": 3684,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c07",
+   "value": 108,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c08",
+   "value": 115,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c09",
+   "value": 158,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c10",
+   "value": 184,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c11",
+   "value": 188,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c12",
+   "value": 135,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c13",
+   "value": 141,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c14",
+   "value": 70,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c15",
+   "value": 134,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c16",
+   "value": 158,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c17",
+   "value": 170,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c18",
+   "value": 141,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c19",
+   "value": 98,
+   "category": "metrô"
+  },
+  {
+   "origin": "c00",
+   "destination": "c20",
+   "value": 19,
+   "category": "metrô"
+  },
+  {
+   "origin": "c00",
+   "destination": "c23",
+   "value": 69,
+   "category": "carro"
+  },
+  {
+   "origin": "c00",
+   "destination": "c24",
+   "value": 20,
+   "category": "metrô"
+  },
+  {
+   "origin": "c00",
+   "destination": "c26",
+   "value": 91,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c27",
+   "value": 18,
+   "category": "metrô"
+  },
+  {
+   "origin": "c00",
+   "destination": "c30",
+   "value": 73,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c00",
+   "destination": "c31",
+   "value": 21,
+   "category": "metrô"
+  },
+  {
+   "origin": "c00",
+   "destination": "c33",
+   "value": 56,
+   "category": "metrô"
+  },
+  {
+   "origin": "c00",
+   "destination": "c34",
+   "value": 29,
+   "category": "carro"
+  },
+  {
+   "origin": "c01",
+   "destination": "c00",
+   "value": 6857,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c01",
+   "value": 767,
+   "category": "a pé"
+  },
+  {
+   "origin": "c01",
+   "destination": "c02",
+   "value": 2313,
+   "category": "carro"
+  },
+  {
+   "origin": "c01",
+   "destination": "c03",
+   "value": 890,
+   "category": "carro"
+  },
+  {
+   "origin": "c01",
+   "destination": "c04",
+   "value": 423,
+   "category": "carro"
+  },
+  {
+   "origin": "c01",
+   "destination": "c05",
+   "value": 212,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c06",
+   "value": 353,
+   "category": "carro"
+  },
+  {
+   "origin": "c01",
+   "destination": "c07",
+   "value": 89,
+   "category": "carro"
+  },
+  {
+   "origin": "c01",
+   "destination": "c08",
+   "value": 134,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c09",
+   "value": 142,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c10",
+   "value": 90,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c11",
+   "value": 59,
+   "category": "carro"
+  },
+  {
+   "origin": "c01",
+   "destination": "c12",
+   "value": 35,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c13",
+   "value": 43,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c14",
+   "value": 22,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c15",
+   "value": 34,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c16",
+   "value": 29,
+   "category": "metrô"
+  },
+  {
+   "origin": "c01",
+   "destination": "c17",
+   "value": 23,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c18",
+   "value": 19,
+   "category": "carro"
+  },
+  {
+   "origin": "c01",
+   "destination": "c19",
+   "value": 50,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c23",
+   "value": 19,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c01",
+   "destination": "c26",
+   "value": 31,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c00",
+   "value": 11742,
+   "category": "carro"
+  },
+  {
+   "origin": "c02",
+   "destination": "c01",
+   "value": 1555,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c02",
+   "value": 960,
+   "category": "a pé"
+  },
+  {
+   "origin": "c02",
+   "destination": "c03",
+   "value": 2665,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c04",
+   "value": 1103,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c05",
+   "value": 471,
+   "category": "carro"
+  },
+  {
+   "origin": "c02",
+   "destination": "c06",
+   "value": 477,
+   "category": "carro"
+  },
+  {
+   "origin": "c02",
+   "destination": "c07",
+   "value": 61,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c08",
+   "value": 175,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c09",
+   "value": 132,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c10",
+   "value": 142,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c11",
+   "value": 192,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c12",
+   "value": 136,
+   "category": "carro"
+  },
+  {
+   "origin": "c02",
+   "destination": "c13",
+   "value": 102,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c14",
+   "value": 47,
+   "category": "carro"
+  },
+  {
+   "origin": "c02",
+   "destination": "c15",
+   "value": 62,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c16",
+   "value": 63,
+   "category": "carro"
+  },
+  {
+   "origin": "c02",
+   "destination": "c17",
+   "value": 31,
+   "category": "metrô"
+  },
+  {
+   "origin": "c02",
+   "destination": "c18",
+   "value": 32,
+   "category": "metrô"
+  },
+  {
+   "origin": "c02",
+   "destination": "c19",
+   "value": 67,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c23",
+   "value": 35,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c24",
+   "value": 19,
+   "category": "metrô"
+  },
+  {
+   "origin": "c02",
+   "destination": "c26",
+   "value": 56,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c02",
+   "destination": "c30",
+   "value": 26,
+   "category": "carro"
+  },
+  {
+   "origin": "c02",
+   "destination": "c33",
+   "value": 15,
+   "category": "metrô"
+  },
+  {
+   "origin": "c03",
+   "destination": "c00",
+   "value": 14221,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c01",
+   "value": 974,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c02",
+   "value": 4114,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c03",
+   "value": 1063,
+   "category": "a pé"
+  },
+  {
+   "origin": "c03",
+   "destination": "c04",
+   "value": 4315,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c05",
+   "value": 874,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c06",
+   "value": 1034,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c07",
+   "value": 47,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c08",
+   "value": 94,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c09",
+   "value": 126,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c10",
+   "value": 137,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c11",
+   "value": 198,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c12",
+   "value": 149,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c13",
+   "value": 176,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c14",
+   "value": 58,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c15",
+   "value": 76,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c16",
+   "value": 80,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c17",
+   "value": 48,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c18",
+   "value": 47,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c19",
+   "value": 32,
+   "category": "metrô"
+  },
+  {
+   "origin": "c03",
+   "destination": "c23",
+   "value": 54,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c24",
+   "value": 20,
+   "category": "metrô"
+  },
+  {
+   "origin": "c03",
+   "destination": "c26",
+   "value": 81,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c30",
+   "value": 27,
+   "category": "carro"
+  },
+  {
+   "origin": "c03",
+   "destination": "c31",
+   "value": 20,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c03",
+   "destination": "c33",
+   "value": 16,
+   "category": "metrô"
+  },
+  {
+   "origin": "c04",
+   "destination": "c00",
+   "value": 15946,
+   "category": "carro"
+  },
+  {
+   "origin": "c04",
+   "destination": "c01",
+   "value": 458,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c02",
+   "value": 1278,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c03",
+   "value": 3140,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c04",
+   "value": 972,
+   "category": "a pé"
+  },
+  {
+   "origin": "c04",
+   "destination": "c05",
+   "value": 2644,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c06",
+   "value": 1308,
+   "category": "carro"
+  },
+  {
+   "origin": "c04",
+   "destination": "c07",
+   "value": 28,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c08",
+   "value": 38,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c09",
+   "value": 60,
+   "category": "carro"
+  },
+  {
+   "origin": "c04",
+   "destination": "c10",
+   "value": 73,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c11",
+   "value": 112,
+   "category": "carro"
+  },
+  {
+   "origin": "c04",
+   "destination": "c12",
+   "value": 109,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c13",
+   "value": 110,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c14",
+   "value": 84,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c15",
+   "value": 92,
+   "category": "carro"
+  },
+  {
+   "origin": "c04",
+   "destination": "c16",
+   "value": 122,
+   "category": "carro"
+  },
+  {
+   "origin": "c04",
+   "destination": "c17",
+   "value": 86,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c18",
+   "value": 51,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c19",
+   "value": 32,
+   "category": "metrô"
+  },
+  {
+   "origin": "c04",
+   "destination": "c23",
+   "value": 26,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c24",
+   "value": 16,
+   "category": "carro"
+  },
+  {
+   "origin": "c04",
+   "destination": "c26",
+   "value": 61,
+   "category": "carro"
+  },
+  {
+   "origin": "c04",
+   "destination": "c30",
+   "value": 43,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c31",
+   "value": 21,
+   "category": "metrô"
+  },
+  {
+   "origin": "c04",
+   "destination": "c33",
+   "value": 24,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c04",
+   "destination": "c34",
+   "value": 16,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c00",
+   "value": 8088,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c01",
+   "value": 302,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c02",
+   "value": 584,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c03",
+   "value": 983,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c04",
+   "value": 2609,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c05",
+   "value": 759,
+   "category": "a pé"
+  },
+  {
+   "origin": "c05",
+   "destination": "c06",
+   "value": 1784,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c07",
+   "value": 18,
+   "category": "metrô"
+  },
+  {
+   "origin": "c05",
+   "destination": "c08",
+   "value": 28,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c09",
+   "value": 26,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c10",
+   "value": 46,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c11",
+   "value": 44,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c12",
+   "value": 50,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c13",
+   "value": 72,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c14",
+   "value": 58,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c15",
+   "value": 103,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c16",
+   "value": 103,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c17",
+   "value": 98,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c18",
+   "value": 105,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c19",
+   "value": 18,
+   "category": "metrô"
+  },
+  {
+   "origin": "c05",
+   "destination": "c23",
+   "value": 20,
+   "category": "metrô"
+  },
+  {
+   "origin": "c05",
+   "destination": "c26",
+   "value": 47,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c30",
+   "value": 37,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c05",
+   "destination": "c31",
+   "value": 23,
+   "category": "carro"
+  },
+  {
+   "origin": "c05",
+   "destination": "c33",
+   "value": 19,
+   "category": "carro"
+  },
+  {
+   "origin": "c06",
+   "destination": "c00",
+   "value": 10090,
+   "category": "carro"
+  },
+  {
+   "origin": "c06",
+   "destination": "c01",
+   "value": 401,
+   "category": "carro"
+  },
+  {
+   "origin": "c06",
+   "destination": "c02",
+   "value": 572,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c03",
+   "value": 914,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c04",
+   "value": 1538,
+   "category": "carro"
+  },
+  {
+   "origin": "c06",
+   "destination": "c05",
+   "value": 2011,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c06",
+   "value": 1176,
+   "category": "a pé"
+  },
+  {
+   "origin": "c06",
+   "destination": "c07",
+   "value": 32,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c08",
+   "value": 34,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c09",
+   "value": 40,
+   "category": "metrô"
+  },
+  {
+   "origin": "c06",
+   "destination": "c10",
+   "value": 44,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c11",
+   "value": 46,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c12",
+   "value": 39,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c13",
+   "value": 87,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c14",
+   "value": 53,
+   "category": "carro"
+  },
+  {
+   "origin": "c06",
+   "destination": "c15",
+   "value": 102,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c16",
+   "value": 132,
+   "category": "carro"
+  },
+  {
+   "origin": "c06",
+   "destination": "c17",
+   "value": 159,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c18",
+   "value": 209,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c19",
+   "value": 22,
+   "category": "carro"
+  },
+  {
+   "origin": "c06",
+   "destination": "c23",
+   "value": 26,
+   "category": "metrô"
+  },
+  {
+   "origin": "c06",
+   "destination": "c26",
+   "value": 44,
+   "category": "metrô"
+  },
+  {
+   "origin": "c06",
+   "destination": "c30",
+   "value": 68,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c31",
+   "value": 22,
+   "category": "metrô"
+  },
+  {
+   "origin": "c06",
+   "destination": "c33",
+   "value": 37,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c06",
+   "destination": "c34",
+   "value": 28,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c00",
+   "value": 1047,
+   "category": "carro"
+  },
+  {
+   "origin": "c07",
+   "destination": "c01",
+   "value": 204,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c02",
+   "value": 140,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c03",
+   "value": 108,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c04",
+   "value": 74,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c05",
+   "value": 49,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c06",
+   "value": 68,
+   "category": "metrô"
+  },
+  {
+   "origin": "c07",
+   "destination": "c07",
+   "value": 335,
+   "category": "a pé"
+  },
+  {
+   "origin": "c07",
+   "destination": "c08",
+   "value": 241,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c09",
+   "value": 87,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c10",
+   "value": 25,
+   "category": "carro"
+  },
+  {
+   "origin": "c07",
+   "destination": "c11",
+   "value": 24,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c07",
+   "destination": "c19",
+   "value": 67,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c00",
+   "value": 1320,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c01",
+   "value": 427,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c08",
+   "destination": "c02",
+   "value": 316,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c03",
+   "value": 156,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c08",
+   "destination": "c04",
+   "value": 153,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c05",
+   "value": 56,
+   "category": "metrô"
+  },
+  {
+   "origin": "c08",
+   "destination": "c06",
+   "value": 85,
+   "category": "metrô"
+  },
+  {
+   "origin": "c08",
+   "destination": "c07",
+   "value": 212,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c08",
+   "destination": "c08",
+   "value": 541,
+   "category": "a pé"
+  },
+  {
+   "origin": "c08",
+   "destination": "c09",
+   "value": 343,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c10",
+   "value": 127,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c11",
+   "value": 36,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c08",
+   "destination": "c12",
+   "value": 24,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c08",
+   "destination": "c13",
+   "value": 21,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c19",
+   "value": 207,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c20",
+   "value": 19,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c08",
+   "destination": "c23",
+   "value": 24,
+   "category": "carro"
+  },
+  {
+   "origin": "c08",
+   "destination": "c26",
+   "value": 15,
+   "category": "metrô"
+  },
+  {
+   "origin": "c09",
+   "destination": "c00",
+   "value": 1612,
+   "category": "carro"
+  },
+  {
+   "origin": "c09",
+   "destination": "c01",
+   "value": 337,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c02",
+   "value": 422,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c03",
+   "value": 308,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c04",
+   "value": 129,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c05",
+   "value": 89,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c06",
+   "value": 113,
+   "category": "carro"
+  },
+  {
+   "origin": "c09",
+   "destination": "c07",
+   "value": 78,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c08",
+   "value": 240,
+   "category": "carro"
+  },
+  {
+   "origin": "c09",
+   "destination": "c09",
+   "value": 468,
+   "category": "a pé"
+  },
+  {
+   "origin": "c09",
+   "destination": "c10",
+   "value": 165,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c11",
+   "value": 74,
+   "category": "carro"
+  },
+  {
+   "origin": "c09",
+   "destination": "c12",
+   "value": 36,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c13",
+   "value": 25,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c09",
+   "destination": "c19",
+   "value": 66,
+   "category": "carro"
+  },
+  {
+   "origin": "c09",
+   "destination": "c23",
+   "value": 41,
+   "category": "carro"
+  },
+  {
+   "origin": "c09",
+   "destination": "c26",
+   "value": 18,
+   "category": "carro"
+  },
+  {
+   "origin": "c10",
+   "destination": "c00",
+   "value": 1216,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c01",
+   "value": 169,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c02",
+   "value": 367,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c03",
+   "value": 331,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c04",
+   "value": 150,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c05",
+   "value": 82,
+   "category": "carro"
+  },
+  {
+   "origin": "c10",
+   "destination": "c06",
+   "value": 87,
+   "category": "metrô"
+  },
+  {
+   "origin": "c10",
+   "destination": "c07",
+   "value": 25,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c08",
+   "value": 96,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c09",
+   "value": 243,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c10",
+   "value": 654,
+   "category": "a pé"
+  },
+  {
+   "origin": "c10",
+   "destination": "c11",
+   "value": 337,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c12",
+   "value": 171,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c13",
+   "value": 60,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c14",
+   "value": 25,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c15",
+   "value": 25,
+   "category": "metrô"
+  },
+  {
+   "origin": "c10",
+   "destination": "c16",
+   "value": 23,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c17",
+   "value": 17,
+   "category": "metrô"
+  },
+  {
+   "origin": "c10",
+   "destination": "c19",
+   "value": 63,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c10",
+   "destination": "c23",
+   "value": 148,
+   "category": "carro"
+  },
+  {
+   "origin": "c10",
+   "destination": "c24",
+   "value": 36,
+   "category": "carro"
+  },
+  {
+   "origin": "c10",
+   "destination": "c26",
+   "value": 41,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c00",
+   "value": 1179,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c01",
+   "value": 181,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c02",
+   "value": 404,
+   "category": "carro"
+  },
+  {
+   "origin": "c11",
+   "destination": "c03",
+   "value": 468,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c04",
+   "value": 274,
+   "category": "carro"
+  },
+  {
+   "origin": "c11",
+   "destination": "c05",
+   "value": 114,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c06",
+   "value": 125,
+   "category": "carro"
+  },
+  {
+   "origin": "c11",
+   "destination": "c07",
+   "value": 23,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c08",
+   "value": 46,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c09",
+   "value": 80,
+   "category": "carro"
+  },
+  {
+   "origin": "c11",
+   "destination": "c10",
+   "value": 337,
+   "category": "carro"
+  },
+  {
+   "origin": "c11",
+   "destination": "c11",
+   "value": 571,
+   "category": "a pé"
+  },
+  {
+   "origin": "c11",
+   "destination": "c12",
+   "value": 539,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c13",
+   "value": 179,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c14",
+   "value": 39,
+   "category": "carro"
+  },
+  {
+   "origin": "c11",
+   "destination": "c15",
+   "value": 27,
+   "category": "carro"
+  },
+  {
+   "origin": "c11",
+   "destination": "c16",
+   "value": 30,
+   "category": "metrô"
+  },
+  {
+   "origin": "c11",
+   "destination": "c18",
+   "value": 17,
+   "category": "carro"
+  },
+  {
+   "origin": "c11",
+   "destination": "c19",
+   "value": 22,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c23",
+   "value": 121,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c24",
+   "value": 30,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c11",
+   "destination": "c26",
+   "value": 67,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c00",
+   "value": 1439,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c01",
+   "value": 136,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c02",
+   "value": 203,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c03",
+   "value": 373,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c04",
+   "value": 232,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c05",
+   "value": 86,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c06",
+   "value": 114,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c07",
+   "value": 16,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c08",
+   "value": 25,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c09",
+   "value": 39,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c10",
+   "value": 165,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c11",
+   "value": 375,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c12",
+   "value": 524,
+   "category": "a pé"
+  },
+  {
+   "origin": "c12",
+   "destination": "c13",
+   "value": 269,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c14",
+   "value": 41,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c15",
+   "value": 45,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c16",
+   "value": 26,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c17",
+   "value": 20,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c19",
+   "value": 23,
+   "category": "metrô"
+  },
+  {
+   "origin": "c12",
+   "destination": "c23",
+   "value": 79,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c24",
+   "value": 16,
+   "category": "carro"
+  },
+  {
+   "origin": "c12",
+   "destination": "c26",
+   "value": 92,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c27",
+   "value": 16,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c12",
+   "destination": "c30",
+   "value": 16,
+   "category": "metrô"
+  },
+  {
+   "origin": "c13",
+   "destination": "c00",
+   "value": 1532,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c01",
+   "value": 103,
+   "category": "carro"
+  },
+  {
+   "origin": "c13",
+   "destination": "c02",
+   "value": 188,
+   "category": "carro"
+  },
+  {
+   "origin": "c13",
+   "destination": "c03",
+   "value": 405,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c04",
+   "value": 410,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c05",
+   "value": 135,
+   "category": "carro"
+  },
+  {
+   "origin": "c13",
+   "destination": "c06",
+   "value": 115,
+   "category": "carro"
+  },
+  {
+   "origin": "c13",
+   "destination": "c08",
+   "value": 21,
+   "category": "carro"
+  },
+  {
+   "origin": "c13",
+   "destination": "c09",
+   "value": 33,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c10",
+   "value": 69,
+   "category": "carro"
+  },
+  {
+   "origin": "c13",
+   "destination": "c11",
+   "value": 193,
+   "category": "carro"
+  },
+  {
+   "origin": "c13",
+   "destination": "c12",
+   "value": 258,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c13",
+   "value": 524,
+   "category": "a pé"
+  },
+  {
+   "origin": "c13",
+   "destination": "c14",
+   "value": 112,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c15",
+   "value": 83,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c16",
+   "value": 40,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c17",
+   "value": 27,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c18",
+   "value": 23,
+   "category": "metrô"
+  },
+  {
+   "origin": "c13",
+   "destination": "c23",
+   "value": 33,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c26",
+   "value": 116,
+   "category": "carro"
+  },
+  {
+   "origin": "c13",
+   "destination": "c27",
+   "value": 15,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c13",
+   "destination": "c30",
+   "value": 17,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c00",
+   "value": 552,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c01",
+   "value": 49,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c02",
+   "value": 98,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c03",
+   "value": 142,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c04",
+   "value": 165,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c05",
+   "value": 122,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c06",
+   "value": 91,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c10",
+   "value": 21,
+   "category": "carro"
+  },
+  {
+   "origin": "c14",
+   "destination": "c11",
+   "value": 31,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c12",
+   "value": 49,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c13",
+   "value": 107,
+   "category": "carro"
+  },
+  {
+   "origin": "c14",
+   "destination": "c14",
+   "value": 350,
+   "category": "a pé"
+  },
+  {
+   "origin": "c14",
+   "destination": "c15",
+   "value": 179,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c16",
+   "value": 44,
+   "category": "carro"
+  },
+  {
+   "origin": "c14",
+   "destination": "c17",
+   "value": 31,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c18",
+   "value": 21,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c14",
+   "destination": "c26",
+   "value": 69,
+   "category": "carro"
+  },
+  {
+   "origin": "c14",
+   "destination": "c30",
+   "value": 23,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c00",
+   "value": 1220,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c01",
+   "value": 68,
+   "category": "metrô"
+  },
+  {
+   "origin": "c15",
+   "destination": "c02",
+   "value": 141,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c03",
+   "value": 211,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c04",
+   "value": 310,
+   "category": "carro"
+  },
+  {
+   "origin": "c15",
+   "destination": "c05",
+   "value": 296,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c06",
+   "value": 204,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c10",
+   "value": 19,
+   "category": "carro"
+  },
+  {
+   "origin": "c15",
+   "destination": "c11",
+   "value": 38,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c12",
+   "value": 49,
+   "category": "carro"
+  },
+  {
+   "origin": "c15",
+   "destination": "c13",
+   "value": 78,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c14",
+   "value": 151,
+   "category": "carro"
+  },
+  {
+   "origin": "c15",
+   "destination": "c15",
+   "value": 575,
+   "category": "a pé"
+  },
+  {
+   "origin": "c15",
+   "destination": "c16",
+   "value": 236,
+   "category": "carro"
+  },
+  {
+   "origin": "c15",
+   "destination": "c17",
+   "value": 132,
+   "category": "carro"
+  },
+  {
+   "origin": "c15",
+   "destination": "c18",
+   "value": 46,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c26",
+   "value": 76,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c15",
+   "destination": "c30",
+   "value": 103,
+   "category": "carro"
+  },
+  {
+   "origin": "c15",
+   "destination": "c31",
+   "value": 33,
+   "category": "carro"
+  },
+  {
+   "origin": "c15",
+   "destination": "c33",
+   "value": 24,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c00",
+   "value": 1052,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c01",
+   "value": 84,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c02",
+   "value": 79,
+   "category": "carro"
+  },
+  {
+   "origin": "c16",
+   "destination": "c03",
+   "value": 180,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c04",
+   "value": 219,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c05",
+   "value": 360,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c06",
+   "value": 273,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c10",
+   "value": 21,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c11",
+   "value": 21,
+   "category": "carro"
+  },
+  {
+   "origin": "c16",
+   "destination": "c12",
+   "value": 34,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c13",
+   "value": 32,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c14",
+   "value": 60,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c15",
+   "value": 261,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c16",
+   "value": 625,
+   "category": "a pé"
+  },
+  {
+   "origin": "c16",
+   "destination": "c17",
+   "value": 494,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c18",
+   "value": 112,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c26",
+   "value": 40,
+   "category": "carro"
+  },
+  {
+   "origin": "c16",
+   "destination": "c30",
+   "value": 207,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c16",
+   "destination": "c31",
+   "value": 35,
+   "category": "carro"
+  },
+  {
+   "origin": "c16",
+   "destination": "c33",
+   "value": 60,
+   "category": "carro"
+  },
+  {
+   "origin": "c16",
+   "destination": "c34",
+   "value": 20,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c00",
+   "value": 1462,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c01",
+   "value": 44,
+   "category": "metrô"
+  },
+  {
+   "origin": "c17",
+   "destination": "c02",
+   "value": 61,
+   "category": "metrô"
+  },
+  {
+   "origin": "c17",
+   "destination": "c03",
+   "value": 138,
+   "category": "carro"
+  },
+  {
+   "origin": "c17",
+   "destination": "c04",
+   "value": 236,
+   "category": "carro"
+  },
+  {
+   "origin": "c17",
+   "destination": "c05",
+   "value": 346,
+   "category": "carro"
+  },
+  {
+   "origin": "c17",
+   "destination": "c06",
+   "value": 311,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c11",
+   "value": 19,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c12",
+   "value": 21,
+   "category": "metrô"
+  },
+  {
+   "origin": "c17",
+   "destination": "c13",
+   "value": 21,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c14",
+   "value": 37,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c15",
+   "value": 122,
+   "category": "carro"
+  },
+  {
+   "origin": "c17",
+   "destination": "c16",
+   "value": 421,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c17",
+   "value": 519,
+   "category": "a pé"
+  },
+  {
+   "origin": "c17",
+   "destination": "c18",
+   "value": 247,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c26",
+   "value": 15,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c30",
+   "value": 116,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c31",
+   "value": 29,
+   "category": "carro"
+  },
+  {
+   "origin": "c17",
+   "destination": "c33",
+   "value": 92,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c17",
+   "destination": "c34",
+   "value": 17,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c18",
+   "destination": "c00",
+   "value": 997,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c18",
+   "destination": "c01",
+   "value": 76,
+   "category": "metrô"
+  },
+  {
+   "origin": "c18",
+   "destination": "c02",
+   "value": 66,
+   "category": "metrô"
+  },
+  {
+   "origin": "c18",
+   "destination": "c03",
+   "value": 115,
+   "category": "carro"
+  },
+  {
+   "origin": "c18",
+   "destination": "c04",
+   "value": 184,
+   "category": "carro"
+  },
+  {
+   "origin": "c18",
+   "destination": "c05",
+   "value": 197,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c18",
+   "destination": "c06",
+   "value": 501,
+   "category": "carro"
+  },
+  {
+   "origin": "c18",
+   "destination": "c11",
+   "value": 19,
+   "category": "metrô"
+  },
+  {
+   "origin": "c18",
+   "destination": "c12",
+   "value": 17,
+   "category": "metrô"
+  },
+  {
+   "origin": "c18",
+   "destination": "c14",
+   "value": 23,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c18",
+   "destination": "c15",
+   "value": 63,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c18",
+   "destination": "c16",
+   "value": 156,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c18",
+   "destination": "c17",
+   "value": 289,
+   "category": "carro"
+  },
+  {
+   "origin": "c18",
+   "destination": "c18",
+   "value": 562,
+   "category": "a pé"
+  },
+  {
+   "origin": "c18",
+   "destination": "c26",
+   "value": 16,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c18",
+   "destination": "c30",
+   "value": 65,
+   "category": "carro"
+  },
+  {
+   "origin": "c18",
+   "destination": "c31",
+   "value": 23,
+   "category": "carro"
+  },
+  {
+   "origin": "c18",
+   "destination": "c33",
+   "value": 129,
+   "category": "carro"
+  },
+  {
+   "origin": "c18",
+   "destination": "c34",
+   "value": 30,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c19",
+   "destination": "c00",
+   "value": 495,
+   "category": "metrô"
+  },
+  {
+   "origin": "c19",
+   "destination": "c01",
+   "value": 154,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c19",
+   "destination": "c02",
+   "value": 138,
+   "category": "carro"
+  },
+  {
+   "origin": "c19",
+   "destination": "c03",
+   "value": 95,
+   "category": "metrô"
+  },
+  {
+   "origin": "c19",
+   "destination": "c04",
+   "value": 82,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c19",
+   "destination": "c05",
+   "value": 47,
+   "category": "metrô"
+  },
+  {
+   "origin": "c19",
+   "destination": "c06",
+   "value": 74,
+   "category": "metrô"
+  },
+  {
+   "origin": "c19",
+   "destination": "c07",
+   "value": 55,
+   "category": "carro"
+  },
+  {
+   "origin": "c19",
+   "destination": "c08",
+   "value": 165,
+   "category": "carro"
+  },
+  {
+   "origin": "c19",
+   "destination": "c09",
+   "value": 96,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c19",
+   "destination": "c10",
+   "value": 59,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c19",
+   "destination": "c11",
+   "value": 34,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c19",
+   "destination": "c12",
+   "value": 22,
+   "category": "carro"
+  },
+  {
+   "origin": "c19",
+   "destination": "c13",
+   "value": 16,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c19",
+   "destination": "c19",
+   "value": 560,
+   "category": "a pé"
+  },
+  {
+   "origin": "c19",
+   "destination": "c20",
+   "value": 57,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c20",
+   "destination": "c00",
+   "value": 163,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c20",
+   "destination": "c01",
+   "value": 20,
+   "category": "metrô"
+  },
+  {
+   "origin": "c20",
+   "destination": "c02",
+   "value": 16,
+   "category": "carro"
+  },
+  {
+   "origin": "c20",
+   "destination": "c03",
+   "value": 15,
+   "category": "metrô"
+  },
+  {
+   "origin": "c20",
+   "destination": "c04",
+   "value": 17,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c20",
+   "destination": "c08",
+   "value": 18,
+   "category": "carro"
+  },
+  {
+   "origin": "c20",
+   "destination": "c19",
+   "value": 53,
+   "category": "carro"
+  },
+  {
+   "origin": "c20",
+   "destination": "c20",
+   "value": 210,
+   "category": "a pé"
+  },
+  {
+   "origin": "c20",
+   "destination": "c21",
+   "value": 18,
+   "category": "carro"
+  },
+  {
+   "origin": "c21",
+   "destination": "c00",
+   "value": 68,
+   "category": "metrô"
+  },
+  {
+   "origin": "c21",
+   "destination": "c20",
+   "value": 17,
+   "category": "carro"
+  },
+  {
+   "origin": "c21",
+   "destination": "c21",
+   "value": 190,
+   "category": "a pé"
+  },
+  {
+   "origin": "c22",
+   "destination": "c00",
+   "value": 33,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c22",
+   "destination": "c22",
+   "value": 138,
+   "category": "a pé"
+  },
+  {
+   "origin": "c23",
+   "destination": "c00",
+   "value": 396,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c01",
+   "value": 75,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c02",
+   "value": 136,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c03",
+   "value": 144,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c04",
+   "value": 76,
+   "category": "carro"
+  },
+  {
+   "origin": "c23",
+   "destination": "c05",
+   "value": 39,
+   "category": "carro"
+  },
+  {
+   "origin": "c23",
+   "destination": "c06",
+   "value": 52,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c08",
+   "value": 20,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c09",
+   "value": 37,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c10",
+   "value": 175,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c11",
+   "value": 153,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c12",
+   "value": 104,
+   "category": "carro"
+  },
+  {
+   "origin": "c23",
+   "destination": "c13",
+   "value": 44,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c14",
+   "value": 17,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c23",
+   "value": 390,
+   "category": "a pé"
+  },
+  {
+   "origin": "c23",
+   "destination": "c24",
+   "value": 31,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c23",
+   "destination": "c26",
+   "value": 27,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c24",
+   "destination": "c00",
+   "value": 198,
+   "category": "metrô"
+  },
+  {
+   "origin": "c24",
+   "destination": "c01",
+   "value": 24,
+   "category": "carro"
+  },
+  {
+   "origin": "c24",
+   "destination": "c02",
+   "value": 39,
+   "category": "metrô"
+  },
+  {
+   "origin": "c24",
+   "destination": "c03",
+   "value": 54,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c24",
+   "destination": "c04",
+   "value": 27,
+   "category": "metrô"
+  },
+  {
+   "origin": "c24",
+   "destination": "c05",
+   "value": 24,
+   "category": "metrô"
+  },
+  {
+   "origin": "c24",
+   "destination": "c06",
+   "value": 31,
+   "category": "carro"
+  },
+  {
+   "origin": "c24",
+   "destination": "c10",
+   "value": 25,
+   "category": "carro"
+  },
+  {
+   "origin": "c24",
+   "destination": "c11",
+   "value": 21,
+   "category": "carro"
+  },
+  {
+   "origin": "c24",
+   "destination": "c12",
+   "value": 20,
+   "category": "carro"
+  },
+  {
+   "origin": "c24",
+   "destination": "c23",
+   "value": 46,
+   "category": "carro"
+  },
+  {
+   "origin": "c24",
+   "destination": "c24",
+   "value": 364,
+   "category": "a pé"
+  },
+  {
+   "origin": "c24",
+   "destination": "c25",
+   "value": 28,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c25",
+   "destination": "c00",
+   "value": 65,
+   "category": "metrô"
+  },
+  {
+   "origin": "c25",
+   "destination": "c24",
+   "value": 32,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c25",
+   "destination": "c25",
+   "value": 148,
+   "category": "a pé"
+  },
+  {
+   "origin": "c26",
+   "destination": "c00",
+   "value": 708,
+   "category": "carro"
+  },
+  {
+   "origin": "c26",
+   "destination": "c01",
+   "value": 41,
+   "category": "metrô"
+  },
+  {
+   "origin": "c26",
+   "destination": "c02",
+   "value": 88,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c03",
+   "value": 184,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c04",
+   "value": 123,
+   "category": "carro"
+  },
+  {
+   "origin": "c26",
+   "destination": "c05",
+   "value": 98,
+   "category": "carro"
+  },
+  {
+   "origin": "c26",
+   "destination": "c06",
+   "value": 95,
+   "category": "metrô"
+  },
+  {
+   "origin": "c26",
+   "destination": "c09",
+   "value": 19,
+   "category": "metrô"
+  },
+  {
+   "origin": "c26",
+   "destination": "c10",
+   "value": 37,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c11",
+   "value": 56,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c12",
+   "value": 90,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c13",
+   "value": 183,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c14",
+   "value": 109,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c15",
+   "value": 78,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c16",
+   "value": 42,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c17",
+   "value": 17,
+   "category": "metrô"
+  },
+  {
+   "origin": "c26",
+   "destination": "c23",
+   "value": 43,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c26",
+   "destination": "c26",
+   "value": 534,
+   "category": "a pé"
+  },
+  {
+   "origin": "c26",
+   "destination": "c27",
+   "value": 47,
+   "category": "carro"
+  },
+  {
+   "origin": "c26",
+   "destination": "c30",
+   "value": 16,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c27",
+   "destination": "c00",
+   "value": 153,
+   "category": "metrô"
+  },
+  {
+   "origin": "c27",
+   "destination": "c01",
+   "value": 15,
+   "category": "metrô"
+  },
+  {
+   "origin": "c27",
+   "destination": "c02",
+   "value": 15,
+   "category": "metrô"
+  },
+  {
+   "origin": "c27",
+   "destination": "c03",
+   "value": 32,
+   "category": "carro"
+  },
+  {
+   "origin": "c27",
+   "destination": "c04",
+   "value": 23,
+   "category": "metrô"
+  },
+  {
+   "origin": "c27",
+   "destination": "c06",
+   "value": 23,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c27",
+   "destination": "c13",
+   "value": 16,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c27",
+   "destination": "c26",
+   "value": 40,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c27",
+   "destination": "c27",
+   "value": 220,
+   "category": "a pé"
+  },
+  {
+   "origin": "c27",
+   "destination": "c28",
+   "value": 16,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c28",
+   "destination": "c00",
+   "value": 104,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c28",
+   "destination": "c02",
+   "value": 15,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c28",
+   "destination": "c04",
+   "value": 19,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c28",
+   "destination": "c27",
+   "value": 26,
+   "category": "carro"
+  },
+  {
+   "origin": "c28",
+   "destination": "c28",
+   "value": 238,
+   "category": "a pé"
+  },
+  {
+   "origin": "c28",
+   "destination": "c29",
+   "value": 16,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c29",
+   "destination": "c00",
+   "value": 31,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c29",
+   "destination": "c29",
+   "value": 146,
+   "category": "a pé"
+  },
+  {
+   "origin": "c30",
+   "destination": "c00",
+   "value": 592,
+   "category": "metrô"
+  },
+  {
+   "origin": "c30",
+   "destination": "c01",
+   "value": 26,
+   "category": "metrô"
+  },
+  {
+   "origin": "c30",
+   "destination": "c02",
+   "value": 63,
+   "category": "carro"
+  },
+  {
+   "origin": "c30",
+   "destination": "c03",
+   "value": 57,
+   "category": "metrô"
+  },
+  {
+   "origin": "c30",
+   "destination": "c04",
+   "value": 110,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c30",
+   "destination": "c05",
+   "value": 108,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c30",
+   "destination": "c06",
+   "value": 100,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c30",
+   "destination": "c13",
+   "value": 17,
+   "category": "carro"
+  },
+  {
+   "origin": "c30",
+   "destination": "c14",
+   "value": 39,
+   "category": "carro"
+  },
+  {
+   "origin": "c30",
+   "destination": "c15",
+   "value": 153,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c30",
+   "destination": "c16",
+   "value": 309,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c30",
+   "destination": "c17",
+   "value": 87,
+   "category": "carro"
+  },
+  {
+   "origin": "c30",
+   "destination": "c18",
+   "value": 57,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c30",
+   "destination": "c26",
+   "value": 23,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c30",
+   "destination": "c30",
+   "value": 420,
+   "category": "a pé"
+  },
+  {
+   "origin": "c30",
+   "destination": "c31",
+   "value": 48,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c30",
+   "destination": "c33",
+   "value": 35,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c31",
+   "destination": "c00",
+   "value": 242,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c31",
+   "destination": "c02",
+   "value": 27,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c31",
+   "destination": "c03",
+   "value": 30,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c31",
+   "destination": "c04",
+   "value": 35,
+   "category": "metrô"
+  },
+  {
+   "origin": "c31",
+   "destination": "c05",
+   "value": 38,
+   "category": "metrô"
+  },
+  {
+   "origin": "c31",
+   "destination": "c06",
+   "value": 52,
+   "category": "metrô"
+  },
+  {
+   "origin": "c31",
+   "destination": "c15",
+   "value": 29,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c31",
+   "destination": "c16",
+   "value": 38,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c31",
+   "destination": "c17",
+   "value": 19,
+   "category": "carro"
+  },
+  {
+   "origin": "c31",
+   "destination": "c18",
+   "value": 16,
+   "category": "carro"
+  },
+  {
+   "origin": "c31",
+   "destination": "c30",
+   "value": 59,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c31",
+   "destination": "c31",
+   "value": 405,
+   "category": "a pé"
+  },
+  {
+   "origin": "c31",
+   "destination": "c32",
+   "value": 30,
+   "category": "carro"
+  },
+  {
+   "origin": "c32",
+   "destination": "c00",
+   "value": 48,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c32",
+   "destination": "c06",
+   "value": 16,
+   "category": "metrô"
+  },
+  {
+   "origin": "c32",
+   "destination": "c31",
+   "value": 35,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c32",
+   "destination": "c32",
+   "value": 164,
+   "category": "a pé"
+  },
+  {
+   "origin": "c33",
+   "destination": "c00",
+   "value": 306,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c33",
+   "destination": "c01",
+   "value": 19,
+   "category": "metrô"
+  },
+  {
+   "origin": "c33",
+   "destination": "c02",
+   "value": 28,
+   "category": "metrô"
+  },
+  {
+   "origin": "c33",
+   "destination": "c03",
+   "value": 52,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c33",
+   "destination": "c04",
+   "value": 39,
+   "category": "metrô"
+  },
+  {
+   "origin": "c33",
+   "destination": "c05",
+   "value": 56,
+   "category": "carro"
+  },
+  {
+   "origin": "c33",
+   "destination": "c06",
+   "value": 126,
+   "category": "carro"
+  },
+  {
+   "origin": "c33",
+   "destination": "c15",
+   "value": 17,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c33",
+   "destination": "c16",
+   "value": 36,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c33",
+   "destination": "c17",
+   "value": 59,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c33",
+   "destination": "c18",
+   "value": 89,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c33",
+   "destination": "c30",
+   "value": 28,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c33",
+   "destination": "c33",
+   "value": 327,
+   "category": "a pé"
+  },
+  {
+   "origin": "c33",
+   "destination": "c34",
+   "value": 45,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c34",
+   "destination": "c00",
+   "value": 203,
+   "category": "metrô"
+  },
+  {
+   "origin": "c34",
+   "destination": "c03",
+   "value": 23,
+   "category": "metrô"
+  },
+  {
+   "origin": "c34",
+   "destination": "c04",
+   "value": 35,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c34",
+   "destination": "c05",
+   "value": 22,
+   "category": "metrô"
+  },
+  {
+   "origin": "c34",
+   "destination": "c06",
+   "value": 41,
+   "category": "metrô"
+  },
+  {
+   "origin": "c34",
+   "destination": "c16",
+   "value": 24,
+   "category": "carro"
+  },
+  {
+   "origin": "c34",
+   "destination": "c17",
+   "value": 26,
+   "category": "carro"
+  },
+  {
+   "origin": "c34",
+   "destination": "c18",
+   "value": 31,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c34",
+   "destination": "c30",
+   "value": 16,
+   "category": "carro"
+  },
+  {
+   "origin": "c34",
+   "destination": "c33",
+   "value": 42,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c34",
+   "destination": "c34",
+   "value": 343,
+   "category": "a pé"
+  },
+  {
+   "origin": "c34",
+   "destination": "c35",
+   "value": 25,
+   "category": "carro"
+  },
+  {
+   "origin": "c35",
+   "destination": "c00",
+   "value": 66,
+   "category": "carro"
+  },
+  {
+   "origin": "c35",
+   "destination": "c06",
+   "value": 15,
+   "category": "metrô"
+  },
+  {
+   "origin": "c35",
+   "destination": "c34",
+   "value": 27,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c35",
+   "destination": "c35",
+   "value": 181,
+   "category": "a pé"
+  },
+  {
+   "origin": "c36",
+   "destination": "c00",
+   "value": 58,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c36",
+   "destination": "c35",
+   "value": 18,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c36",
+   "destination": "c36",
+   "value": 189,
+   "category": "a pé"
+  },
+  {
+   "origin": "c37",
+   "destination": "c00",
+   "value": 68,
+   "category": "ônibus"
+  },
+  {
+   "origin": "c37",
+   "destination": "c37",
+   "value": 382,
+   "category": "a pé"
+  },
+  {
+   "origin": "c38",
+   "destination": "c00",
+   "value": 73,
+   "category": "metrô"
+  },
+  {
+   "origin": "c38",
+   "destination": "c38",
+   "value": 376,
+   "category": "a pé"
+  },
+  {
+   "origin": "c39",
+   "destination": "c00",
+   "value": 113,
+   "category": "metrô"
+  },
+  {
+   "origin": "c39",
+   "destination": "c06",
+   "value": 21,
+   "category": "metrô"
+  },
+  {
+   "origin": "c39",
+   "destination": "c39",
+   "value": 498,
+   "category": "a pé"
+  }
+ ],
+ "boundary": [
+  [
+   [
+    284796,
+    9136046
+   ],
+   [
+    283661,
+    9136046
+   ],
+   [
+    280219,
+    9135050
+   ],
+   [
+    276847,
+    9135675
+   ],
+   [
+    273524,
+    9135043
+   ],
+   [
+    269674,
+    9135559
+   ],
+   [
+    266344,
+    9134138
+   ],
+   [
+    262525,
+    9133190
+   ],
+   [
+    258919,
+    9131452
+   ],
+   [
+    256162,
+    9128624
+   ],
+   [
+    253907,
+    9125370
+   ],
+   [
+    251778,
+    9121979
+   ],
+   [
+    251687,
+    9117852
+   ],
+   [
+    251350,
+    9114026
+   ],
+   [
+    251960,
+    9110245
+   ],
+   [
+    253361,
+    9106729
+   ],
+   [
+    253966,
+    9103267
+   ],
+   [
+    256114,
+    9100349
+   ],
+   [
+    257536,
+    9097290
+   ],
+   [
+    259315,
+    9094413
+   ],
+   [
+    261182,
+    9091508
+   ],
+   [
+    263566,
+    9088965
+   ],
+   [
+    266072,
+    9086355
+   ],
+   [
+    268499,
+    9082906
+   ],
+   [
+    272057,
+    9081357
+   ],
+   [
+    275708,
+    9079458
+   ],
+   [
+    279737,
+    9079813
+   ],
+   [
+    283764,
+    9079342
+   ],
+   [
+    286206,
+    9079342
+   ],
+   [
+    286482,
+    9081232
+   ],
+   [
+    286680,
+    9083122
+   ],
+   [
+    286755,
+    9085012
+   ],
+   [
+    286681,
+    9086903
+   ],
+   [
+    286453,
+    9088793
+   ],
+   [
+    286086,
+    9090683
+   ],
+   [
+    285616,
+    9092573
+   ],
+   [
+    285095,
+    9094463
+   ],
+   [
+    284578,
+    9096353
+   ],
+   [
+    284124,
+    9098243
+   ],
+   [
+    283780,
+    9100133
+   ],
+   [
+    283579,
+    9102024
+   ],
+   [
+    283533,
+    9103914
+   ],
+   [
+    283633,
+    9105804
+   ],
+   [
+    283849,
+    9107694
+   ],
+   [
+    284134,
+    9109584
+   ],
+   [
+    284608,
+    9111474
+   ],
+   [
+    285087,
+    9113364
+   ],
+   [
+    285470,
+    9115255
+   ],
+   [
+    285718,
+    9117145
+   ],
+   [
+    285812,
+    9119035
+   ],
+   [
+    285754,
+    9120925
+   ],
+   [
+    285570,
+    9122815
+   ],
+   [
+    285301,
+    9124705
+   ],
+   [
+    285002,
+    9126595
+   ],
+   [
+    284729,
+    9128485
+   ],
+   [
+    284538,
+    9130376
+   ],
+   [
+    284473,
+    9132266
+   ],
+   [
+    284557,
+    9134156
+   ],
+   [
+    284796,
+    9136046
+   ]
+  ]
+ ]
+}

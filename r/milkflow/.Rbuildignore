@@ -1,0 +1,16 @@
+^src/\.cargo$
+^src/rust/vendor$
+^src/rust/target$
+^src/rust/Cargo\.toml$
+^src/vendor$
+^src/milk$
+^src/Makevars$
+^src/Makevars\.win$
+^data-raw$
+^tools/reference$
+^cran-comments\.md$
+^README\.Rmd$
+^\.gitignore$
+^.*\.Rproj$
+^\.Rproj\.user$
+^tools/vendor\.R$

@@ -1,0 +1,253 @@
+# Build and publish the bindings: the PyPI package `milkflow` (maturin
+# wheels + sdist) and the npm package `milkflow` (wasm-pack).
+#
+# Runs only when a version tag is pushed (`v0.1.0`). Every build and test
+# job runs first; the publication jobs need all of them and run in the
+# GitHub environments `pypi` and `npm`, which should require a manual
+# approval (Settings > Environments > Required reviewers).
+#
+# Publication uses trusted publishing (OIDC), no long-lived token:
+# - PyPI: add a "trusted publisher" for this repository, workflow
+#   `release.yml`, environment `pypi` (pypi.org > project > Publishing; for
+#   the first release, a "pending publisher").
+# - npm: add a trusted publisher for this repository and workflow in the
+#   package settings on npmjs.com (needs npm >= 11.5.1, installed below).
+#   The first publication of a new package may need a token: see PUBLICAR.md.
+#
+# See PUBLICAR.md for the steps and what is still to be filled in.
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Checks
+  # ---------------------------------------------------------------------------
+  versions:
+    name: tag matches the package versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          tag="${GITHUB_REF_NAME#v}"
+          py="$(sed -n 's/^version = "\(.*\)"/\1/p' crates/milk-py/Cargo.toml | head -1)"
+          wasm="$(sed -n 's/^version = "\(.*\)"/\1/p' crates/milk-wasm/Cargo.toml | head -1)"
+          npm="$(node -p 'require("./crates/milk-wasm/js/package.json").version')"
+          echo "tag $tag, milk-py $py, milk-wasm $wasm, package.json $npm"
+          test "$tag" = "$py" && test "$tag" = "$wasm" && test "$tag" = "$npm"
+
+  rust:
+    name: cargo test and clippy (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # The native references of crates/milk/tests/bindings were written
+        # on macOS ARM64; this checks them on x86-64 Linux and Windows too.
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: cargo test --workspace --release
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+  # ---------------------------------------------------------------------------
+  # Python: wheels (abi3, one per platform) and sdist
+  # ---------------------------------------------------------------------------
+  wheels-linux:
+    name: wheel ${{ matrix.target }} ${{ matrix.manylinux }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64, aarch64]
+        manylinux: [manylinux2014, musllinux_1_2]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: crates/milk-py
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-linux-${{ matrix.target }}-${{ matrix.manylinux }}
+          path: crates/milk-py/dist
+
+  wheels-macos:
+    name: wheel macOS ${{ matrix.target }}
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        # x86_64 is cross-compiled on the ARM64 runner.
+        target: [x86_64-apple-darwin, aarch64-apple-darwin]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: crates/milk-py
+          target: ${{ matrix.target }}
+          args: --release --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-macos-${{ matrix.target }}
+          path: crates/milk-py/dist
+
+  wheels-windows:
+    name: wheel Windows ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x64, runner: windows-latest }
+          - { target: aarch64, runner: windows-11-arm }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: ${{ matrix.target == 'x64' && 'x64' || 'arm64' }}
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: crates/milk-py
+          target: ${{ matrix.target }}
+          args: --release --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-windows-${{ matrix.target }}
+          path: crates/milk-py/dist
+
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: crates/milk-py
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: crates/milk-py/dist
+
+  test-wheels:
+    name: test wheel ${{ matrix.os }} Python ${{ matrix.python }}
+    needs: [wheels-linux, wheels-macos, wheels-windows]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-14, windows-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - name: install the wheel of this platform (never from an index)
+        shell: bash
+        run: |
+          python -m pip install pytest pandas
+          python -m pip install --no-index --find-links dist milkflow
+      - name: tests against the installed wheel (byte for byte with the native references)
+        shell: bash
+        # Outside the source tree, so that `import milkflow` is the wheel.
+        run: |
+          cd "$RUNNER_TEMP"
+          python -m pytest -q -p no:cacheprovider -o addopts="" "$GITHUB_WORKSPACE/crates/milk-py/tests"
+
+  # ---------------------------------------------------------------------------
+  # npm: WebAssembly package
+  # ---------------------------------------------------------------------------
+  npm:
+    name: npm package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: cargo install wasm-pack --version 0.15.0 --locked
+      # Builds pkg/milkflow-<version>.tgz and tests it installed, byte for
+      # byte against the native references.
+      - run: crates/milk-wasm/build.sh --test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm
+          path: crates/milk-wasm/pkg/milkflow-*.tgz
+
+  # ---------------------------------------------------------------------------
+  # Publication (needs every job above; manual approval in the environments)
+  # ---------------------------------------------------------------------------
+  publish-pypi:
+    needs: [versions, rust, test-wheels, sdist, npm]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/milkflow
+    permissions:
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "{wheels-*,sdist}"
+          path: dist
+          merge-multiple: true
+      - run: ls -l dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+
+  publish-npm:
+    needs: [versions, rust, test-wheels, sdist, npm]
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/milkflow
+    permissions:
+      id-token: write # trusted publishing and provenance
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@^11.5.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm
+          path: npm
+      # With a trusted publisher configured on npmjs.com no token is needed.
+      # Otherwise, create the secret NPM_TOKEN (granular, publish rights on
+      # `milkflow` only) and uncomment the env block.
+      - run: npm publish --access public --provenance npm/milkflow-*.tgz
+        # env:
+        #   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

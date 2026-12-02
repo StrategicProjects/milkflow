@@ -1,0 +1,60 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "x": 0,
+   "y": 0,
+   "label": "Alfa"
+  },
+  {
+   "id": "b",
+   "x": 40,
+   "y": 0,
+   "label": "Beta"
+  },
+  {
+   "id": "c",
+   "x": 20,
+   "y": 30,
+   "label": "Gama"
+  },
+  {
+   "id": "d",
+   "x": 60,
+   "y": 25,
+   "label": "Delta"
+  }
+ ],
+ "flows": [
+  {
+   "origin": "a",
+   "destination": "b",
+   "value": 120
+  },
+  {
+   "origin": "b",
+   "destination": "a",
+   "value": 80
+  },
+  {
+   "origin": "a",
+   "destination": "c",
+   "value": 15
+  },
+  {
+   "origin": "c",
+   "destination": "d",
+   "value": 40
+  },
+  {
+   "origin": "d",
+   "destination": "a",
+   "value": 7.5
+  },
+  {
+   "origin": "b",
+   "destination": "b",
+   "value": 9
+  }
+ ]
+}

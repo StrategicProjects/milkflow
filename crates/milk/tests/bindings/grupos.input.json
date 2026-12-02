@@ -1,0 +1,118 @@
+{
+ "crs": "EPSG:31985",
+ "units": "km",
+ "nodes": [
+  {
+   "id": "r1",
+   "x": 0,
+   "y": 0,
+   "group": "Recife"
+  },
+  {
+   "id": "r2",
+   "x": 4,
+   "y": 2,
+   "group": "Recife"
+  },
+  {
+   "id": "o1",
+   "x": 6,
+   "y": 12,
+   "group": "Olinda"
+  },
+  {
+   "id": "j",
+   "x": -10,
+   "y": -6,
+   "label": "Jaboatão"
+  },
+  {
+   "id": "c",
+   "x": 30,
+   "y": -4,
+   "label": "Cabo & <Ipojuca>"
+  },
+  {
+   "id": "p",
+   "x": 20,
+   "y": 14,
+   "label": "Paulista"
+  }
+ ],
+ "flows": [
+  {
+   "origin": "r1",
+   "destination": "r2",
+   "value": 500
+  },
+  {
+   "origin": "r1",
+   "destination": "o1",
+   "value": 300
+  },
+  {
+   "origin": "o1",
+   "destination": "r2",
+   "value": 260
+  },
+  {
+   "origin": "j",
+   "destination": "r1",
+   "value": 410
+  },
+  {
+   "origin": "r2",
+   "destination": "j",
+   "value": 380
+  },
+  {
+   "origin": "c",
+   "destination": "r1",
+   "value": 90
+  },
+  {
+   "origin": "p",
+   "destination": "o1",
+   "value": 120
+  },
+  {
+   "origin": "p",
+   "destination": "c",
+   "value": 2
+  },
+  {
+   "origin": "c",
+   "destination": "p",
+   "value": 1
+  },
+  {
+   "origin": "j",
+   "destination": "p",
+   "value": 3
+  }
+ ],
+ "boundary": [
+  [
+   [
+    -14,
+    -10
+   ],
+   [
+    34,
+    -10
+   ],
+   [
+    34,
+    18
+   ],
+   [
+    -14,
+    18
+   ],
+   [
+    -14,
+    -10
+   ]
+  ]
+ ]
+}

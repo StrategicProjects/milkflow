@@ -1,0 +1,106 @@
+# Continuous integration and the reproducibility matrix (PLANO.md, section 6).
+#
+# The FlowSpec, the SVG and the schematic drawing of the reference cases
+# (crates/milk/tests/bindings) must be the same bytes on every platform.
+# Their SHA-256 are versioned in crates/milk/tests/bindings/checksums.sha256
+# (written on macOS ARM64); each job below recomputes them and fails on any
+# difference, naming the case and the output:
+#
+# - native: crates/milk/tests/reproducibility.rs (and the full .out.json
+#   bytes, crates/milk/tests/bindings.rs) on Linux x86-64, Linux ARM64,
+#   macOS ARM64 and Windows x86-64;
+# - wasm32: the Node test suite of the packed npm package
+#   (crates/milk-wasm/tests/js, "reproducibility matrix");
+# - Python: the pytest suite of the binding (test_reproducibility_matrix).
+#
+# When an output changes on purpose, regenerate on one machine with
+#   MILK_BLESS=1 cargo test -p milkflow --test bindings --test reproducibility
+# and commit the new references; a platform that then disagrees is a real
+# reproducibility bug, not a stale file. Publishes nothing.
+
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  native:
+    name: native ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x86_64, os: ubuntu-latest }
+          - { name: linux-aarch64, os: ubuntu-24.04-arm }
+          - { name: macos-arm64, os: macos-14 }
+          - { name: windows-x86_64, os: windows-latest }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: reproducibility matrix
+        run: cargo test -p milkflow --release --test reproducibility --test bindings
+      - name: all tests
+        run: cargo test --workspace --release
+      - name: clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+  msrv:
+    name: rust 1.85 (rust-version)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@1.85.0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: cargo check --workspace
+
+  wasm32:
+    name: wasm32 (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: cargo install wasm-pack --version 0.15.0 --locked
+      - name: build, pack and test (reproducibility matrix included)
+        run: crates/milk-wasm/build.sh --test
+
+  python:
+    name: python ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: build the binding and run pytest (reproducibility matrix included)
+        shell: bash
+        run: |
+          python -m venv .venv
+          if [ -f .venv/Scripts/activate ]; then . .venv/Scripts/activate; else . .venv/bin/activate; fi
+          pip install maturin pytest pandas
+          (cd crates/milk-py && maturin develop --release)
+          pytest crates/milk-py/tests

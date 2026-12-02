@@ -1,0 +1,17 @@
+# Writes the reference outputs of the R tests (tests/testthat/ref) with the
+# native library: for each `<case>.input.json` and `<case>.options.json`,
+# `<case>.expected.json` = `milk::pipeline::run_json(input, options)`.
+#
+#     cargo run --manifest-path tools/reference/Cargo.toml -- tests/testthat/ref
+#
+# Not part of the R package (see .Rbuildignore).
+[package]
+name = "milkflow-reference"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+milk = { package = "milkflow", path = "../../../../crates/milk" }
+
+[workspace]
