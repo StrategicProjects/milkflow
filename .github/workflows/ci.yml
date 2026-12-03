@@ -122,3 +122,38 @@ jobs:
           pip install maturin pytest pandas
           (cd crates/milk-py && maturin develop --release)
           pytest crates/milk-py/tests
+
+  # The R package (r/milkflow): R CMD check --as-cran on the source tarball,
+  # built offline from the vendored Rust sources as on CRAN. Its tests compare
+  # the outputs with the native references, byte for byte.
+  r:
+    name: R CMD check ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          # R for Windows builds with Rtools (GNU toolchain).
+          targets: ${{ runner.os == 'Windows' && 'x86_64-pc-windows-gnu' || '' }}
+      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          working-directory: r/milkflow
+          extra-packages: any::rcmdcheck
+          needs: check
+      - name: vendor the Rust sources (src/rust/vendor.tar.xz)
+        working-directory: r/milkflow
+        run: Rscript tools/vendor.R
+      - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          working-directory: r/milkflow
+          upload-snapshots: false
