@@ -30,21 +30,24 @@ stopifnot(
 milk_dir <- normalizePath(if (length(args)) args[1] else file.path("..", "..", "crates", "milk"), mustWork = TRUE)
 offline <- if (nzchar(Sys.getenv("MILKFLOW_VENDOR_OFFLINE"))) "--offline" else character()
 
+# The output of cargo, as lines. On Windows R splits a captured line longer
+# than its buffer, so the JSON of `cargo metadata` (one long line) must be
+# joined with nothing between the pieces: see `cargo_json()`.
 cargo <- function(args) {
   out <- system2("cargo", args, stdout = TRUE)
   status <- attr(out, "status")
   if (!is.null(status) && status != 0) stop("cargo ", paste(args, collapse = " "), " failed", call. = FALSE)
   out
 }
+cargo_json <- function(args) {
+  jsonlite::fromJSON(paste(cargo(args), collapse = ""), simplifyVector = FALSE)
+}
 toml_str <- function(x) paste0('"', gsub('(["\\\\])', "\\\\\\1", x), '"')
 toml_arr <- function(x) paste0("[", paste(toml_str(x), collapse = ", "), "]")
 
 # Step 1: the core crate, stand-alone. --------------------------------------
-meta <- jsonlite::fromJSON(
-  paste(cargo(c("metadata", "--format-version", "1", "--no-deps", offline,
-                "--manifest-path", file.path(milk_dir, "Cargo.toml"))), collapse = "\n"),
-  simplifyVector = FALSE
-)
+meta <- cargo_json(c("metadata", "--format-version", "1", "--no-deps", offline,
+                     "--manifest-path", file.path(milk_dir, "Cargo.toml")))
 milk <- Filter(function(p) p$name == "milkflow", meta$packages)[[1]]
 
 staging <- tempfile("milkflow-vendor-")
@@ -93,11 +96,8 @@ setwd(old)
 message("Wrote src/rust/vendor.tar.xz (", format(file.size(tarball) / 1024, digits = 3), " KiB).")
 
 # Step 4: authors and licences. ---------------------------------------------
-full <- jsonlite::fromJSON(
-  paste(cargo(c("metadata", "--format-version", "1", "--locked", offline,
-                "--manifest-path", "src/rust/Cargo.toml")), collapse = "\n"),
-  simplifyVector = FALSE
-)
+full <- cargo_json(c("metadata", "--format-version", "1", "--locked", offline,
+                     "--manifest-path", "src/rust/Cargo.toml"))
 vendored <- list.dirs(file.path(staging, "vendor"), recursive = FALSE, full.names = FALSE)
 pkgs <- Filter(function(p) {
   p$name %in% vendored || paste0(p$name, "-", p$version) %in% vendored
