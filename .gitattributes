@@ -1,3 +1,5 @@
 # Byte-for-byte references: never convert line endings (Windows checkouts).
 crates/milk/tests/golden/** -text
 crates/milk/tests/bindings/** -text
+# Embedded in the binary (include_str!): the same bytes on every checkout.
+crates/milk/src/html/** text eol=lf
