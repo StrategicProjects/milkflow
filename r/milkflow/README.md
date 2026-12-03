@@ -16,6 +16,29 @@ The computation is done by the package's Rust core (the crate `milkflow`,
 door, so the same input gives the same figure, byte for byte, in every
 language that binds it.
 
+## A real example
+
+Journeys by public transport between the 15 municipalities of the Recife
+metropolitan region, in Brazil, on a working day: one line per part of the
+region where the journey starts.
+
+<img src="man/figures/rmr.svg" alt="Flow map of the Recife metropolitan region: four coloured lines share the corridors that converge on Recife" width="100%" />
+
+```r
+library(milkflow)
+rmr <- jsonlite::fromJSON(
+  "https://strategicprojects.github.io/milkflow/data/rmr_municipios_linhas.json"
+)
+m <- flowmap(rmr$nodes, rmr$flows, boundary = rmr$boundary,
+             crs = rmr$crs, units = rmr$units,
+             style = list(title = "Public transport in the Recife metropolitan region",
+                          lang = "en"))
+write_svg(m, "rmr.svg")
+```
+
+The same figure over a base map, with zoom:
+[An interactive map with MapLibre](https://strategicprojects.github.io/milkflow/r/articles/maplibre.html).
+
 ## Installation
 
 Building from source needs Rust (rustc and cargo) 1.85 or later:

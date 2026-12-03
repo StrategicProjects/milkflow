@@ -92,6 +92,23 @@ ground <- function(column, min_px = 0) {
 }
 ```
 
+## Under the names of the map
+
+Layers added to a map go on top of it, and the flows would cover the names
+of the cities. A base map is itself a stack of layers: land, water,
+roads and buildings, and then the names (layers of type `symbol`) at the
+top. The figure goes between the two, just above the last layer that is
+not a name, so that it covers the roads and the map's own names are
+written over the flows.
+
+```{r}
+base <- carto_style("positron")
+layers <- jsonlite::fromJSON(base, simplifyVector = FALSE)$layers
+is_name <- vapply(layers, function(l) l$type == "symbol", logical(1))
+first_label <- layers[[max(which(!is_name)) + 1]]$id
+first_label
+```
+
 ## The layers, in paint order
 
 The features come in the order in which they are painted: first the lines
@@ -105,7 +122,7 @@ runs <- rle(is_line)
 last <- cumsum(runs$lengths)
 first <- last - runs$lengths + 1
 
-map <- maplibre(style = carto_style("positron"), bounds = scene,
+map <- maplibre(style = base, bounds = scene,
                 projection = "mercator")
 for (i in seq_along(last)) {
   part <- scene[first[i]:last[i], ]
@@ -115,7 +132,8 @@ for (i in seq_along(last)) {
                    line_color = get_column("colour"),
                    line_width = ground("width", min_px = 1.2),
                    line_join = "round", line_cap = "butt",
-                   line_sort_key = get_column("order"))
+                   line_sort_key = get_column("order"),
+                   before_id = first_label)
   } else {
     add_circle_layer(map, id, source = part,
                      circle_color = get_column("fill"),
@@ -123,7 +141,7 @@ for (i in seq_along(last)) {
                      circle_stroke_color = get_column("stroke"),
                      circle_stroke_width = ground("stroke_width"),
                      circle_sort_key = get_column("order"),
-                     tooltip = "label")
+                     tooltip = "label", before_id = first_label)
   }
 }
 ```
@@ -132,9 +150,10 @@ for (i in seq_along(last)) {
 map
 ```
 
-Zoom in on Recife: the lines keep their width on the ground, and the
-order of the lines in each corridor is the one of the SVG. Point at a
-place for its name.
+Zoom in on Recife: the lines keep their width on the ground, the order of
+the lines in each corridor is the one of the SVG, and the names of the
+cities stay readable over them. Point at a place for the name it has in
+the data.
 
 ## Notes
 
