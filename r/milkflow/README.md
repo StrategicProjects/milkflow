@@ -39,6 +39,26 @@ write_svg(m, "rmr.svg")
 The same figure over a base map, with zoom:
 [An interactive map with MapLibre](https://strategicprojects.github.io/milkflow/r/articles/maplibre.html).
 
+## How it works
+
+A figure is the end of a short pipeline. Each step answers one question
+and is steered by one or two arguments of `flowmap()`:
+
+<img src="man/figures/pipeline.svg" alt="The eight steps of the pipeline: problem, design pairs, skeleton, routes, spec, lines, schematic, drawings" width="100%" />
+
+The pipeline runs in a Rust core that every language shares. The R
+package writes the input and the options as JSON, calls the core and reads
+the result back, so the same input gives the same bytes in R, in Python,
+in the browser and at the command line:
+
+<img src="man/figures/architecture.svg" alt="The R package, the Python package and the JavaScript package call the JSON door of the Rust core; the command line calls the pipeline directly" width="100%" />
+
+The vignettes
+[How a flow map is made](https://strategicprojects.github.io/milkflow/r/articles/pipeline.html)
+and
+[How the package is built](https://strategicprojects.github.io/milkflow/r/articles/architecture.html)
+go through both.
+
 ## Installation
 
 Building from source needs Rust (rustc and cargo) 1.85 or later:
