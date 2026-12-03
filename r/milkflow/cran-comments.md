@@ -26,13 +26,17 @@ The package bundles Rust code. Following "Using Rust in CRAN packages":
 * GitHub Actions, R 4.6.2, rustc 1.100.1, `R CMD check --as-cran` on the
   source tarball: Ubuntu (x86_64-pc-linux-gnu), macOS (aarch64) and Windows
   (x86_64-w64-mingw32, Rtools45): Status OK on the three
-* FIXME: win-builder (devel, release)
+* win-builder, R-release (R 4.6.2, x86_64-w64-mingw32): 1 note (below)
+* FIXME: win-builder, R-devel
 
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
 
-* New submission.
+* New submission. The words reported as possibly misspelled in the
+  Description are the names of the cited authors (Nystuen, Dacey, Boguna,
+  Vespignani) and "octilinear", the usual term for the layout of transit
+  maps (lines at multiples of 45 degrees).
 
 The local run (2026-12-03) has a second note, about the HTML Tidy of that
 machine being too old; it is not a package issue.
