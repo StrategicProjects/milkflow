@@ -1,5 +1,7 @@
 # milkflow
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24779953.svg)](https://doi.org/10.5281/zenodo.24779953)
+
 **Flow maps that read like a metro map.** Instead of one line per
 origin–destination pair, `milkflow` aggregates places, keeps the pairs that
 matter, routes every flow through a few shared corridors and draws the
@@ -136,6 +138,14 @@ tools/galeria.sh                  # a gallery of styles, into out/galeria
 ```
 
 Minimum Rust version: 1.85.
+
+## Citing
+
+Each release is archived at Zenodo. The DOI
+[10.5281/zenodo.24779953](https://doi.org/10.5281/zenodo.24779953) always
+points to the latest version; version 0.1.0 is
+[10.5281/zenodo.24779954](https://doi.org/10.5281/zenodo.24779954). The
+metadata for a citation are in `CITATION.cff`.
 
 ## Licence
 

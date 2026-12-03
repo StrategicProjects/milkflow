@@ -7,6 +7,15 @@ authors:
   - family-names: Leite
     given-names: André
 version: 0.1.0
+date-released: "2026-12-03"
+doi: 10.5281/zenodo.24779953
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24779953
+    description: "All versions (resolves to the latest)"
+  - type: doi
+    value: 10.5281/zenodo.24779954
+    description: "Version 0.1.0"
 license:
   - MIT
   - Apache-2.0
