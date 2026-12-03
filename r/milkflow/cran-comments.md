@@ -23,16 +23,19 @@ The package bundles Rust code. Following "Using Rust in CRAN packages":
 * local macOS 26 (aarch64), R 4.6.0, rustc 1.100.0; installation also
   tested offline (no network, empty `CARGO_HOME`) with rustc 1.85.0 (the
   declared minimum), and refused cleanly with 1.81.0
-* FIXME: win-builder (devel, release), R-hub (linux, windows, macos),
-  a Linux with the distribution's rustc (e.g. Debian/Ubuntu/Fedora) >= 1.85
+* GitHub Actions, R 4.6.2, rustc 1.100.1, `R CMD check --as-cran` on the
+  source tarball: Ubuntu (x86_64-pc-linux-gnu), macOS (aarch64) and Windows
+  (x86_64-w64-mingw32, Rtools45): Status OK on the three
+* FIXME: win-builder (devel, release)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 2 notes (local run, 2026-12-03, `R CMD check
---as-cran` on the tarball of `R CMD build`)
+0 errors | 0 warnings | 1 note
 
 * New submission.
-* HTML Tidy not recent enough on the local machine (not a package issue).
+
+The local run (2026-12-03) has a second note, about the HTML Tidy of that
+machine being too old; it is not a package issue.
 
 Tarball 1.8 MB; installation about 30 s (one core crate, 21 vendored
 crates, release profile with LTO).
