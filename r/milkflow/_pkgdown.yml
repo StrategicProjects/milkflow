@@ -1,0 +1,51 @@
+# The site of the R package, built by site/r.sh into site/dist/r and
+# published with the main site at https://strategicprojects.github.io/milkflow/r/.
+url: https://strategicprojects.github.io/milkflow/r/
+
+template:
+  bootstrap: 5
+  light-switch: true
+
+home:
+  title: "milkflow for R: flow maps that read like a metro map"
+  links:
+    - text: milkflow in every language (documentation, gallery, playground)
+      href: https://strategicprojects.github.io/milkflow/
+
+navbar:
+  structure:
+    left: [intro, articles, reference, news, milkflow]
+    right: [search, github, lightswitch]
+  components:
+    milkflow:
+      text: milkflow
+      href: https://strategicprojects.github.io/milkflow/
+      aria-label: The milkflow site, for every language
+
+articles:
+  - title: How it works
+    navbar: ~
+    contents:
+      - pipeline
+      - architecture
+
+reference:
+  - title: Draw a flow map
+    contents:
+      - flowmap
+      - milkflow-methods
+  - title: Write the figure
+    contents:
+      - write_svg
+      - write_html
+      - write_tikz
+      - write_geojson
+  - title: The drawing contract
+    contents:
+      - flowmap_json
+  - title: Example data
+    contents:
+      - demo_nodes
+  - title: The package
+    contents:
+      - milkflow-package

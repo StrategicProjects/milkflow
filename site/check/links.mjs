@@ -24,10 +24,14 @@ const repo = /^https:\/\//.test(config.repo_url || "") ? config.repo_url.replace
 const isRepo = (ref) => repo !== null && (ref === repo || ref.startsWith(repo + "/"));
 const MAP_HOSTS = ["https://unpkg.com/maplibre-gl@", "https://tiles.openfreemap.org/"];
 const isMap = (f) => f.includes(`${path.sep}gallery${path.sep}`) && path.basename(f).startsWith("mapa-");
+// The site of the R package (dist/r) is built by pkgdown after this check
+// (site/r.sh): its pages are not walked and links into it are not resolved.
+const rSite = path.join(dist, "r");
 const files = [];
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
+    if (p === rSite) continue;
     if (e.isDirectory()) walk(p);
     else files.push(p);
   }
@@ -53,6 +57,7 @@ function check(from, ref, what) {
   if (/^(mailto:|data:|blob:|javascript:)/i.test(ref)) return;
   const [p, frag] = ref.split("#");
   const target = p === "" ? from : path.resolve(path.dirname(from), decodeURIComponent(p.split("?")[0]));
+  if (target === rSite || target.startsWith(rSite + path.sep)) return;
   checked++;
   if (!target.startsWith(dist) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
     errors.push(`${path.relative(dist, from)}: broken ${what} ${ref}`);

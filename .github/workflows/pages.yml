@@ -2,7 +2,8 @@ name: pages
 
 # Builds the documentation site (site/build.sh: the figures are drawn by the
 # command line and by the WebAssembly package, and checked against each
-# other) and publishes site/dist to GitHub Pages on every push to main.
+# other; site/r.sh: the pkgdown site of the R package, in site/dist/r) and
+# publishes site/dist to GitHub Pages on every push to main.
 # Pages must have "GitHub Actions" as its source (Settings → Pages).
 
 on:
@@ -14,6 +15,7 @@ on:
       - "Cargo.toml"
       - "Cargo.lock"
       - "tools/maplibre.py"
+      - "r/milkflow/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -44,6 +46,17 @@ jobs:
       - name: Build the site
         # Without TeX the TikZ figures are the PNGs kept in site/src/tikz.
         run: SKIP_TEX=1 site/build.sh
+      # The site of the R package (pkgdown), into site/dist/r.
+      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          working-directory: r/milkflow
+          extra-packages: any::pkgdown
+      - name: Build the site of the R package
+        run: site/r.sh
       - name: Disable Jekyll
         run: touch site/dist/.nojekyll
       - uses: actions/configure-pages@v5

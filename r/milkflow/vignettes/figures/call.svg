@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="817.95" height="271.95" viewBox="0 0 817.95 271.95" font-family="sans-serif" font-size="14.666667" fill="none">
+<g id="s0">
+<rect x="13.65" y="13.125" width="789.6" height="92.4" rx="6.72" fill="#ececec" stroke="#d9dadf" stroke-width="1.2"/>
+</g>
+<g id="s1">
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#5a6580" x="28.364909" y="31.497742" text-anchor="start">R</text>
+</g>
+<g id="s2">
+<rect x="13.65" y="164.325" width="789.6" height="92.4" rx="6.72" fill="#ececec" stroke="#d9dadf" stroke-width="1.2"/>
+</g>
+<g id="s3">
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#5a6580" x="28.364909" y="182.697743" text-anchor="start">RUST CORE</text>
+</g>
+<g id="s4">
+<rect x="38.85" y="42.945" width="134.4" height="46.2" rx="5.04" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4.9,3.5"/>
+</g>
+<g id="s5">
+<text font-size="9.625pt" stroke-width="0.266667" fill="#5a6580" x="106.05" y="65.788333" text-anchor="middle">nodes, flows</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#5a6580" x="106.05" y="78.621667" text-anchor="middle">data frames or sf</text>
+</g>
+<g id="s6">
+<rect x="223.65" y="42.945" width="151.2" height="46.2" rx="5.04" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.2"/>
+</g>
+<g id="s7">
+<text font-size="9.625pt" stroke-width="0.266667" fill="#2d3142" x="299.25" y="65.788333" text-anchor="middle">flowmap()</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="299.25" y="78.621667" text-anchor="middle">checks · writes JSON</text>
+</g>
+<g id="s8">
+<rect x="442.05" y="42.945" width="151.2" height="46.2" rx="5.04" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.2"/>
+</g>
+<g id="s9">
+<text font-size="9.625pt" stroke-width="0.266667" fill="#2d3142" x="517.65" y="65.788333" text-anchor="middle">new_milkflow()</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="517.65" y="78.621667" text-anchor="middle">reads JSON</text>
+</g>
+<g id="s10">
+<rect x="635.25" y="42.945" width="151.2" height="46.2" rx="5.04" fill="#f1e7e4" stroke="#bf4520" stroke-width="1.866667"/>
+</g>
+<g id="s11">
+<text font-size="9.625pt" stroke-width="0.266667" fill="#2d3142" x="710.85" y="65.788333" text-anchor="middle">milkflow object</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="710.85" y="78.621667" text-anchor="middle">spec · svg · json …</text>
+</g>
+<g id="s12">
+<rect x="332.85" y="194.145" width="151.2" height="46.2" rx="5.04" fill="#ececec" stroke="#4f5d75" stroke-width="1.2"/>
+</g>
+<g id="s13">
+<text font-size="9.625pt" stroke-width="0.266667" fill="#2d3142" x="408.45" y="216.988333" text-anchor="middle">run_json</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="408.45" y="229.821667" text-anchor="middle">the whole pipeline</text>
+</g>
+<g id="s14">
+<line x1="173.25" y1="66.045" x2="221.833747" y2="66.045" stroke="#4f5d75" stroke-width="1.2"/>
+<polygon stroke-width="0" points="215.25,63.105 223.65,66.045 215.25,68.985" fill="#4f5d75"/>
+</g>
+<g id="s15">
+<polyline points="299.25,89.145 299.25,217.245 299.25,217.245 331.033747,217.245" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<polygon stroke-width="0" points="324.45,214.305 332.85,217.245 324.45,220.185" fill="#4f5d75"/>
+</g>
+<g id="s16">
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#5a6580" x="292.383333" y="137.8895" text-anchor="end">input, options</text>
+</g>
+<g id="s17">
+<polyline points="484.05,217.245 517.65,217.245 517.65,217.245 517.65,90.961253" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<polygon stroke-width="0" points="514.71,97.545 517.65,89.145 520.59,97.545" fill="#4f5d75"/>
+</g>
+<g id="s18">
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#5a6580" x="524.516667" y="137.8895" text-anchor="start">one JSON object</text>
+</g>
+<g id="s19">
+<line x1="593.25" y1="66.045" x2="632.424718" y2="66.045" stroke="#bf4520" stroke-width="1.866667"/>
+<polygon stroke-width="0" points="626.85,63.105 635.25,66.045 626.85,68.985" fill="#bf4520"/>
+</g>
+</svg>

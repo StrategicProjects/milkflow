@@ -49,10 +49,10 @@ export default function home(c) {
       label: "R",
       html: c.code('install.packages("milkflow_0.1.0.tar.gz", repos = NULL, type = "source")') +
         `<p class="small">${t(
-          "Por enquanto, da fonte: exige Rust (rustc e cargo) 1.85 ou mais novo. CRAN ou r-universe estão previstos.",
-          "For now, from source: needs Rust (rustc and cargo) 1.85 or later. CRAN or r-universe are planned.",
-          "Por ahora, desde el código fuente: requiere Rust (rustc y cargo) 1.85 o posterior. Están previstos CRAN o r-universe.",
-          "Pour l’instant, depuis les sources : il faut Rust (rustc et cargo) 1.85 ou plus récent. CRAN ou r-universe sont prévus.",
+          "Por enquanto, da fonte: exige Rust (rustc e cargo) 1.85 ou mais novo. CRAN ou r-universe estão previstos. Ajuda e vinheta: <a href='../r/index.html'>site do pacote R</a>.",
+          "For now, from source: needs Rust (rustc and cargo) 1.85 or later. CRAN or r-universe are planned. Help pages and vignette: <a href='../r/index.html'>the R package site</a>.",
+          "Por ahora, desde el código fuente: requiere Rust (rustc y cargo) 1.85 o posterior. Están previstos CRAN o r-universe. Ayuda y viñeta: <a href='../r/index.html'>sitio del paquete R</a>.",
+          "Pour l’instant, depuis les sources : il faut Rust (rustc et cargo) 1.85 ou plus récent. CRAN ou r-universe sont prévus. Aide et vignette : <a href='../r/index.html'>site du paquet R</a>.",
         )}</p>`,
     },
     {

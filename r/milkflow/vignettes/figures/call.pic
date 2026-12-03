@@ -1,0 +1,15 @@
+# What one call to flowmap() does: R writes JSON, the core computes, R reads JSON.
+margin = 0.15
+define lane { box wid 9.4 ht 1.1 at $1 outlined rule shaded paper2 rad 0.08; $2 mono small shaded soft ljust at last box.nw + (0.12, -0.16) }
+lane((4.5, 0), "R"); lane((4.5, -1.8), "RUST CORE")
+In:  ext("nodes, flows" "data frames or sf" mono small, wid 1.6 at (0.9, -0.08))
+Fm:  node("flowmap()" "checks · writes JSON" mono small, wid 1.8 at In + (2.3, 0))
+New: node("new_milkflow()" "reads JSON" mono small, wid 1.8 at Fm + (2.6, 0))
+Obj: focal("milkflow object" "spec · svg · json …" mono small, wid 1.8 at New + (2.3, 0))
+Run: store("run_json" "the whole pipeline" mono small, wid 1.8 at (4.5, -1.88))
+flow(In.e, Fm.w)
+flow(Fm.s, (Fm, Run.w) then to Run.w)
+alabelw("input, options", (Fm.x, -0.9))
+flow(Run.e, (New, Run.e) then to New.s)
+alabele("one JSON object", (New.x, -0.9))
+flowhot(New.e, Obj.w)

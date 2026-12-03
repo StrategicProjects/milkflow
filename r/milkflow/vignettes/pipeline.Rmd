@@ -1,0 +1,197 @@
+---
+title: "How a flow map is made"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{How a flow map is made}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+`flowmap()` looks like one step, but the figure is the end of a short
+pipeline. Each step answers one question and is steered by one or two
+arguments. Knowing the steps tells you which argument to change when the
+map is not the one you wanted.
+
+![The eight steps of the pipeline: problem, design pairs, skeleton, routes, spec, lines, schematic, drawings.](figures/pipeline.svg){width=100%}\ 
+
+```{r}
+library(milkflow)
+m <- flowmap(demo_nodes, demo_flows, boundary = demo_boundary)
+```
+
+The example data are the package's 24 invented towns and their commuting
+flows. Every number below is read from `m$spec$meta`, the record that each
+run keeps of itself.
+
+## 1 · The problem: places and pairs
+
+The input is a table of nodes and a table of flows. The first step turns
+them into *places* and *pairs*: duplicate rows of a pair are summed, a flow
+from a node to itself is set aside as internal volume, and, on request,
+nodes are merged into larger places.
+
+```{r}
+m$spec$meta$metrics[c("input_nodes", "places")]
+m$spec$meta$accounting[c("total", "internal", "pairs")]
+```
+
+Two arguments change what a place is. `group` merges the nodes that share
+a value in a column of your own; `aggregate` merges neighbouring places
+automatically until a given number remains. What happens inside a merged
+place becomes internal volume: it is still counted, it is no longer drawn.
+
+```{r}
+a <- flowmap(demo_nodes, demo_flows, boundary = demo_boundary, aggregate = 8,
+             style = list(title = "Eight places", lang = "en"))
+a$spec$meta$metrics[c("input_nodes", "places")]
+print(a)
+```
+
+```{r}
+a
+```
+
+## 2 · The pairs that design the corridors
+
+With *n* places there can be *n*² pairs, most of them small. A subset, the
+*design pairs*, decides where the corridors go. By default each place
+keeps its `k = 3` largest pairs out and in; `filter` chooses another rule
+(dominant flows, a disparity backbone, the largest pairs, a share of the
+volume, a threshold).
+
+```{r}
+m$spec$meta$params[c("k", "represent")]
+```
+
+The other pairs are not thrown away. With `represent = "all"` (the
+default) they are routed on the corridors the design pairs produced; with
+`represent = "design"` they are left out and counted as filtered.
+
+```{r}
+d <- flowmap(demo_nodes, demo_flows, filter = "dominant", represent = "design")
+unlist(d$spec$meta$accounting[c("routed", "internal", "filtered")])
+```
+
+## 3 · The skeleton
+
+The corridors are edges of a sparse network over the places, the
+*skeleton*. It starts as the Delaunay triangulation of the places (every
+place linked to its natural neighbours) and is pruned: a segment stays
+when the detours it saves are worth its ink. `mu` sets that trade: larger
+values keep more segments.
+
+```{r}
+segments <- function(mu) {
+  flowmap(demo_nodes, demo_flows, mu = mu)$spec$meta$metrics$segments
+}
+c(`mu = 1` = segments(1), `mu = 4` = segments(4), `mu = 16` = segments(16))
+```
+
+When the corridors are known in advance (roads, rail lines, a river), give
+them as `skeleton` with `skeleton_source = "input"` and this step is
+skipped.
+
+## 4 · Routes
+
+Every represented pair is sent along the skeleton, and the volumes that
+share a segment add up. This is where the map stops being one line per
+pair. The price is the detour: the length of a route over the straight
+distance of its pair.
+
+```{r}
+m$spec$meta$metrics[c("stretch_mean", "stretch_max")]
+```
+
+A mean near 1 says the corridors follow the flows closely; a large maximum
+points at a pair that travels far around, usually one that did not design
+the corridors. `max_stretch` bounds the detour of the design pairs.
+
+## 5 · The spec: widths and accounting
+
+The routed network becomes the drawing specification. Two things are
+decided here. The volume of each segment is put in a **width class**, so
+that a width in the figure can be read against the legend:
+
+```{r}
+m$spec$legend$width_classes
+```
+
+And the **accounting** is closed: every unit of volume in the input is in
+a corridor, internal to a place, filtered out, or without a path.
+
+```{r}
+acc <- m$spec$meta$accounting
+with(acc, total == routed + internal + filtered + unroutable)
+```
+
+This is the part of the output to quote next to a figure: it says how
+much of the data the picture shows.
+
+## 6 · Lines
+
+When the flows have a `category`, each corridor is split into one line per
+category, and the lines are ordered along the corridors so that they cross
+as little as possible, in the manner of a transit map.
+
+```{r}
+m$spec$legend$categories
+m$spec$meta$metrics$line_crossings
+```
+
+`lines = "off"` ignores the categories and draws each corridor as one band.
+
+## 7 · The schematic layout
+
+On request (`schematic = TRUE`), the places are moved so that every
+segment runs at a multiple of 45 degrees, keeping the order of the
+segments around each place. The spec of the schematic drawing is a copy of
+the geographic one with other positions: the volumes, the classes and the
+accounting are the same.
+
+```{r}
+s <- flowmap(demo_nodes, demo_flows, schematic = TRUE, style = list(lang = "en"))
+identical(s$spec$meta$accounting, s$schematic_spec$meta$accounting)
+```
+
+```{r, eval = requireNamespace("htmltools", quietly = TRUE)}
+htmltools::HTML(s$schematic_svg)
+```
+
+When no valid layout is found, the run does not fail: the geographic map
+stands and the reason is in `s$schematic_error`.
+
+## 8 · The drawings
+
+The last step paints the spec. The SVG is always produced; the interactive
+page, the TikZ picture and the GeoJSON come from the same scene, on
+request, so they agree with each other.
+
+```{r}
+full <- flowmap(demo_nodes, demo_flows, html = TRUE, tikz = TRUE, geojson = TRUE)
+vapply(full[c("svg", "html", "tikz", "geojson")], nchar, numeric(1))
+```
+
+`style` belongs to this step alone: a theme, a palette or a title changes
+how the figure looks, never what was computed in steps 1 to 7.
+
+```{r}
+dark <- flowmap(demo_nodes, demo_flows, style = list(theme = "dark"))
+identical(dark$spec$segments, m$spec$segments)
+```
+
+## Which argument for which complaint
+
+| The map… | Step | Try |
+|---|---|---|
+| has too many places | 1 | `group`, `aggregate` |
+| is designed by flows that do not matter | 2 | `k`, `filter` |
+| has too many, or too few, corridors | 3 | `mu` |
+| sends a pair far around | 3, 4 | larger `mu`, `max_stretch` |
+| hides too much of the volume | 2, 5 | `represent = "all"`; read the accounting |
+| has too many colours | 6 | `max_categories`, `lines = "off"` |
+| is hard to read where places crowd | 7 | `schematic = TRUE` |
+| has the wrong look | 8 | `style` |

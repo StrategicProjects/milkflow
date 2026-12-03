@@ -1,0 +1,18 @@
+# One Rust core behind every language: the R package is one of four doors.
+# Render: rpic --prelude theme=<editorial-light.pic> --svg -o architecture.svg architecture.pic
+margin = 0.15
+R:   focal("R package" "milkflow · extendr" mono small, wid 1.7)
+Py:  node("Python" "PyO3 · abi3 wheel" mono small, wid 1.7 at R + (2.2, 0))
+Js:  node("JavaScript" "WebAssembly" mono small, wid 1.7 at Py + (2.2, 0))
+Cli: node("Command line" "milkflow" mono small, wid 1.7 at Js + (2.2, 0))
+# The core: a container with its name in the bottom-left corner, away from the arrows.
+Cont: box wid 6.7 ht 2.55 at R + (2.2, -2.05) outlined rule shaded paper2 rad 0.1
+"RUST CORE · crate milkflow" mono small shaded soft ljust at Cont.sw + (0.14, 0.17)
+Door: store("JSON door" "run_json(input, options)" mono small, wid 6.1 at R + (2.2, -1.5))
+Core: node("Pipeline" "problem · filter · skeleton · route · spec · draw" mono small, wid 6.1 at Door + (0, -1.1))
+flowhot(R.s, (R.x, Door.n.y), "JSON text", 0.3)
+flow(Py.s, (Py.x, Door.n.y))
+flow(Js.s, (Js.x, Door.n.y))
+flow(Door.s, Core.n)
+flow(Cli.s, (Cli, Core.e) then to Core.e)
+alabele("pipeline::run", (Cli.x, Door.y))

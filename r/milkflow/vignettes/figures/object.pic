@@ -1,0 +1,15 @@
+# What a milkflow object holds: the contract, the drawings, and the raw output.
+margin = 0.15
+R: focal("milkflow object", wid 1.7)
+define child { node($1, wid 1.7 at (R.x + $2, R.y - 1.2)) }
+C1: child("spec" "the drawing contract" mono small, -3.0)
+C2: child("svg" "always" mono small, -1.0)
+C3: child("tikz · html · geojson" "on request" mono small, 1.0)
+C4: child("json" "the core's output" mono small, 3.0)
+Bus: line from (C1.x, R.y - 0.6) to (C4.x, R.y - 0.6) outlined muted
+flow(R.s, (R, Bus))
+flow((C1, Bus), C1.n); flow((C2, Bus), C2.n); flow((C3, Bus), C3.n); flow((C4, Bus), C4.n)
+define leaf { node($1, wid 1.7 ht 0.45 at ($2.x, $2.y - 0.95)) }
+L1: leaf("nodes · segments · meta" mono small, C1); flow(C1.s, L1.n)
+L2: leaf("print · plot · write_svg" mono small, C2); flow(C2.s, L2.n)
+L3: leaf("write_tikz · write_html …" mono small, C3); flow(C3.s, L3.n)

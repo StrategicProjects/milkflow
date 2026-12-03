@@ -173,6 +173,12 @@ export function r(c) {
       "The <code>milkflow</code> package (extendr) is a thin layer over the core's JSON door. It depends only on <code>jsonlite</code>; <code>sf</code>, <code>htmltools</code> and <code>knitr</code> are optional. Building from source needs Rust 1.85 or later.", "El paquete <code>milkflow</code> (extendr) es una capa delgada sobre la puerta JSON del núcleo. Solo depende de <code>jsonlite</code>; <code>sf</code>, <code>htmltools</code> y <code>knitr</code> son opcionales. Compilarlo desde la fuente exige Rust 1.85 o posterior.", "Le paquet <code>milkflow</code> (extendr) est une fine couche sur la porte JSON du cœur. Il ne dépend que de <code>jsonlite</code> ; <code>sf</code>, <code>htmltools</code> et <code>knitr</code> sont facultatifs. La compilation depuis les sources exige Rust 1.85 ou plus récent.",
     ),
     `${c.code('install.packages("milkflow_0.1.0.tar.gz", repos = NULL, type = "source")')}
+<p>${t(
+      'O pacote tem um site próprio, com a ajuda de cada função e a vinheta com as figuras: <a href="../r/index.html">milkflow para R</a> (em inglês).',
+      'The package has a site of its own, with the help page of every function and the vignette with its figures: <a href="../r/index.html">milkflow for R</a>.',
+      'El paquete tiene un sitio propio, con la ayuda de cada función y la viñeta con las figuras: <a href="../r/index.html">milkflow para R</a> (en inglés).',
+      'Le paquet a son propre site, avec l’aide de chaque fonction et la vignette avec ses figures : <a href="../r/index.html">milkflow pour R</a> (en anglais).',
+    )}</p>
 <h2>${t("Exemplo", "Example", "Ejemplo", "Exemple")}</h2>
 ${c.code(c.example("minimo.R"))}
 ${c.code(`#> <milkflow> 4 places (from 4 nodes), 3 segments, 2 width classes

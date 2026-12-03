@@ -76,3 +76,8 @@
 * `demo_flows` has a `category` column (trip purpose).
 * The drawing specification (`$spec`, version 0.1) is not yet declared
   stable: its fields may change in later releases.
+* Vignettes: "Flow maps with milkflow" (the tour), "How a flow map is made"
+  (the steps of the pipeline and the argument that steers each) and "How the
+  package is built" (the Rust core, the JSON door and the `milkflow` object),
+  with diagrams. The package has a site:
+  <https://strategicprojects.github.io/milkflow/r/>.

@@ -33,7 +33,7 @@ Config/rextendr/version: 0.5.0
 Config/milkflow/MSRV: 1.85.0
 SystemRequirements: Cargo (Rust's package manager), rustc (>= 1.85.0), xz
 Encoding: UTF-8
-URL: https://strategicprojects.github.io/milkflow/, https://github.com/StrategicProjects/milkflow
+URL: https://strategicprojects.github.io/milkflow/r/, https://strategicprojects.github.io/milkflow/, https://github.com/StrategicProjects/milkflow
 BugReports: https://github.com/StrategicProjects/milkflow/issues
 LazyData: true
 Roxygen: list(markdown = TRUE)

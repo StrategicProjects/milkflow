@@ -14,3 +14,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^tools/vendor\.R$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes/figures/.*\.pic$

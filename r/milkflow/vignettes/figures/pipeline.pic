@@ -1,0 +1,13 @@
+# How a flow map is made: the steps of the core's pipeline, in order.
+margin = 0.15
+P:  node("1 · Problem" "places and pairs" mono small, wid 1.8)
+F:  node("2 · Design pairs" "filter, k" mono small, wid 1.8 at P + (2.4, 0))
+S:  node("3 · Skeleton" "Delaunay, pruned by mu" mono small, wid 1.8 at F + (2.4, 0))
+Rt: node("4 · Routes" "every pair on a path" mono small, wid 1.8 at S + (2.4, 0))
+Sp: focal("5 · Spec" "widths · accounting" mono small, wid 1.8 at Rt + (0, -1.3))
+Ln: node("6 · Lines" "one per category" mono small, wid 1.8 at Sp + (-2.4, 0))
+Sc: node("7 · Schematic" "octilinear, optional" mono small, wid 1.8 at Ln + (-2.4, 0))
+Dr: store("8 · Drawings" "SVG HTML TikZ GeoJSON" mono small, wid 1.8 at Sc + (-2.4, 0))
+flow(P.e, F.w); flow(F.e, S.w); flow(S.e, Rt.w)
+flowhot(Rt.s, Sp.n)
+flow(Sp.w, Ln.e); flowopt(Ln.w, Sc.e); flow(Sc.w, Dr.e)

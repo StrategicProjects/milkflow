@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="817.750807" height="191.574821" viewBox="0 0 817.750807 191.574821" font-family="sans-serif" font-size="14.666667" fill="none">
+<g id="s0">
+<rect x="14.231272" y="13.683916" width="157.63871" height="48.167384" rx="5.254624" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.2"/>
+</g>
+<g id="s1">
+<text font-size="10.034872pt" stroke-width="0.266667" fill="#2d3142" x="93.050627" y="37.500011" text-anchor="middle">1 · Problem</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="93.050627" y="50.87984" text-anchor="middle">places and pairs</text>
+</g>
+<g id="s2">
+<rect x="224.416219" y="13.683916" width="157.63871" height="48.167384" rx="5.254624" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.2"/>
+</g>
+<g id="s3">
+<text font-size="10.034872pt" stroke-width="0.266667" fill="#2d3142" x="303.235574" y="37.500011" text-anchor="middle">2 · Design pairs</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="303.235574" y="50.87984" text-anchor="middle">filter, k</text>
+</g>
+<g id="s4">
+<rect x="434.601165" y="13.683916" width="157.63871" height="48.167384" rx="5.254624" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.2"/>
+</g>
+<g id="s5">
+<text font-size="10.034872pt" stroke-width="0.266667" fill="#2d3142" x="513.42052" y="37.500011" text-anchor="middle">3 · Skeleton</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="513.42052" y="50.87984" text-anchor="middle">Delaunay, pruned by mu</text>
+</g>
+<g id="s6">
+<rect x="644.786111" y="13.683916" width="157.63871" height="48.167384" rx="5.254624" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.2"/>
+</g>
+<g id="s7">
+<text font-size="10.034872pt" stroke-width="0.266667" fill="#2d3142" x="723.605466" y="37.500011" text-anchor="middle">4 · Routes</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="723.605466" y="50.87984" text-anchor="middle">every pair on a path</text>
+</g>
+<g id="s8">
+<rect x="644.786111" y="127.534095" width="157.63871" height="48.167384" rx="5.254624" fill="#f1e7e4" stroke="#bf4520" stroke-width="1.866667"/>
+</g>
+<g id="s9">
+<text font-size="10.034872pt" stroke-width="0.266667" fill="#2d3142" x="723.605466" y="151.35019" text-anchor="middle">5 · Spec</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="723.605466" y="164.730019" text-anchor="middle">widths · accounting</text>
+</g>
+<g id="s10">
+<rect x="434.601165" y="127.534095" width="157.63871" height="48.167384" rx="5.254624" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.2"/>
+</g>
+<g id="s11">
+<text font-size="10.034872pt" stroke-width="0.266667" fill="#2d3142" x="513.42052" y="151.35019" text-anchor="middle">6 · Lines</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="513.42052" y="164.730019" text-anchor="middle">one per category</text>
+</g>
+<g id="s12">
+<rect x="224.416219" y="127.534095" width="157.63871" height="48.167384" rx="5.254624" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.2"/>
+</g>
+<g id="s13">
+<text font-size="10.034872pt" stroke-width="0.266667" fill="#2d3142" x="303.235574" y="151.35019" text-anchor="middle">7 · Schematic</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="303.235574" y="164.730019" text-anchor="middle">octilinear, optional</text>
+</g>
+<g id="s14">
+<rect x="14.231272" y="127.534095" width="157.63871" height="48.167384" rx="5.254624" fill="#ececec" stroke="#4f5d75" stroke-width="1.2"/>
+</g>
+<g id="s15">
+<text font-size="10.034872pt" stroke-width="0.266667" fill="#2d3142" x="93.050627" y="151.35019" text-anchor="middle">8 · Drawings</text>
+<text font-size="7.7pt" font-family="monospace" stroke-width="0.266667" fill="#2d3142" x="93.050627" y="164.730019" text-anchor="middle">SVG HTML TikZ GeoJSON</text>
+</g>
+<g id="s16">
+<line x1="171.869982" y1="37.767608" x2="222.599966" y2="37.767608" stroke="#4f5d75" stroke-width="1.2"/>
+<polygon stroke-width="0" points="215.658513,34.70241 224.416219,37.767608 215.658513,40.832805" fill="#4f5d75"/>
+</g>
+<g id="s17">
+<line x1="382.054929" y1="37.767608" x2="432.784912" y2="37.767608" stroke="#4f5d75" stroke-width="1.2"/>
+<polygon stroke-width="0" points="425.843459,34.70241 434.601165,37.767608 425.843459,40.832805" fill="#4f5d75"/>
+</g>
+<g id="s18">
+<line x1="592.239875" y1="37.767608" x2="642.969858" y2="37.767608" stroke="#4f5d75" stroke-width="1.2"/>
+<polygon stroke-width="0" points="636.028405,34.70241 644.786111,37.767608 636.028405,40.832805" fill="#4f5d75"/>
+</g>
+<g id="s19">
+<line x1="723.605466" y1="61.851299" x2="723.605466" y2="124.708812" stroke="#bf4520" stroke-width="1.866667"/>
+<polygon stroke-width="0" points="726.670664,118.776389 723.605466,127.534095 720.540269,118.776389" fill="#bf4520"/>
+</g>
+<g id="s20">
+<line x1="644.786111" y1="151.617787" x2="594.056128" y2="151.617787" stroke="#4f5d75" stroke-width="1.2"/>
+<polygon stroke-width="0" points="600.997581,154.682984 592.239875,151.617787 600.997581,148.55259" fill="#4f5d75"/>
+</g>
+<g id="s21">
+<line x1="434.601165" y1="151.617787" x2="383.871182" y2="151.617787" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5.108662,3.649044"/>
+<polygon stroke-width="0" points="390.812635,154.682984 382.054929,151.617787 390.812635,148.55259" fill="#4f5d75"/>
+</g>
+<g id="s22">
+<line x1="224.416219" y1="151.617787" x2="173.686235" y2="151.617787" stroke="#4f5d75" stroke-width="1.2"/>
+<polygon stroke-width="0" points="180.627688,154.682984 171.869982,151.617787 180.627688,148.55259" fill="#4f5d75"/>
+</g>
+</svg>
