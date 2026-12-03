@@ -6,6 +6,7 @@ type: software
 authors:
   - family-names: Leite
     given-names: André
+    orcid: "https://orcid.org/0000-0002-4718-9766"
 version: 0.1.0
 date-released: "2026-12-03"
 doi: 10.5281/zenodo.24779953
