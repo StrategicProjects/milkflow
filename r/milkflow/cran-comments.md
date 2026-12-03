@@ -1,5 +1,3 @@
-## Draft: not submitted
-
 ## Submission
 
 This is a new submission.
@@ -26,8 +24,8 @@ The package bundles Rust code. Following "Using Rust in CRAN packages":
 * GitHub Actions, R 4.6.2, rustc 1.100.1, `R CMD check --as-cran` on the
   source tarball: Ubuntu (x86_64-pc-linux-gnu), macOS (aarch64) and Windows
   (x86_64-w64-mingw32, Rtools45): Status OK on the three
-* win-builder, R-release (R 4.6.2, x86_64-w64-mingw32): 1 note (below)
-* FIXME: win-builder, R-devel
+* win-builder (x86_64-w64-mingw32, rustc 1.92.0): R-devel (2026-11-17
+  r90926) and R-release (R 4.6.2): 1 note on each (below)
 
 ## R CMD check results
 
