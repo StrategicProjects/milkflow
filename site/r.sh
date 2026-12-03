@@ -39,4 +39,6 @@ test -s "$dest/index.html" && test -s "$dest/articles/milkflow.html"
 grep -q "<svg" "$dest/articles/milkflow.html"
 # The diagrams of the other vignettes (vignettes/figures, drawn with rpic).
 for f in architecture call object pipeline; do test -s "$dest/articles/figures/$f.svg"; done
+# The web-only article with the MapLibre map (needs the packages sf and mapgl).
+grep -q "maplibregl" "$dest/articles/maplibre.html"
 echo "site/dist/r: $(find "$dest" -type f | wc -l | tr -d ' ') files, $(du -sh "$dest" | cut -f1)"

@@ -28,14 +28,13 @@ The package bundles Rust code. Following "Using Rust in CRAN packages":
 
 ## R CMD check results
 
-0 errors | 0 warnings | 2 notes (local run, 2026-12-02, after the update to
-the current core: group levels, junctions, the TikZ picture drawn from the
-scene of the SVG)
+0 errors | 0 warnings | 2 notes (local run, 2026-12-03, `R CMD check
+--as-cran` on the tarball of `R CMD build`)
 
-* New submission (maintainer field still a placeholder in the draft).
+* New submission.
 * HTML Tidy not recent enough on the local machine (not a package issue).
 
-Tarball 1.4 MB; installation about 30 s (one core crate, 21 vendored
+Tarball 1.8 MB; installation about 30 s (one core crate, 21 vendored
 crates, release profile with LTO).
 
 ## Reverse dependencies

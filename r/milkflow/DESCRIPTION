@@ -11,11 +11,15 @@ Description: Draws origin-destination flows (commuting, migration, trade)
     through a few shared corridors, and drawn with classed line widths, in
     the style of a transit map, optionally on an octilinear schematic
     layout. Flows with categories become parallel lines along the
-    corridors, ordered to cross little. Reports how much of the volume is
-    drawn, internal or left out. The computation is done by the bundled
-    'Rust' library of the package, so that the same input gives the same
-    figure, byte for byte, in every language that binds it. Output is 'SVG',
-    'TikZ' and a 'JSON' drawing specification.
+    corridors, ordered to cross little. The pairs that design the corridors
+    can be chosen by the dominant flows of Nystuen and Dacey (1961)
+    <doi:10.1007/BF01969070> or by the disparity backbone of Serrano, Boguna
+    and Vespignani (2009) <doi:10.1073/pnas.0808904106>, among other
+    filters. Reports how much of the volume is drawn, internal or left out.
+    The computation is done by the bundled 'Rust' library of the package, so
+    that the same input gives the same figure, byte for byte, in every
+    language that binds it. Output is 'SVG', 'TikZ', 'GeoJSON', an
+    interactive 'HTML' page and a 'JSON' drawing specification.
 License: MIT + file LICENSE | Apache License (== 2.0)
 Depends:
     R (>= 4.2)
@@ -28,6 +32,7 @@ Suggests:
     sf,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
+Config/Needs/website: mapgl
 Config/testthat/edition: 3
 Config/rextendr/version: 0.5.0
 Config/milkflow/MSRV: 1.85.0

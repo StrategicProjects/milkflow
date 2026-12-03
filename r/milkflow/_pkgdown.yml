@@ -28,6 +28,10 @@ articles:
     contents:
       - pipeline
       - architecture
+  - title: On a map
+    navbar: ~
+    contents:
+      - articles/maplibre
 
 reference:
   - title: Draw a flow map

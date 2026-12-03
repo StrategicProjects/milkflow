@@ -1,4 +1,4 @@
-# milkflow
+# milkflow <img src="man/figures/logo.svg" align="right" height="139" alt="The milkflow hex logo: three coloured lines sharing a corridor" />
 
 Simplified flow maps in the style of transit maps, for R.
 

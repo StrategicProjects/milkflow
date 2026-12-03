@@ -55,6 +55,7 @@ jobs:
         with:
           working-directory: r/milkflow
           extra-packages: any::pkgdown
+          needs: website
       - name: Build the site of the R package
         run: site/r.sh
       - name: Disable Jekyll

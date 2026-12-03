@@ -6,11 +6,21 @@
 \alias{milkflow-package}
 \title{milkflow: Simplified Flow Maps in the Style of Transit Maps}
 \description{
-Draws origin-destination flows (commuting, migration, trade) as maps that stay readable: the flows are aggregated, filtered and routed through a few shared corridors, and drawn with classed line widths, in the style of a transit map, optionally on an octilinear schematic layout. Flows with categories become parallel lines along the corridors, ordered to cross little. Reports how much of the volume is drawn, internal or left out. The computation is done by the bundled 'Rust' library of the package, so that the same input gives the same figure, byte for byte, in every language that binds it. Output is 'SVG', 'TikZ' and a 'JSON' drawing specification.
+Draws origin-destination flows (commuting, migration, trade) as maps that stay readable: the flows are aggregated, filtered and routed through a few shared corridors, and drawn with classed line widths, in the style of a transit map, optionally on an octilinear schematic layout. Flows with categories become parallel lines along the corridors, ordered to cross little. The pairs that design the corridors can be chosen by the dominant flows of Nystuen and Dacey (1961) \doi{10.1007/BF01969070} or by the disparity backbone of Serrano, Boguna and Vespignani (2009) \doi{10.1073/pnas.0808904106}, among other filters. Reports how much of the volume is drawn, internal or left out. The computation is done by the bundled 'Rust' library of the package, so that the same input gives the same figure, byte for byte, in every language that binds it. Output is 'SVG', 'TikZ', 'GeoJSON', an interactive 'HTML' page and a 'JSON' drawing specification.
 }
 \details{
 The main function is \code{\link[=flowmap]{flowmap()}}; \code{\link[=flowmap_json]{flowmap_json()}} is the low-level door
 to the Rust library. See \code{vignette("milkflow")}.
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://strategicprojects.github.io/milkflow/r/}
+  \item \url{https://strategicprojects.github.io/milkflow/}
+  \item \url{https://github.com/StrategicProjects/milkflow}
+  \item Report bugs at \url{https://github.com/StrategicProjects/milkflow/issues}
+}
+
 }
 \author{
 \strong{Maintainer}: André Leite \email{leite@castlab.org} [copyright holder]
