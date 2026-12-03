@@ -1,7 +1,7 @@
 # Publicar os pacotes `milkflow` (npm e PyPI) e o núcleo (crates.io)
 
-Nada foi publicado. Este documento diz o que falta preencher, como construir e conferir cada
-pacote localmente e como publicar — à mão ou pelo workflow `.github/workflows/release.yml`, que só
+A 0.1.0 foi publicada em 2026-12-02 (crates.io, PyPI, npm; Release do GitHub em 2026-12-03). Este
+documento diz como construir e conferir cada pacote localmente e como publicar — à mão ou pelo workflow `.github/workflows/release.yml`, que só
 roda quando uma tag `v*` é enviada ao GitHub. Publicar é decisão do André.
 
 | Pacote | Registro | Nome | Fonte | Como é construído |

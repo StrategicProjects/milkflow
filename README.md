@@ -99,7 +99,7 @@ they ignore who exchanges flow with whom.
 font embedded, no system dependency), with the labels laid out again for the
 Go font's widths. `tools/pdf.sh` remains the LaTeX route (`--tikz standalone`).
 
-A Homebrew formula is in `packaging/homebrew/`.
+With Homebrew: `brew install strategicprojects/tap/milkflow` (the formula is in `packaging/homebrew/`).
 
 ## Library
 
