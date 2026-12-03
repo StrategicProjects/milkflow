@@ -98,8 +98,9 @@ head(m$spec$lines[, c("segment", "position", "label", "flow_ab", "flow_ba")])
 
 `m$spec$lines` is a long data frame, one row per line of a segment;
 `position` 1 is the leftmost line for a traveller going from end `a` to end
-`b` of the segment, and the list columns `next_a` and `next_b` give the
-segments the line continues into.
+`b` of the segment, the list columns `next_a` and `next_b` give the
+segments the line continues into, and `ends_a`, `ends_b` the volume it
+stops at each end (a line may do both at a place).
 
 The figure draws the lines: one colour per category, joined from one
 segment to the next at the nodes, and a legend of the categories. By

@@ -25,8 +25,9 @@ Preenchidos: autor (`André Leite <leite@castlab.org>`), repositório
 `package.json`; `readme`, `keywords` e `categories` nos dois crates publicáveis. Os nomes
 `milkflow` (crates.io, PyPI, npm) e `milkflow-cli` (crates.io) estavam livres nesta data.
 
-Ainda a decidir: linha de copyright no `LICENSE-MIT` (o texto não tem `Copyright (c) …`) e a nota
-"experimental" dos READMEs dos pacotes, que viram a página no npm e no PyPI.
+O `LICENSE-MIT` leva `Copyright (c) 2026 André Leite` (nas três cópias: raiz, `crates/milk-py`,
+`crates/milk-wasm/js`). Ainda a decidir: a nota "experimental" dos READMEs dos pacotes, que viram
+a página no npm e no PyPI.
 
 Para a primeira publicação:
 

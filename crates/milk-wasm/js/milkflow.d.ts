@@ -120,6 +120,12 @@ export interface Style {
   fade?: number;
   /** The symbol of a place: circle, or rounded square of the same area. Default "circle". */
   place_shape?: "circle" | "square";
+  /**
+   * With `frame_on_boundary`: how a segment cut at the edge of the map ends
+   * past the boundary. "fade": each line fades into the paper; "dashed": each
+   * line goes on dashed; "arrow": an arrowhead (the former look). Default "fade".
+   */
+  exits?: "arrow" | "dashed" | "fade";
   /** Width of one rail, px, positive. Default 1.6. */
   rail_width?: number;
   /** Gap between rails, px, at least 0. Default 1.5. */
@@ -192,12 +198,39 @@ export interface SchematicOptions {
   orthogonal?: boolean;
 }
 
+/**
+ * The option `aggregate` (`aggregate::Aggregate`): `to` places besides the
+ * isolated ones (at least 1, and at least the number of ids in `keep`);
+ * the nodes of `keep` are never absorbed (they may absorb others).
+ */
+export interface Aggregate {
+  to: number;
+  keep?: string[];
+  /**
+   * The step (`aggregate::Method`): `"ward"` (default), the neighbouring
+   * pair of least `m_a·m_b/(m_a+m_b)·d²` between centroids; `"gravity"`,
+   * the lightest group joins the neighbour of largest `mass / distance²`.
+   * Always recorded in `meta.params.aggregate`.
+   */
+  method?: AggregateMethod;
+}
+
+export type AggregateMethod = "ward" | "gravity";
+
 export interface Options {
   /**
    * Aggregate the nodes by their `group` (`true`), or by their group at a
    * level of their `groups` (the level's name). Default `false`.
    */
   group?: boolean | string;
+  /**
+   * Automatic spatial aggregation: merge the places along near edges
+   * (Gabriel edges of the triangulation no longer than 4 times their
+   * median), by `method`, until `to` remain; places without a near neighbour stay alone
+   * and do not count (a warning says so). Each group is drawn at and named
+   * after its heaviest place. Not with `group`. Default none (`null`).
+   */
+  aggregate?: Aggregate | null;
   /** Pairs per place that design the skeleton (0: all). Default 3. Only with the `top_k` filter. */
   k?: number;
   /** The filter of the design pairs. Default `{kind: "top_k"}` with `k`. */
@@ -223,6 +256,16 @@ export interface Options {
    * source. Default `false`.
    */
   tikz?: boolean;
+  /**
+   * Also write the figures as GeoJSON (`FlowMap.geojson`,
+   * `FlowMap.schematicGeojson`): each paint operation of the figure, in
+   * paint order (`properties.order`), with its style and what it carries;
+   * `places[].uses` tells which segments and categories the flows of each
+   * place use. Coordinates are the input's (`crs_name`), not longitude and
+   * latitude unless the input is: reproject before using it as RFC 7946.
+   * Default `false`.
+   */
+  geojson?: boolean;
   /**
    * "auto": one line per category when the flows have a `category` (the
    * lines mode); "off": categories ignored. Default "auto".
@@ -328,6 +371,8 @@ export interface Params {
   group: boolean | string;
   /** Absent when the options gave a `filter`. */
   k?: number;
+  /** The option `aggregate`, `keep` sorted; only when it merged places. */
+  aggregate?: Aggregate;
   /** The filter, with its resolved `k` for `top_k`; only when the options gave one. */
   filter?: Filter;
   mu: number;
@@ -351,6 +396,17 @@ export interface Meta {
   accounting: Accounting;
   metrics: Metrics;
   warnings: string[];
+  /** Only when the option `aggregate` merged places. */
+  aggregation?: Aggregation;
+}
+
+/** `model::Aggregation`: the provenance of an automatic aggregation. */
+export interface Aggregation {
+  /**
+   * For every place that stands for more than one input node, by place id
+   * (the id of its representative): the ids of those nodes, sorted.
+   */
+  members: Record<string, string[]>;
 }
 
 /** `model::SpecNode`. */
@@ -407,6 +463,13 @@ export interface SpecLine {
    */
   next_a?: number[];
   next_b?: number[];
+  /**
+   * The volume of this line (both directions) whose pairs start or end at
+   * node `a` / node `b`: the line stops there for that much, whether or not
+   * it also continues. Absent where everything goes through.
+   */
+  ends_a?: number;
+  ends_b?: number;
 }
 
 /** `model::LegendCategory`. */
@@ -460,6 +523,17 @@ export interface FlowMap {
   tikz: string | null;
   /** The schematic figure as a `tikzpicture`; `null` unless `options.tikz` and a layout. */
   schematicTikz: string | null;
+  /**
+   * The corridor figure as a GeoJSON `FeatureCollection` (JSON text), in the
+   * input's coordinates (not longitude and latitude unless the input is);
+   * `null` unless `options.geojson`.
+   */
+  geojson: string | null;
+  /**
+   * The schematic figure as a GeoJSON `FeatureCollection` (JSON text), in the
+   * layout's coordinates; `null` unless `options.geojson` and a layout.
+   */
+  schematicGeojson: string | null;
   /** The self-contained interactive page (HTML); `null` unless `options.html`. */
   html: string | null;
 }
@@ -484,7 +558,8 @@ export function flowmap(input: Input, options?: Options): FlowMap;
 /**
  * The raw entry point: input and options as JSON text; returns
  * `{spec, svg, schematic_spec, schematic_svg, schematic_error}` as JSON text
- * (plus `tikz` and `schematic_tikz` only with `options.tikz`, and `html`
+ * (plus `tikz` and `schematic_tikz` only with `options.tikz`, `geojson` and
+ * `schematic_geojson` only with `options.geojson`, and `html`
  * only with `options.html`), byte for
  * byte what the native library returns.
  */

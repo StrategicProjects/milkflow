@@ -6,7 +6,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { flowmap, flowmapJson, init, version } from "milkflow";
@@ -34,7 +34,7 @@ test("init resolves in Node and version is the package's", async () => {
 
 test("happy path: a spec and an SVG", () => {
   const r = flowmap(TRIANGLE);
-  assert.deepEqual(Object.keys(r).sort(), ["html", "schematicError", "schematicSpec", "schematicSvg", "schematicTikz", "spec", "svg", "tikz"]);
+  assert.deepEqual(Object.keys(r).sort(), ["geojson", "html", "schematicError", "schematicGeojson", "schematicSpec", "schematicSvg", "schematicTikz", "spec", "svg", "tikz"]);
   assert.match(r.svg, /^(<\?xml[^>]*>\s*)?<svg/);
   assert.ok(r.svg.trimEnd().endsWith("</svg>"));
   assert.equal(r.spec.meta.accounting.total, 120 + 80 + 15 + 40 + 7.5 + 9);
@@ -60,6 +60,25 @@ test("options change the result and are recorded", () => {
   assert.equal(flowmap(TRIANGLE, undefined).svg, flowmap(TRIANGLE, {}).svg);
   assert.equal(flowmap(TRIANGLE, null).svg, flowmap(TRIANGLE).svg);
   assert.equal(flowmap(TRIANGLE, { max_stretch: undefined }).svg, flowmap(TRIANGLE).svg);
+});
+
+test("automatic aggregation: fewer places, the volume kept, nothing new when nothing merges", () => {
+  const plain = flowmap(TRIANGLE);
+  const r = flowmap(TRIANGLE, { aggregate: { to: 2, keep: ["a"] } });
+  assert.equal(r.spec.nodes.length, 2);
+  assert.ok(r.spec.nodes.some((n) => n.id === "a"));
+  assert.equal(r.spec.meta.accounting.total, plain.spec.meta.accounting.total);
+  assert.deepEqual(r.spec.meta.params.aggregate, { to: 2, keep: ["a"], method: "ward" });
+  const g = flowmap(TRIANGLE, { aggregate: { to: 2, method: "gravity" } });
+  assert.equal(g.spec.meta.params.aggregate.method, "gravity");
+  const members = Object.values(r.spec.meta.aggregation.members).flat().sort();
+  assert.ok(members.length >= 2 && members.every((id) => TRIANGLE.nodes.some((n) => n.id === id)));
+  // `to` at least the number of places: the bytes of the run without it.
+  assert.equal(flowmapJson(JSON.stringify(TRIANGLE), JSON.stringify({ aggregate: { to: 4 } })), flowmapJson(JSON.stringify(TRIANGLE), "{}"));
+  assert.throws(() => flowmap(TRIANGLE, { aggregate: { to: 2 }, group: true }), /cannot be combined/);
+  assert.throws(() => flowmap(TRIANGLE, { aggregate: { to: 2, keep: ["zz"] } }), /unknown node `zz`/);
+  assert.throws(() => flowmap(TRIANGLE, { aggregate: { to: 0 } }), /at least 1/);
+  assert.throws(() => flowmap(TRIANGLE, { aggregate: { to: 2, method: "nearest" } }), /nearest/);
 });
 
 test("schematic layout", () => {
@@ -145,6 +164,62 @@ test("reproducibility matrix: the native checksums hold in WASM", () => {
   assert.deepEqual(lines, want);
 });
 
+// The GeoJSON reproducibility cases (crates/milk/tests/geojson/, opt-in):
+// the SHA-256 of `geojson` and `schematic_geojson` of every case, written
+// natively, checked here on the WebAssembly build.
+const geojsonDir = new URL("../../../milk/tests/geojson/", import.meta.url);
+
+test("GeoJSON reproducibility: the native checksums hold in WASM", { skip: !existsSync(geojsonDir) && "no crates/milk/tests/geojson/" }, () => {
+  const readG = (name) => readFileSync(new URL(name, geojsonDir), "utf8");
+  const sha = (text) => createHash("sha256").update(text, "utf8").digest("hex");
+  const names = readdirSync(geojsonDir)
+    .filter((f) => f.endsWith(".input.json"))
+    .map((f) => f.slice(0, -".input.json".length))
+    .sort();
+  assert.ok(names.length > 0, `cases in ${geojsonDir}`);
+  const lines = [];
+  for (const name of names) {
+    const v = JSON.parse(flowmapJson(readG(`${name}.input.json`), readG(`${name}.options.json`)));
+    assert.equal(typeof v.geojson, "string", `${name}: no geojson (options without "geojson": true?)`);
+    lines.push(`${sha(v.geojson)}  ${name}.geojson`);
+    if (typeof v.schematic_geojson === "string") lines.push(`${sha(v.schematic_geojson)}  ${name}.schematic_geojson`);
+  }
+  const want = readG("checksums.sha256").split("\n").map((l) => l.trim()).filter((l) => l.length > 0);
+  assert.deepEqual(lines, want);
+});
+
+test("GeoJSON: absent by default, a FeatureCollection in paint order on request", () => {
+  const plain = flowmap(TRIANGLE);
+  assert.equal(plain.geojson, null);
+  assert.equal(plain.schematicGeojson, null);
+  const raw = JSON.parse(flowmapJson(JSON.stringify(TRIANGLE), "{}"));
+  assert.equal(raw.geojson, undefined);
+  assert.equal(raw.schematic_geojson, undefined);
+  for (const options of [{ geojson: true }, { geojson: true, schematic: true }]) {
+    const r = flowmap(TRIANGLE, options);
+    const native = JSON.parse(flowmapJson(JSON.stringify(TRIANGLE), JSON.stringify(options)));
+    assert.equal(r.geojson, native.geojson);
+    assert.equal(r.schematicGeojson, native.schematic_geojson ?? null);
+    assert.equal(r.schematicGeojson === null, r.schematicSvg === null);
+    for (const text of [r.geojson, r.schematicGeojson]) {
+      if (text === null) continue;
+      const g = JSON.parse(text);
+      assert.equal(g.type, "FeatureCollection");
+      assert.equal(g.milkflow_scene, 1);
+      assert.ok(g.features.length > 0);
+      g.features.forEach((f, i) => {
+        assert.equal(f.type, "Feature");
+        assert.equal(f.properties.order, i);
+      });
+    }
+    // The rest of the result is the same with or without the option.
+    const base = flowmap(TRIANGLE, { ...options, geojson: false });
+    assert.equal(r.svg, base.svg);
+    assert.equal(base.geojson, null);
+  }
+  assert.notEqual(flowmap(TRIANGLE, { schematic: true }).schematicSvg, null);
+});
+
 // ---------------------------------------------------------------------------
 // The hand-written declarations against reality
 // ---------------------------------------------------------------------------
@@ -168,8 +243,8 @@ const decl = interfaces(dts);
 // Where each nested object of a FlowSpec is declared.
 const CHILD = {
   FlowSpec: { meta: "Meta", nodes: "SpecNode", segments: "SpecSegment", legend: "Legend" },
-  Meta: { params: "Params", accounting: "Accounting", metrics: "Metrics" },
-  Params: { schematic: "SchematicParams" },
+  Meta: { params: "Params", accounting: "Accounting", metrics: "Metrics", aggregation: "Aggregation" },
+  Params: { schematic: "SchematicParams", aggregate: "Aggregate" },
   SchematicParams: { weights: "SchematicWeights" },
   Legend: { width_classes: "WidthClass", categories: "LegendCategory" },
   SpecSegment: { lines: "SpecLine" },
@@ -204,7 +279,7 @@ test("FlowSpec declarations match real outputs (every key, both ways)", () => {
     }
   }
   assert.ok(schematic > 0, "no case exercises the schematic spec");
-  for (const iface of ["FlowSpec", "Meta", "Params", "SchematicParams", "SchematicWeights", "Accounting", "Metrics", "SpecNode", "SpecSegment", "Legend", "WidthClass", "SpecLine", "LegendCategory"]) {
+  for (const iface of ["FlowSpec", "Meta", "Params", "SchematicParams", "SchematicWeights", "Accounting", "Metrics", "SpecNode", "SpecSegment", "Legend", "WidthClass", "SpecLine", "LegendCategory", "Aggregation", "Aggregate"]) {
     assert.ok(seen.has(iface), `${iface} was never checked`);
   }
   // The result object.
@@ -226,6 +301,8 @@ test("Options, Style and Input declarations: the core accepts every declared fie
   assert.ok((r.schematicSvg === null) !== (r.schematicError === null));
   assert.ok(r.tikz.includes("\\begin{tikzpicture}"));
   assert.equal(r.schematicTikz === null, r.schematicSvg === null);
+  assert.equal(JSON.parse(r.geojson).type, "FeatureCollection");
+  assert.equal(r.schematicGeojson === null, r.schematicSvg === null);
   assert.deepEqual(r.spec.meta.params.filter, { kind: "top_k", k: 2 });
   assert.ok(r.html.startsWith("<!DOCTYPE html>"));
 });

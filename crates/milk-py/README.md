@@ -68,7 +68,7 @@ r = milkflow.flowmap(zones_df, trips_df, id="code", x="easting", y="northing",
   `additive=True`: the rest of the input.
 
 `Result` has `.spec` (dict), `.svg` (str), `.schematic_spec`,
-`.schematic_svg`, `.schematic_error`, `.save(path, schematic=False)` (`.svg`
+`.schematic_svg`, `.schematic_error`, `.geojson` and `.schematic_geojson` (with `geojson=True`), `.save(path, schematic=False)` (`.svg`
 writes the figure, `.json` the spec) and shows itself in Jupyter.
 
 `milkflow.flowmap_json(input_json, options_json="") -> str` is the raw entry
@@ -82,12 +82,14 @@ Errors of the library (an unknown node id, an invalid option) raise
 | Argument | Default | Meaning |
 |---|---|---|
 | `group` | `False` | Merge the nodes that share a `group`. |
+| `aggregate` | `None` | Merge neighbouring places automatically to `n` (`30`), or `{"to": 30, "keep": ["id", …], "method": "ward"}` with nodes never absorbed and the step: `"ward"` (default, compact groups) or `"gravity"` (the lightest joins its heaviest near neighbour). Places without a near neighbour stay alone and do not count. Each group is drawn at, and named after, its heaviest place; `spec["meta"]["aggregation"]["members"]` lists the ids merged. A spatial heuristic (it ignores who exchanges flow with whom). Not with `group`. |
 | `k` | `3` | Pairs per place that design the corridors (`0`: all pairs). |
 | `mu` | `4.0` | Weight of detours against ink: larger keeps more segments. |
 | `max_stretch` | `None` | Largest detour (path / straight distance) allowed to a design pair. |
 | `skeleton_source` | `"delaunay"` | `"input"` uses the corridors given in `skeleton`. |
 | `represent` | `"all"` | `"design"` draws only the pairs that designed the corridors. |
 | `schematic` | `False` | Also compute the schematic (octilinear) drawing. |
+| `geojson` | `False` | Also `Result.geojson` and `.schematic_geojson` (str): the drawn figure as GeoJSON — each paint operation in paint order, in the input's coordinates (reproject before using it as RFC 7946 lon/lat); `places[].uses` tells which segments/categories each place's flows use. |
 | `style` | `None` | Dict, see below. |
 
 | `style` key | Default | Meaning |
@@ -110,6 +112,7 @@ Errors of the library (an unknown node id, an invalid option) raise
 | `corners` | `"round"` | `"mitre"` (square joins and ends) or `"smooth"` (bends become arcs). |
 | `corner_radius` | `12` | Radius of the smooth bends, px, limited by half the shorter adjacent piece. |
 | `place_shape` | `"circle"` | `"square"`: rounded square of the same area. |
+| `exits` | `"fade"` | With `frame_on_boundary`, how a segment cut at the edge ends past the boundary: `"fade"` (each line fades into the paper), `"dashed"` (each line goes on dashed) or `"arrow"` (an arrowhead). |
 | `rail_width`, `rail_gap`, `max_rails` | `1.6`, `1.5`, `8` | Rails: width and gap in px, most rails per band. |
 | `lines` | `"auto"` | With categories in the flows, draw one line per category (metro-map style); `"off"` draws the corridors. Lines prevail over `directions="split"` and `stroke="rails"`. |
 | `line_width` | `"fixed"` | `"fixed"`: every line as wide as class 1; `"flow"`: the class width shared among the lines by volume. |

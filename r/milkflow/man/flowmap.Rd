@@ -34,7 +34,9 @@ flowmap(
   value = "value",
   category = NULL,
   label = NULL,
-  weight = NULL
+  weight = NULL,
+  geojson = FALSE,
+  aggregate = NULL
 )
 }
 \arguments{
@@ -142,6 +144,19 @@ column \code{"category"} when it exists. See the section "Lines".}
 to a place (default: its id) and the weight of a node when its group's
 position is averaged (default: its volume). \code{NULL} uses the columns
 \code{"label"} and \code{"weight"} when they exist.}
+
+\item{geojson}{Also write the figures as GeoJSON, in \verb{$geojson} and
+\verb{$schematic_geojson}: each paint operation of the figure in paint
+order, in the input's coordinates (reproject before using it as RFC 7946
+longitude and latitude); \verb{places[].uses} tells which segments and
+categories the flows of each place use. See \code{\link[=write_geojson]{write_geojson()}}.}
+
+\item{aggregate}{Optional automatic aggregation (see the
+section "Automatic aggregation"): the number of places, e.g. \code{30}, or a
+list with \code{to}, \code{keep} (ids of nodes never absorbed) and \code{method}
+(\code{"ward"}, the default, or \code{"gravity"}), e.g.
+\code{list(to = 30, keep = "2611606", method = "gravity")}. \code{NULL} (default):
+none. Not with \code{group}.}
 }
 \value{
 An object of class \code{milkflow}: a list with
@@ -157,6 +172,9 @@ SVG, or \code{NULL};}
 asked for, or \code{NULL};}
 \item{\code{tikz}, \code{schematic_tikz}}{the figures as TikZ pictures, with
 \code{tikz = TRUE} (and a schematic layout for the second), or \code{NULL};}
+\item{\code{geojson}, \code{schematic_geojson}}{the figures as GeoJSON text (a
+\code{FeatureCollection} in the input's coordinates), with
+\code{geojson = TRUE} (and a schematic layout for the second), or \code{NULL};}
 \item{\code{html}}{the interactive page, with \code{html = TRUE}, or \code{NULL};}
 \item{\code{json}}{the output of the core, verbatim.}
 }
@@ -170,7 +188,7 @@ signalled as one warning of class \code{milkflow_warning} (see the section
 \description{
 Aggregates, filters and routes origin-destination flows through a few
 shared corridors, in the style of a transit map, and draws the result as
-SVG (and, on request, TikZ and an interactive HTML page). Optionally also
+SVG (and, on request, TikZ, GeoJSON and an interactive HTML page). Optionally also
 computes a schematic (octilinear) layout, and splits each corridor into
 one line per category of the flows.
 }
@@ -234,6 +252,58 @@ figure is the same as with \code{group = "group"}, only the parameters
 recorded differ.
 }
 
+\section{Automatic aggregation}{
+
+Without groups of your own, \code{aggregate = 30} merges neighbouring places
+until 30 remain besides the isolated ones. The mass of a place is the
+volume that starts or ends at it (a flow from a place to itself counts at
+both ends). Neighbours are near: edges of the Delaunay triangulation of
+the places that are Gabriel edges (they do not jump over another place)
+and no longer than 4 times the median of those edges, contracted after
+each merge. Two methods choose each merge:
+
+\itemize{
+\item \code{method = "ward"} (the default) merges the pair of neighbouring groups
+of least \verb{m_a * m_b / (m_a + m_b) * d^2}, \code{m} their masses and \code{d} the
+distance between their mass-weighted centroids: compact groups of
+similar weight, and two heavy places very close to each other (Recife
+and Olinda) merge early.
+\item \code{method = "gravity"}: the group of smallest mass joins the neighbouring
+group of largest \verb{mass / distance^2}, the distance measured between the
+two representatives: heavy neighbouring places stay apart to the end,
+while the light interior becomes a few large groups.
+}
+
+A place without a near neighbour (an island, a capital of another state)
+stays alone and does not count in \code{to}; when no merge is left before \code{to}
+the call stops there. Both are reported in \code{x$spec$meta$warnings}, and the
+classes of width are then fitted to the segments between the other places.
+Each group is drawn at, and named after, its member of largest mass (its
+representative), so the map keeps real names at real places; the
+centroids only serve the choice. Ties are broken by mass and then by id,
+and the result does not depend on the order of the rows.
+
+\code{aggregate = list(to = 30, keep = c("2611606", "2607901"))} protects the
+nodes of \code{keep}: they are never absorbed (they may absorb others, and
+then represent their group), and two of them never merge. \code{to} must be at
+least 1 and at least the number of nodes in \code{keep}. With \code{to} at least
+the number of places nothing is merged and the output is byte for byte
+that of a call without \code{aggregate}; otherwise
+\code{x$spec$meta$params$aggregate} records the option (with its method) and
+\code{x$spec$meta$aggregation$members} lists, for each place that stands for
+several nodes, their ids (the interactive page shows their names). As
+with \code{group}, the flows inside a group become its internal volume, the
+accounting closes and \code{members} counts the nodes. \code{aggregate} and \code{group}
+cannot be combined.
+
+Both methods are spatial: they ignore who exchanges flow with whom.
+\code{ward} may, at an intermediate \code{to}, elect a minor centre as the
+representative of a compact piece of the interior; \code{gravity} keeps large
+neighbours apart and draws a small place into the heavy place near it
+even when its flows go elsewhere. There are no zoom levels: another \code{to}
+is another call.
+}
+
 \section{Warnings}{
 
 The core reports what it changed in the input without refusing it
@@ -283,10 +353,12 @@ in corridors);}
 \code{segment} (the \code{id} of the segment in \code{x$spec$segments}), \code{position}
 (1 is the leftmost line for a traveller going from end \code{a} to end
 \code{b} of the segment), \code{category} and \code{label} (as in the legend),
-\code{flow_ab}, \code{flow_ba} (the volume of the category in each direction)
-and \code{next_a}, \code{next_b}: list columns with the \code{id}s of the segments
+\code{flow_ab}, \code{flow_ba} (the volume of the category in each direction),
+\code{next_a}, \code{next_b}: list columns with the \code{id}s of the segments
 the line continues into at end \code{a} and at end \code{b} (empty where it
-ends).}
+ends), and \code{ends_a}, \code{ends_b}: the volume of the line whose pairs
+start or end at end \code{a} / end \code{b} (0 where everything goes
+through; a line may both continue and stop at a place).}
 }
 Without categories, or with \code{lines = "off"}, both are \code{NULL} and the
 output is the one of a run without categories.
@@ -359,6 +431,10 @@ arcs) or \code{"bevel"} (the bends are cut by a straight piece);}
 fade towards the paper, the largest not at all;}
 \item{\code{place_shape}}{symbol of a place: \code{"circle"} (default) or
 \code{"square"};}
+\item{\code{exits}}{with \code{frame_on_boundary}, how a segment cut at the edge
+of the map ends past the boundary: \code{"fade"} (default, each line
+fades into the paper), \code{"dashed"} (each line goes on dashed) or
+\code{"arrow"} (an arrowhead);}
 \item{\code{class_widths}}{stroke width of each width class, thinnest first
 (default \code{c(1.5, 3, 5.5, 9, 14)}); always sent as an array;}
 \item{\code{radius_min}, \code{radius_max}}{radius of the smallest and of the
@@ -375,7 +451,7 @@ the region fills the canvas even when some places lie far outside it
 (default \code{FALSE}). Nothing is cut silently: the places outside the
 frame are not drawn and the honesty line counts them ("2 places off
 the map"), and a segment towards one of them is cut at the edge of
-the map and ends there with an arrowhead;}
+the map and ends there as \code{exits} says;}
 \item{\code{lines}}{in the lines mode, \code{"auto"} (default) draws one line per
 category, \code{"off"} the corridors as one band (the lines stay in the
 specification);}
@@ -420,6 +496,10 @@ towns$region <- ifelse(towns$district == "Coast", "Shore", "Upland")
 r <- flowmap(towns, demo_flows, group = "region")
 c(district = g$spec$meta$accounting$internal, region = r$spec$meta$accounting$internal)
 
+# Without groups: merge the towns by proximity into 6 places, Enlor kept.
+a <- flowmap(demo_nodes, demo_flows, aggregate = list(to = 6, keep = "T20"))
+a$spec$meta$aggregation$members
+
 # Corridors designed by the dominant flows only, figure in English.
 n <- flowmap(demo_nodes, demo_flows, filter = "dominant", style = list(lang = "en"))
 n$spec$meta$params$filter
@@ -442,6 +522,6 @@ nchar(s$html)
 if (interactive()) plot(m)
 }
 \seealso{
-\code{\link[=write_svg]{write_svg()}}, \code{\link[=write_tikz]{write_tikz()}}, \code{\link[=write_html]{write_html()}}, \code{\link[=flowmap_json]{flowmap_json()}},
+\code{\link[=write_svg]{write_svg()}}, \code{\link[=write_tikz]{write_tikz()}}, \code{\link[=write_geojson]{write_geojson()}}, \code{\link[=write_html]{write_html()}}, \code{\link[=flowmap_json]{flowmap_json()}},
 \link{demo_nodes}.
 }

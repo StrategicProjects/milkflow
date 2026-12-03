@@ -442,3 +442,17 @@ h1 code, h2 code, h3 code { overflow-wrap: anywhere; }
 figure.map { margin: 1.2rem 0 0; }
 figure.map iframe { display: block; width: 100%; height: min(70vh, 34rem); border: 1px solid var(--border); border-radius: 12px; background: #F2F1EE; }
 figure.map figcaption { margin-top: 0.5rem; }
+
+/* ------------------------------------------------------------ home: real examples */
+.hero figure.hero-fig { margin: 40px 0 0; }
+.hero figure.hero-fig figcaption { max-width: none; }
+.showcase { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; margin: 1.2rem 0 1.4rem; }
+.showcase figure { margin: 0; }
+.showcase figure.wide { grid-column: 1 / -1; }
+.showcase figcaption { max-width: none; }
+@media (max-width: 760px) { .showcase { grid-template-columns: minmax(0, 1fr); } }
+
+/* Styles: the whole catalogue of themes and palettes, closed by default. */
+details.catalogue { margin: 1.2rem 0 1.6rem; border: 1px solid var(--border); border-radius: var(--radius); padding: .7rem 1rem; background: var(--card); }
+details.catalogue > summary { cursor: pointer; font-weight: 600; }
+details.catalogue[open] > summary { margin-bottom: .6rem; }

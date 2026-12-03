@@ -3512,6 +3512,7 @@ mod tests {
                 accounting: Accounting::default(),
                 metrics: Metrics::default(),
                 warnings: vec![],
+                aggregation: None,
             },
             nodes,
             segments,

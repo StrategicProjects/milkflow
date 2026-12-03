@@ -30,7 +30,7 @@ share of the volume drawn in corridors, kept inside places or groups, left
 out by the filter and without a path; the number of places and segments
 (and of junctions, when there are any);
 in the lines mode, the categories with their share of the volume drawn;
-the outputs asked for (TikZ, interactive page), the warnings of the core
+the outputs asked for (TikZ, GeoJSON, interactive page), the warnings of the core
 and the state of the schematic layout.
 }
 \details{

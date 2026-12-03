@@ -1,15 +1,28 @@
 #!/usr/bin/env python3
-"""The corridors of a milkflow spec as layers over a MapLibre GL map.
+"""A milkflow figure over a MapLibre GL map.
 
-    tools/maplibre.py [--lang pt|en|es|fr] OUT.html TITLE NAME=SPEC.json [NAME=SPEC.json ...]
+    tools/maplibre.py [--lang pt|en|es|fr] [--faint-boundary]
+                      OUT.html TITLE NAME=SCENE.geojson [NAME=SCENE.geojson ...]
 
-Each SPEC.json is a drawing contract written by the command line
-(`NAME-spec.json`, `NAME-esquematico-spec.json`); with several, the page has
-a switch between them (say, geographic and pinned). The specs must be in a
-UTM zone of SIRGAS 2000 / WGS 84 (`crs` EPSG:319xx, 327xx or 326xx): the
-coordinates are converted to longitude and latitude here, with the Krüger
-series (no dependency). A schematic spec made without `--pin` is deformed
-and has no place on a map.
+Each SCENE.geojson is the drawn figure as the command line writes it with
+`--geojson` (`NAME.geojson`, `NAME-esquematico.geojson`): the paint
+operations of the figure, in order, in the coordinates of the input. This
+script only shows them: it converts the coordinates to longitude and
+latitude (the scenes must be in a UTM zone of SIRGAS 2000 / WGS 84, `crs`
+EPSG:319xx, 327xx or 326xx; Krüger series, no dependency), keeps the
+order and the widths (lengths on the ground, so the figure grows with the
+map), and leaves out the fill of the boundary, which would hide the base
+map. With several scenes the page has a switch between them (say,
+geographic and pinned). A schematic scene made without `--pin` is deformed
+(`georeferenced: false`) and is refused.
+
+Hovering over a place highlights the paths of its own flows (the member
+`places` of the scene: the segments and categories its pairs use) and
+fades the rest; hovering over an entry of the key highlights a category.
+What the pointer is over is written beside the map, not on it.
+
+`--faint-boundary` draws the boundary as thin grey lines, for a boundary
+made of many inner limits (municipalities).
 
 The page loads MapLibre GL JS from a CDN and the base map from OpenFreeMap
 (no key): it needs the network, unlike the page of `--html`.
@@ -20,18 +33,17 @@ import sys
 
 MAPLIBRE = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl"
 BASEMAP = "https://tiles.openfreemap.org/styles/positron"
-WIDTHS = [1.5, 3, 5.5, 9, 14]
 
-# The texts of the page: the note, "origin and destination", "internal",
-# the locale of the numbers and its short units (thousand, million).
+# The texts of the page: the locale of the numbers, the note, "origin and
+# destination", "internal", and the short units (thousand, million).
 WORDS = {
-    "pt": ("pt-BR", "Cada trecho é um corredor de agregação, não uma rota observada. Passe o mouse num trecho ou num lugar.",
+    "pt": ("pt-BR", "Cada trecho é um corredor de agregação, não uma rota observada. Passe o mouse num lugar para ver os caminhos das ligações dele, ou numa entrada da legenda.",
            "Origem e destino", "Interno", [" mil", " mi"]),
-    "en": ("en", "Each segment is an aggregation corridor, not an observed route. Hover over a segment or a place.",
+    "en": ("en", "Each segment is an aggregation corridor, not an observed route. Hover over a place to see the paths of its own flows, or over an entry of the key.",
            "Origin and destination", "Internal", ["k", "M"]),
-    "es": ("es", "Cada tramo es un corredor de agregación, no una ruta observada. Pasa el cursor por un tramo o un lugar.",
+    "es": ("es", "Cada tramo es un corredor de agregación, no una ruta observada. Pasa el cursor por un lugar para ver los caminos de sus flujos, o por una entrada de la leyenda.",
            "Origen y destino", "Interno", [" mil", " M"]),
-    "fr": ("fr", "Chaque tronçon est un corridor d’agrégation, non un itinéraire observé. Survolez un tronçon ou un lieu.",
+    "fr": ("fr", "Chaque tronçon est un corridor d’agrégation, non un itinéraire observé. Survolez un lieu pour voir les chemins de ses flux, ou une entrée de la légende.",
            "Origine et destination", "Interne", [" k", " M"]),
 }
 
@@ -64,147 +76,168 @@ def inverse_utm(x, y, zone, south):
     chi = math.asin(math.sin(xi1) / math.cosh(eta1))
     lat = chi + sum(d * math.sin(2 * (j + 1) * chi) for j, d in enumerate(delta))
     lon = math.radians(zone * 6 - 183) + math.atan2(math.sinh(eta1), math.cos(xi1))
-    return [round(math.degrees(lon), 6), round(math.degrees(lat), 6)]
+    return [round(math.degrees(lon), 5), round(math.degrees(lat), 5)]
 
 
-def view(spec):
-    """The GeoJSON of a spec: its segments and its places."""
-    zone, south = utm_zone(spec["crs"])
+def view(scene, faint):
+    """What the page needs of a scene: its paint operations as layers of
+    one geometry type each, in order, and what each place highlights."""
+    if scene.get("georeferenced") is False:
+        raise SystemExit("maplibre: a schematic scene made without --pin is not georeferenced")
+    zone, south = utm_zone(scene["crs_name"])
     to = lambda p: inverse_utm(p[0], p[1], zone, south)  # noqa: E731
-    nodes = spec["nodes"]
-    name = lambda i: nodes[i]["label"] or nodes[i]["id"]  # noqa: E731
-    # With a boundary, what leaves it is cut at the edge and ends in an
-    # arrow, as in the figures framed on the boundary; the places outside
-    # are not drawn.
-    outline = [ring for ring in spec.get("boundary", []) if len(ring) > 2]
-    span = [max(p[c] for ring in outline for p in ring) - min(p[c] for ring in outline for p in ring) for c in (0, 1)] if outline else [0, 0]
-    near = 0.001 * math.hypot(*span)
+    box = scene.get("view")
+    inside = lambda p: box is None or (box[0][0] <= p[0] <= box[1][0] and box[0][1] <= p[1] <= box[1][1])  # noqa: E731
 
-    def inside(p):
-        """In the outline (even-odd), or within `near` of its edge."""
-        odd = False
-        for ring in outline:
-            for a, b in zip(ring, ring[1:] + ring[:1]):
-                if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]):
-                    odd = not odd
-                dx, dy = b[0] - a[0], b[1] - a[1]
-                t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
-                if math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy) <= near:
-                    return True
-        return odd
+    def points(geometry):
+        c = geometry["coordinates"]
+        return [c] if geometry["type"] == "Point" else c if geometry["type"] == "LineString" else [p for ring in c for p in ring]
 
-    def leave(path):
-        """`path`, from a place inside to one outside, up to where it last
-        leaves the outline; and the direction there."""
-        last = None
-        for i, (p, q) in enumerate(zip(path, path[1:])):
-            r = (q[0] - p[0], q[1] - p[1])
-            for ring in outline:
-                for a, b in zip(ring, ring[1:] + ring[:1]):
-                    e = (b[0] - a[0], b[1] - a[1])
-                    det = r[0] * e[1] - r[1] * e[0]
-                    if det == 0:
-                        continue
-                    t = ((a[0] - p[0]) * e[1] - (a[1] - p[1]) * e[0]) / det
-                    u = ((a[0] - p[0]) * r[1] - (a[1] - p[1]) * r[0]) / det
-                    if 0 <= t <= 1 and 0 <= u <= 1 and (last is None or (i, t) > last[:2]):
-                        last = (i, t, r)
-        if last is None:
-            # A place on the edge itself: a short stub in its direction.
-            (p, q) = path[0], path[1]
-            r = (q[0] - p[0], q[1] - p[1])
-            t = min(1.0, 10 * near / (math.hypot(*r) or 1.0))
-            cut = [p[0] + t * r[0], p[1] + t * r[1]]
-            return [p, cut], (cut, math.degrees(math.atan2(r[0], r[1])))
-        i, t, r = last
-        p = path[i]
-        cut = [p[0] + t * r[0], p[1] + t * r[1]]
-        return path[: i + 1] + [cut], (cut, math.degrees(math.atan2(r[0], r[1])))
+    def longer(coords, by):
+        """`coords` with both ends pushed out `by` along their direction."""
+        out = [list(q) for q in coords]
+        for end, nxt in ((0, 1), (-1, -2)):
+            dx, dy = out[end][0] - out[nxt][0], out[end][1] - out[nxt][1]
+            n = math.hypot(dx, dy)
+            if n > 0:
+                out[end] = [out[end][0] + by * dx / n, out[end][1] + by * dy / n]
+        return out
 
-    is_in = [inside(v["pos"]) for v in nodes] if outline else [True] * len(nodes)
-    paths, exits = [], []
-    for s in spec["segments"]:
-        a, b = is_in[s["a"]], is_in[s["b"]]
-        path, out = s["path"], None
-        if a and not b:
-            path, out = leave(path)
-        elif b and not a:
-            path, out = leave(path[::-1])
-        elif not a and not b:
-            path = None
-        paths.append(path)
-        if out:
-            exits.append({
-                "type": "Feature",
-                "geometry": {"type": "Point", "coordinates": to(out[0])},
-                "properties": {"class": s["class"], "bearing": round(out[1], 1)},
-            })
-    segments = [
-        {
+    def line(coords, props, width, colour, cap="round", opacity=None):
+        # The map draws every line with flat ends, in one layer, to keep the
+        # paint order. The coloured pieces of a line (stroke, connector, end)
+        # meet end to end: each is made a little longer so that no seam
+        # shows between two of them.
+        if props["kind"] in ("stroke", "link", "line_end"):
+            # ... but never by more than half its own length: a very short
+            # piece would otherwise stick out of the line it belongs to.
+            run = sum(math.hypot(q[0] - r[0], q[1] - r[1]) for q, r in zip(coords, coords[1:]))
+            coords = longer(coords, min(0.35 * width, 0.5 * run))
+        out = {"o": props["order"], "w": width, "c": colour}
+        if opacity is not None:
+            out["op"] = opacity
+        for k in ("kind", "category", "segment", "node"):
+            if k in props:
+                out[k] = props[k]
+        if props["kind"] == "stroke":
+            out.update(a=props["a_label"], b=props["b_label"], ab=props["flow_ab"], ba=props["flow_ba"],
+                       label=props.get("category_label", ""))
+        return ("line", ""), {"type": "Feature", "properties": out, "geometry": {"type": "LineString", "coordinates": [to(p) for p in coords]}}
+
+    # Each paint operation becomes one or two map features; consecutive
+    # ones of the same kind of layer share a layer, so the order is kept.
+    ops, pending = [], []
+    for f in scene["features"]:
+        g, p = f["geometry"], f["properties"]
+        if g["type"] != "Polygon" and pending:
+            ops.extend(pending)
+            pending = []
+        # What lies wholly outside the view is not drawn (the figure clips it).
+        if not any(inside(q) for q in points(g)):
+            continue
+        base = {"o": p["order"], "kind": p["kind"]}
+        if "node" in p:
+            base["node"] = p["node"]
+        if g["type"] == "LineString":
+            if p["kind"] == "boundary":
+                ops.append((("line", ""), {"type": "Feature", "properties": {"o": p["order"], "kind": "boundary"}, "geometry": {"type": "LineString", "coordinates": [to(q) for q in g["coordinates"]]}}))
+            else:
+                ops.append(line(g["coordinates"], p, p["width"], p["colour"], p.get("cap", "round"), p.get("opacity")))
+        elif g["type"] == "Polygon":
+            rings = [[to(q) for q in ring] for ring in g["coordinates"]]
+            if p["kind"] == "boundary":
+                # Its fill would hide the base map: the outline alone.
+                for ring in rings:
+                    ops.append((("line", ""), {"type": "Feature", "properties": {"o": p["order"], "kind": "boundary"}, "geometry": {"type": "LineString", "coordinates": ring}}))
+                continue
+            if "fill" in p:
+                props = dict(base, c=p["fill"])
+                if "segment" in p:
+                    props["segment"] = p["segment"]
+                ops.append((("fill", ""), {"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": rings}}))
+            if "stroke" in p:
+                # The outlines of a run of filled shapes go after the run,
+                # so that fills and outlines do not alternate layer by layer.
+                # (The ring goes once round and one piece more, so that the
+                # flat ends of the outline overlap and the shape closes.)
+                for ring in rings:
+                    pending.append((("line", ""), {"type": "Feature", "properties": dict(base, w=p["stroke_width"], c=p["stroke"]), "geometry": {"type": "LineString", "coordinates": ring + ring[1:2]}}))
+        else:
+            props = dict(base, r=p["radius"], c=p.get("fill", "rgba(0,0,0,0)"), s=p.get("stroke", "rgba(0,0,0,0)"), sw=p.get("stroke_width", 0))
+            ops.append((("circle", ""), {"type": "Feature", "properties": props, "geometry": {"type": "Point", "coordinates": to(g["coordinates"])}}))
+    ops.extend(pending)
+    layers = []
+    for key, feature in ops:
+        if not layers or layers[-1]["type"] != key[0] or layers[-1]["cap"] != key[1]:
+            layers.append({"type": key[0], "cap": key[1], "features": []})
+        layers[-1]["features"].append(feature)
+
+    # Where each place is, for the pointer, and what it highlights: the
+    # strokes of its uses (segment and category), the connectors between two
+    # of them, the line ends of its categories at the nodes of its segments,
+    # the exits of its segments; and the places at the ends of its segments.
+    feats = scene["features"]
+    ends = {}
+    for f in feats:
+        p = f["properties"]
+        if p["kind"] == "stroke":
+            ends[p["segment"]] = (p["a"], p["b"])
+    node_of = {}
+    for f in feats:
+        p = f["properties"]
+        if p["kind"] == "place":
+            node_of[p["id"]] = p["node"]
+    places = []
+    centres = {}
+    for f in feats:
+        p = f["properties"]
+        if p["kind"] != "place":
+            continue
+        pts = points(f["geometry"])
+        if f["geometry"]["type"] == "Point":
+            centre, radius = pts[0], p["radius"]
+        else:
+            xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+            centre, radius = [(min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2], (max(xs) - min(xs)) / 2
+        centres[p["node"]] = (centre, radius, p)
+    for entry in scene.get("places") or []:
+        if entry["node"] not in centres:
+            continue
+        centre, radius, p = centres[entry["node"]]
+        if not inside(centre):
+            continue
+        uses = {(u[0], u[1]) for u in entry["uses"]}
+        segs = {u[0] for u in uses}
+        on, nodes = [], {entry["node"]}
+        for f in feats:
+            q = f["properties"]
+            cat = q.get("category", -1)
+            if q["kind"] == "stroke" and ((q["segment"], cat) in uses or (q["segment"], -1) in uses):
+                on.append(q["order"])
+                nodes.update(node_of.get(i, -1) for i in ends.get(q["segment"], ()))
+            elif q["kind"] == "link" and all((s, cat) in uses for s in q["segments"]):
+                on.append(q["order"])
+            elif q["kind"] == "line_end" and any((s, cat) in uses and f"{q['id']}" in ends.get(s, ()) for s in segs):
+                on.append(q["order"])
+            elif q["kind"] == "exit" and q["segment"] in segs:
+                on.append(q["order"])
+        places.append({
             "type": "Feature",
-            "geometry": {"type": "LineString", "coordinates": [to(p) for p in path]},
-            "properties": {
-                "a": name(s["a"]),
-                "b": name(s["b"]),
-                "ab": s["flow_ab"],
-                "ba": s["flow_ba"],
-                "total": s["flow_ab"] + s["flow_ba"],
-                "class": s["class"],
-            },
-        }
-        for s, path in zip(spec["segments"], paths)
-        if path
-    ]
-    # Thin corridors over wide ones.
-    segments.sort(key=lambda f: -f["properties"]["class"])
-    places = [
-        {
-            "type": "Feature",
-            "geometry": {"type": "Point", "coordinates": to(v["pos"])},
-            "properties": {"name": name(i), "size": v["size"], "internal": v["internal"], "place": v["kind"] == "place"},
-        }
-        for i, v in enumerate(nodes)
-        if is_in[i]
-    ]
-    # The boundary, and what the map is fitted to: its rings without the
-    # far islands, else the places.
-    rings = [[to(p) for p in ring] for ring in spec.get("boundary", []) if len(ring) > 1]
-    box = lambda pts: [  # noqa: E731
-        [min(p[0] for p in pts), min(p[1] for p in pts)],
-        [max(p[0] for p in pts), max(p[1] for p in pts)],
-    ]
-    area = lambda b: (b[1][0] - b[0][0]) * (b[1][1] - b[0][1])  # noqa: E731
-    if rings:
-        # From the largest ring, take in every ring within a tenth of the
-        # frame's diagonal: neighbours and coastal islands, not far ones.
-        boxes = sorted((box(r) for r in rings), key=area, reverse=True)
-        frame, rest = boxes[0], boxes[1:]
-        grown = True
-        while grown:
-            grown = False
-            reach = 0.1 * math.hypot(frame[1][0] - frame[0][0], frame[1][1] - frame[0][1])
-            for b in list(rest):
-                gap = math.hypot(
-                    max(b[0][0] - frame[1][0], frame[0][0] - b[1][0], 0.0),
-                    max(b[0][1] - frame[1][1], frame[0][1] - b[1][1], 0.0),
-                )
-                if gap <= reach:
-                    frame = [
-                        [min(frame[0][0], b[0][0]), min(frame[0][1], b[0][1])],
-                        [max(frame[1][0], b[1][0]), max(frame[1][1], b[1][1])],
-                    ]
-                    rest.remove(b)
-                    grown = True
-    elif places:
-        frame = box([f["geometry"]["coordinates"] for f in places])
-    else:
-        frame = None
+            "geometry": {"type": "Point", "coordinates": to(centre)},
+            "properties": {"node": entry["node"], "name": p.get("label") or entry["id"], "size": p["size"],
+                           "internal": p["internal"], "r": radius, "on": on, "nodes": sorted(nodes - {-1})},
+        })
+    corner = [to(q) for q in box] if box else None
+    if corner is None:
+        every = [q for layer in layers for f in layer["features"] for q in ([f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Point" else f["geometry"]["coordinates"] if f["geometry"]["type"] == "LineString" else f["geometry"]["coordinates"][0])]
+        corner = [[min(q[0] for q in every), min(q[1] for q in every)], [max(q[0] for q in every), max(q[1] for q in every)]]
     return {
-        "frame": frame,
-        "boundary": {"type": "Feature", "properties": {}, "geometry": {"type": "MultiLineString", "coordinates": rings}},
-        "segments": {"type": "FeatureCollection", "features": segments},
+        "frame": corner,
+        "layers": [{"type": layer["type"], "cap": layer["cap"], "data": {"type": "FeatureCollection", "features": layer["features"]}} for layer in layers],
         "places": {"type": "FeatureCollection", "features": places},
-        "exits": {"type": "FeatureCollection", "features": exits},
+        "categories": [{"label": c["label"], "colour": c["colour"], "total": c["total"]} for c in scene.get("categories") or []],
+        "classes": scene.get("width_classes") or [],
+        "per_px": scene["per_px"],
     }
 
 
@@ -216,11 +249,21 @@ PAGE = """<!doctype html>
 <title>__TITLE__</title>
 <link rel="stylesheet" href="__MAPLIBRE__.css">
 <style>
-  html, body, #map { height: 100%; margin: 0; }
-  body { font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1D1E20; }
-  .panel { position: absolute; top: 12px; left: 12px; z-index: 2; background: rgba(255,255,255,.94);
-           border: 1px solid #DEDBD3; border-radius: 8px; padding: 10px 12px; max-width: 300px;
-           box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+  html, body { height: 100%; margin: 0; }
+  /* The key and what the pointer is over sit beside the map, not on it. */
+  body { font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1D1E20;
+         display: flex; background: #FBFAF7; }
+  #map { flex: 1 1 auto; min-width: 0; min-height: 0; }
+  .panel { flex: 0 0 270px; box-sizing: border-box; padding: 12px 14px; overflow-y: auto;
+           border-right: 1px solid #DEDBD3; }
+  #info { margin-top: 10px; padding-top: 8px; border-top: 1px solid #DEDBD3; min-height: 5.2em; font-size: 13px; }
+  #info strong { display: block; margin-bottom: 2px; }
+  #info td { padding: 0 8px 0 0; }
+  #info td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 700px) {
+    body { flex-direction: column; }
+    .panel { flex: 0 0 auto; max-height: 45%; border-right: 0; border-bottom: 1px solid #DEDBD3; }
+  }
   .panel h1 { font-size: 15px; margin: 0 0 6px; }
   .panel p { margin: 6px 0 0; color: #5E636A; font-size: 12px; }
   .switch { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -228,26 +271,27 @@ PAGE = """<!doctype html>
   .switch button[aria-pressed="true"] { background: #1D1E20; color: #fff; border-color: #1D1E20; }
   .key { display: grid; grid-template-columns: 34px auto; gap: 3px 8px; align-items: center; margin-top: 8px; font-size: 12px; }
   .key i { display: block; background: #C9372C; border-radius: 7px; }
-  .maplibregl-popup-content { font: 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; padding: 8px 10px; }
-  .maplibregl-popup-content strong { display: block; margin-bottom: 2px; }
-  .maplibregl-popup-content td { padding: 0 8px 0 0; }
-  .maplibregl-popup-content td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .key.lines { grid-template-columns: 22px auto auto; cursor: default; }
+  .key.lines i { height: 4px; }
+  .key.lines span.n { text-align: right; color: #5E636A; font-variant-numeric: tabular-nums; }
+  .key.lines .dim { opacity: .25; }
 </style>
 </head>
 <body>
-<div id="map"></div>
 <div class="panel">
   <h1>__TITLE__</h1>
   <div class="switch" id="switch"></div>
   <div class="key" id="key"></div>
   <p>__NOTE__</p>
+  <div id="info" aria-live="polite"></div>
 </div>
+<div id="map"></div>
 <script src="__MAPLIBRE__.js"></script>
 <script>
 const VIEWS = __VIEWS__;
-const BREAKS = __BREAKS__;
-const WIDTHS = __WIDTHS__;
+const FAINT = __FAINT__;
 const nf = new Intl.NumberFormat('__LOCALE__', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('__LOCALE__', { maximumFractionDigits: 1 });
 const UNITS = __UNITS__;
 const names = Object.keys(VIEWS);
 let current = names[0];
@@ -255,80 +299,117 @@ let current = names[0];
 const map = new maplibregl.Map({ container: 'map', style: '__BASEMAP__', attributionControl: { compact: true } });
 map.addControl(new maplibregl.NavigationControl(), 'top-right');
 
-// Width by class, growing a little with the zoom so that the corridors
-// keep their weight when the map is enlarged.
-const width = (extra) => ['interpolate', ['linear'], ['zoom'],
-  5, ['*', 0.6, ['+', extra, ['at', ['get', 'class'], ['literal', WIDTHS]]]],
-  9, ['+', extra, ['at', ['get', 'class'], ['literal', WIDTHS]]],
-  13, ['*', 1.8, ['+', extra, ['at', ['get', 'class'], ['literal', WIDTHS]]]]];
+// A length on the ground (the figure's units) in px: it grows with the map.
+const LAT = (VIEWS[current].frame[0][1] + VIEWS[current].frame[1][1]) / 2;
+const K = 1 / (78271.517 * Math.cos(LAT * Math.PI / 180));
+const ground = (x) => ['interpolate', ['exponential', 2], ['zoom'], 0, ['*', x, K], 22, ['*', x, K * 4194304]];
+
+// What is in evidence: the paint operations (by order) and the places (by
+// node) of a place's own flows, or a category; null for everything.
+let focused = null;
+const DIM = 0.1;
+const PAPER = '#F1F1EE';
+const BOUNDARY = ['==', ['get', 'kind'], 'boundary'];
+const BOUNDARY_COLOUR = FAINT ? '#8A8F96' : '#1D1E20';
+const MIN = 1.5;
+function lit(f) {
+  if (f === null) return () => 1;
+  // A category lights its lines; the places stay as they are, so that the
+  // lines are seen entering them.
+  if (f.category !== undefined) return (d) => ['case', ['any', ['==', ['get', 'category'], f.category], ['in', ['get', 'kind'], ['literal', ['halo', 'ring', 'stub', 'place']]]], 1, d];
+  return (d) => ['case', ['in', ['get', 'o'], ['literal', f.on]], 1, d];
+}
+function focus(f, tag) {
+  if (tag === focused) return;
+  focused = tag;
+  const on = lit(f);
+  const nodes = f && f.nodes ? (d) => ['case', ['in', ['get', 'node'], ['literal', f.nodes]], 1, d] : (d) => f === null || f.category !== undefined ? 1 : d;
+  layerIds.forEach(([id, type]) => {
+    // Casings and halos stay; boundaries too.
+    const keep = ['match', ['get', 'kind'], ['boundary', 'casing', 'link_casing', 'line_end_casing'], true, false];
+    const place = ['match', ['get', 'kind'], ['place', 'halo', 'ring', 'stub', 'junction'], true, false];
+    const value = (base) => ['case', keep, f === null ? base : ['*', base, 0.6], place, nodes(0.25), on(DIM)];
+    if (type === 'line') {
+      // The coloured pieces of a line overlap a little (no seam): dimmed by
+      // opacity, each overlap would show as a darker tick. They are dimmed
+      // by colour instead, opaque, and what is lit is drawn over them.
+      const piece = ['match', ['get', 'kind'], ['stroke', 'link', 'line_end'], true, false];
+      const off = ['all', piece, ['==', on(0), 0]];
+      map.setLayoutProperty(id, 'line-sort-key', f === null ? ['get', 'o'] : ['+', ['get', 'o'], ['*', ['case', piece, on(0), 0], 1e7]]);
+      map.setPaintProperty(id, 'line-color', ['case', BOUNDARY, BOUNDARY_COLOUR, off,
+        ['interpolate', ['linear'], ['+', 1 - DIM, 0], 0, ['to-color', ['get', 'c']], 1, ['to-color', PAPER]], ['get', 'c']]);
+      map.setPaintProperty(id, 'line-opacity', ['*', ['coalesce', ['get', 'op'], 1], ['case', piece, 1, value(1)]]);
+    }
+    else if (type === 'fill') map.setPaintProperty(id, 'fill-opacity', value(1));
+    else { map.setPaintProperty(id, 'circle-opacity', value(1)); map.setPaintProperty(id, 'circle-stroke-opacity', value(1)); }
+  });
+  document.querySelectorAll('#key [data-cat]').forEach(x => x.classList.toggle('dim', !!f && f.category !== undefined && +x.dataset.cat !== f.category));
+}
+
+// One layer per run of paint operations of the same type, in order, under
+// the first label layer of the base map so that its names stay readable.
+let layerIds = [];
+function draw(name) {
+  layerIds.forEach(([id]) => { map.removeLayer(id); map.removeSource(id); });
+  layerIds = [];
+  const labels = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+  VIEWS[name].layers.forEach((layer, i) => {
+    const id = 'scene-' + i;
+    map.addSource(id, { type: 'geojson', data: layer.data });
+    const boundary = ['==', ['get', 'kind'], 'boundary'];
+    if (layer.type === 'line') map.addLayer({ id, type: 'line', source: id,
+      layout: { 'line-join': 'round', 'line-cap': 'butt' },
+      paint: { 'line-color': ['case', boundary, FAINT ? '#8A8F96' : '#1D1E20', ['get', 'c']],
+               'line-opacity': ['case', boundary, FAINT ? 0.55 : 0.7, ['coalesce', ['get', 'op'], 1]],
+               'line-width': ['interpolate', ['exponential', 2], ['zoom']].concat(
+                 // A coloured line is never thinner than MIN px, so that the
+                 // figure stays readable when the map shows it small.
+                 Array.from({ length: 23 }, (_, z) => [z, ['case', boundary,
+                   (FAINT ? 0.5 : 1.4) + Math.min(1, Math.max(0, (z - 5) / 5)) * (FAINT ? 0.4 : 1.2),
+                   ['match', ['get', 'kind'], ['stroke', 'link', 'line_end'], ['max', MIN, ['*', ['get', 'w'], K * 2 ** z]],
+                     ['*', ['get', 'w'], K * 2 ** z]]]]).flat()) } }, labels);
+    else if (layer.type === 'fill') map.addLayer({ id, type: 'fill', source: id,
+      paint: { 'fill-color': ['get', 'c'], 'fill-antialias': true } }, labels);
+    else map.addLayer({ id, type: 'circle', source: id,
+      paint: { 'circle-radius': ground(['get', 'r']), 'circle-color': ['get', 'c'],
+               'circle-stroke-color': ['get', 's'], 'circle-stroke-width': ground(['get', 'sw']) } }, labels);
+    layerIds.push([id, layer.type]);
+  });
+  // The places, for the pointer: invisible discs over everything.
+  if (map.getSource('places')) map.getSource('places').setData(VIEWS[name].places);
+  else {
+    map.addSource('places', { type: 'geojson', data: VIEWS[name].places });
+    map.addLayer({ id: 'places', type: 'circle', source: 'places',
+      paint: { 'circle-radius': ['interpolate', ['exponential', 2], ['zoom'],
+                 0, ['max', 6, ['*', ['get', 'r'], K]], 22, ['max', 6, ['*', ['get', 'r'], K * 4194304]]],
+               'circle-opacity': 0 } });
+  }
+  focused = null;
+}
 
 function bounds(view) {
   const b = new maplibregl.LngLatBounds();
-  if (view.frame) view.frame.forEach(p => b.extend(p));
-  else view.places.features.forEach(f => b.extend(f.geometry.coordinates));
+  view.frame.forEach(p => b.extend(p));
   return b;
 }
 
+const info = document.getElementById('info');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 map.on('load', () => {
-  // Everything goes under the first label layer of the base map, so that
-  // the names of the towns stay readable over the corridors.
-  const labels = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
-  map.addSource('boundary', { type: 'geojson', data: VIEWS[current].boundary });
-  map.addSource('segments', { type: 'geojson', data: VIEWS[current].segments });
-  map.addSource('places', { type: 'geojson', data: VIEWS[current].places });
-  map.addSource('exits', { type: 'geojson', data: VIEWS[current].exits });
-  // The arrowhead of what leaves the boundary: twice as long as wide.
-  const head = document.createElement('canvas');
-  head.width = 32; head.height = 64;
-  const g = head.getContext('2d');
-  g.fillStyle = '#C9372C';
-  g.beginPath(); g.moveTo(16, 0); g.lineTo(32, 64); g.lineTo(0, 64); g.closePath(); g.fill();
-  map.addImage('head', g.getImageData(0, 0, 32, 64));
-  map.addLayer({ id: 'boundary', type: 'line', source: 'boundary',
-    layout: { 'line-join': 'round' },
-    paint: { 'line-color': '#1D1E20', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.4, 10, 2.6],
-             'line-opacity': 0.7 } }, labels);
-  map.addLayer({ id: 'casing', type: 'line', source: 'segments',
-    layout: { 'line-join': 'round', 'line-cap': 'round' },
-    paint: { 'line-color': '#FBFAF7', 'line-width': width(3), 'line-opacity': 0.9 } }, labels);
-  map.addLayer({ id: 'corridors', type: 'line', source: 'segments',
-    layout: { 'line-join': 'round', 'line-cap': 'round', 'line-sort-key': ['-', 0, ['get', 'class']] },
-    paint: { 'line-color': '#C9372C', 'line-width': width(0), 'line-opacity': 0.88 } }, labels);
-  const head_size = ['/', ['+', 5, ['at', ['get', 'class'], ['literal', WIDTHS]]], 32];
-  map.addLayer({ id: 'exits', type: 'symbol', source: 'exits',
-    layout: { 'icon-image': 'head', 'icon-anchor': 'bottom', 'icon-rotate': ['get', 'bearing'],
-              'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true,
-              'icon-size': ['interpolate', ['linear'], ['zoom'], 5, ['*', 0.6, head_size], 9, head_size, 13, ['*', 1.8, head_size]] } }, labels);
-  map.addLayer({ id: 'places', type: 'circle', source: 'places',
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2, 9, 4, 13, 7],
-             'circle-color': '#fff', 'circle-stroke-color': '#1D1E20',
-             'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.6, 13, 2.4] } }, labels);
-  // Room for the panel on the left, where the window is wide enough.
-  const left = window.innerWidth > 900 ? 340 : 30;
-  map.fitBounds(bounds(VIEWS[current]), { padding: { top: 30, bottom: 30, left: left, right: 30 }, duration: 0 });
-
-  const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '320px' });
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  map.on('mousemove', 'corridors', e => {
-    const p = e.features[0].properties;
-    map.getCanvas().style.cursor = 'pointer';
-    popup.setLngLat(e.lngLat).setHTML('<strong>' + esc(p.a) + ' — ' + esc(p.b) + '</strong><table>' +
-      '<tr><td>' + esc(p.a) + ' → ' + esc(p.b) + '</td><td class="n">' + nf.format(p.ab) + '</td></tr>' +
-      '<tr><td>' + esc(p.b) + ' → ' + esc(p.a) + '</td><td class="n">' + nf.format(p.ba) + '</td></tr>' +
-      '<tr><td>Total</td><td class="n">' + nf.format(p.total) + '</td></tr></table>').addTo(map);
-  });
+  draw(current);
+  map.fitBounds(bounds(VIEWS[current]), { padding: 30, duration: 0 });
   map.on('mousemove', 'places', e => {
     const p = e.features[0].properties;
     map.getCanvas().style.cursor = 'pointer';
-    popup.setLngLat(e.lngLat).setHTML('<strong>' + esc(p.name) + '</strong><table>' +
+    focus({ on: JSON.parse(p.on), nodes: JSON.parse(p.nodes) }, 'p' + p.node);
+    info.innerHTML = '<strong>' + esc(p.name) + '</strong><table>' +
       '<tr><td>__OD__</td><td class="n">' + nf.format(p.size) + '</td></tr>' +
-      (p.internal > 0 ? '<tr><td>__INTERNAL__</td><td class="n">' + nf.format(p.internal) + '</td></tr>' : '') +
-      '</table>').addTo(map);
+      (p.internal > 0 ? '<tr><td>__INTERNAL__</td><td class="n">' + nf.format(p.internal) + '</td></tr>' : '') + '</table>';
   });
-  ['corridors', 'places'].forEach(l => map.on('mouseleave', l, () => { map.getCanvas().style.cursor = ''; popup.remove(); }));
+  map.on('mouseleave', 'places', () => { map.getCanvas().style.cursor = ''; info.replaceChildren(); focus(null, null); });
 });
 
-// The switch between the views and the key of the widths.
+// The switch between the views and the key.
 const sw = document.getElementById('switch');
 if (names.length > 1) names.forEach(n => {
   const b = document.createElement('button');
@@ -336,22 +417,41 @@ if (names.length > 1) names.forEach(n => {
   b.setAttribute('aria-pressed', n === current);
   b.onclick = () => {
     current = n;
-    map.getSource('segments').setData(VIEWS[n].segments);
-    map.getSource('places').setData(VIEWS[n].places);
-    map.getSource('exits').setData(VIEWS[n].exits);
+    draw(n);
     drawKey(n);
     sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   };
   sw.appendChild(b);
 });
-const short = v => v >= 1e6 ? nf.format(v / 1e6) + UNITS[1] : v >= 1e3 ? nf.format(v / 1e3) + UNITS[0] : nf.format(v);
-// The key of the widths: each view has its own classes.
+const short = v => v >= 1e6 ? nf1.format(v / 1e6) + UNITS[1] : v >= 1e3 ? nf.format(v / 1e3) + UNITS[0] : nf.format(v);
 const key = document.getElementById('key');
 function drawKey(n) {
   key.replaceChildren();
-  (VIEWS[n].classes || BREAKS).forEach((c, i) => {
+  const v = VIEWS[n];
+  if (v.categories.length) {
+    key.className = 'key lines';
+    v.categories.forEach((c, i) => {
+      const line = document.createElement('i');
+      line.style.background = c.colour;
+      const text = document.createElement('span');
+      text.textContent = c.label;
+      const total = document.createElement('span');
+      total.className = 'n';
+      total.textContent = short(c.total);
+      [line, text, total].forEach(x => {
+        x.dataset.cat = i;
+        x.onmouseenter = () => focus({ category: i }, 'c' + i);
+        x.onmouseleave = () => focus(null, null);
+      });
+      key.append(line, text, total);
+    });
+    return;
+  }
+  // The key of the widths, as drawn in the figure (px of its canvas).
+  key.className = 'key';
+  v.classes.forEach(c => {
     const line = document.createElement('i');
-    line.style.height = WIDTHS[Math.min(i, WIDTHS.length - 1)] + 'px';
+    line.style.height = Math.max(1, c.width / v.per_px) + 'px';
     const text = document.createElement('span');
     text.textContent = short(c.min) + '–' + short(c.max);
     key.append(line, text);
@@ -365,21 +465,21 @@ drawKey(current);
 
 
 def main(argv):
-    lang = "pt"
-    if len(argv) > 2 and argv[1] == "--lang":
-        lang, argv = argv[2], argv[:1] + argv[3:]
+    lang, faint = "pt", False
+    while len(argv) > 1 and argv[1] in ("--lang", "--faint-boundary"):
+        if argv[1] == "--faint-boundary":
+            faint, argv = True, argv[:1] + argv[2:]
+        else:
+            lang, argv = argv[2], argv[:1] + argv[3:]
     if lang not in WORDS or len(argv) < 4 or any("=" not in a for a in argv[3:]):
         raise SystemExit(__doc__)
     locale, note, od, internal, units = WORDS[lang]
     out, title = argv[1], argv[2]
-    views, breaks = {}, []
+    views = {}
     for arg in argv[3:]:
         name, path = arg.split("=", 1)
         with open(path, encoding="utf-8") as f:
-            spec = json.load(f)
-        views[name] = view(spec)
-        views[name]["classes"] = spec["legend"]["width_classes"]
-        breaks = breaks or spec["legend"]["width_classes"]
+            views[name] = view(json.load(f), faint)
     esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")  # noqa: E731
     data = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")  # noqa: E731
     page = (
@@ -392,8 +492,7 @@ def main(argv):
         .replace("__INTERNAL__", esc(internal))
         .replace("__UNITS__", data(units))
         .replace("__VIEWS__", data(views))
-        .replace("__BREAKS__", data(breaks))
-        .replace("__WIDTHS__", data(WIDTHS))
+        .replace("__FAINT__", "true" if faint else "false")
     )
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)

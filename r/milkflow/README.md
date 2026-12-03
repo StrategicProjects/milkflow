@@ -8,8 +8,8 @@ flows through a few shared corridors, draws them with classed widths and
 reports how much of the volume is drawn, internal or left out. An optional
 schematic layout redraws the corridors on an octilinear grid; flows with a
 category become parallel coloured lines along the corridors (the lines
-mode); the figures come as SVG, as an interactive HTML page and, for LaTeX,
-as TikZ.
+mode); the figures come as SVG, as an interactive HTML page, for LaTeX
+as TikZ and, for web maps and GIS, as GeoJSON.
 
 The computation is done by the package's Rust core (the crate `milkflow`,
 `crates/milk` in the monorepo); the R package is a thin layer over its JSON
@@ -56,13 +56,18 @@ write_html(n, "commuting.html")
 d <- flowmap(demo_nodes, demo_flows, lines = "off", tikz = TRUE,
              style = list(theme = "print", corners = "smooth"))
 write_tikz(d, "commuting.tex")   # \input{commuting.tex}, with \usepackage{tikz}
+
+# The drawn figure as GeoJSON, for a web map or a GIS.
+g <- flowmap(demo_nodes, demo_flows, geojson = TRUE)
+write_geojson(g, "commuting.geojson")
 ```
 
 The drawing options (`style`) are listed in `?flowmap`, section "Style",
 and the filters in the section "Filters". The SVG figure, the page and the
 TikZ picture (drawn from the same scene as the SVG) draw one line per
 category (`style = list(lines = "off")` draws the corridors as one band).
-The lines are also in the specification (`$spec$lines`).
+The lines are also in the specification (`$spec$lines`). `geojson = TRUE`
+gives the drawn figure (`$geojson`, `$schematic_geojson`) as GeoJSON — each paint operation in paint order, in the input's coordinates (reproject before using it as RFC 7946 lon/lat); `places[].uses` tells which segments/categories each place's flows use.
 
 `group` aggregates the places by a column of `nodes`; one table can hold
 several nested levels (`group = "district"`, then `group = "region"`), and

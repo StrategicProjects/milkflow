@@ -25,6 +25,14 @@
 //! category, with the category loads of `route::loads_by_category`. A
 //! category turn with positive flow is what chapter 11 calls a
 //! *continuation* of line `c` through `v`.
+//!
+//! ## Ends by category
+//!
+//! [`category_ends`] gives the other term of (T): `(v, a, c)` carries the
+//! category-`c` values of the routed pairs whose path starts at `v` and
+//! goes on to `a`, or arrives at `v` from `a`. With the category turns at
+//! `v` that involve `a`, it adds up to the category load of the segment
+//! `{a, v}`. Chapter 11 records it as the volume a line *stops* at a node.
 
 use crate::model::{Categories, Problem, Routing};
 use std::collections::BTreeMap;
@@ -89,6 +97,51 @@ pub fn category_turns(
             node,
             a,
             b,
+            category,
+            flow,
+        })
+        .collect()
+}
+
+/// The volume of category `category` whose pairs start or end at `node`
+/// on the segment to its neighbour `other` (place indices): what the
+/// line of that category on that segment *stops* at `node`, in both
+/// directions of travel.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct CategoryEnd {
+    pub node: u32,
+    pub other: u32,
+    pub category: u32,
+    pub flow: f64,
+}
+
+/// All the category ends of a routing, sorted by `(node, other,
+/// category)`; only positive flows. With the category turns they account
+/// for the category load of every segment end (invariant (T)).
+pub fn category_ends(
+    problem: &Problem,
+    categories: &Categories,
+    routing: &Routing,
+) -> Vec<CategoryEnd> {
+    let mut sum: BTreeMap<(u32, u32, u32), f64> = BTreeMap::new();
+    for (p, path) in routing.paths.iter().enumerate() {
+        let Some(path) = path else { continue };
+        debug_assert!(p < problem.pairs.len());
+        let n = path.len();
+        if n < 2 {
+            continue;
+        }
+        for (node, other) in [(path[0], path[1]), (path[n - 1], path[n - 2])] {
+            for &(c, v) in &categories.values[p] {
+                *sum.entry((node, other, c)).or_insert(0.0) += v;
+            }
+        }
+    }
+    sum.into_iter()
+        .filter(|(_, f)| *f > 0.0)
+        .map(|((node, other, category), flow)| CategoryEnd {
+            node,
+            other,
             category,
             flow,
         })

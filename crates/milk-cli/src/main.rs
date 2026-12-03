@@ -1,16 +1,19 @@
 //! `milkflow` — the command line: one input, three figures.
 //!
 //! ```text
-//! milkflow INPUT.json [--out DIR] [--name NAME] [--group [LEVEL]] [--k N] [--mu X]
+//! milkflow INPUT.json [--out DIR] [--name NAME] [--group [LEVEL]]
+//!                 [--aggregate K] [--aggregate-keep ID,ID,...]
+//!                 [--aggregate-method ward|gravity] [--k N] [--mu X]
 //!                 [--max-stretch T] [--skeleton delaunay|input]
 //!                 [--represent all|design] [--title TEXT] [--labels N]
-//!                 [--frame all|boundary] [--schematic] [--html]
+//!                 [--frame all|boundary] [--schematic] [--html] [--geojson] [--pdf]
 //!                 [--theme light|dark|print|basemap] [--directions sum|split]
 //!                 [--stroke solid|rails] [--opacity X]
 //!                 [--tikz [picture|standalone]] [--tikz-width CM] [--tikz-font PT]
 //!                 [--palette red|blue|green|amber|purple|graphite]
 //!                 [--direction-colours] [--corners round|mitre|smooth|bevel]
 //!                 [--corner-radius PX] [--fade X] [--place-shape circle|square]
+//!                 [--exits arrow|dashed|fade]
 //!                 [--rail-width PX] [--rail-gap PX] [--max-rails N]
 //!                 [--lines auto|off] [--max-categories N]
 //!                 [--filter top_k|dominant|disparity|largest|share|threshold]
@@ -53,6 +56,16 @@
 //! optional, read as for `--tikz` (not when it starts with `--` or ends
 //! with `.json`).
 //!
+//! `--aggregate K` merges the places automatically, by proximity, until `K`
+//! remain besides the places without a near neighbour, which stay alone
+//! (chapter 2b of the library): each group is drawn at and named after its
+//! heaviest place. `--aggregate-keep` lists, separated by
+//! commas, node ids never absorbed (they may absorb others);
+//! `--aggregate-method` chooses the step: `ward` (default, the neighbouring
+//! pair of least Ward cost) or `gravity` (the lightest group joins the
+//! neighbour of largest mass / distance²). Both need `--aggregate`. Not
+//! with `--group`.
+//!
 //! `--lang` is the language of the fixed texts of the figures and of the
 //! interactive page (default `pt`).
 //!
@@ -65,6 +78,10 @@
 //! `--rail-gap` and `--corner-radius` not negative, `--max-rails` at least 1.
 //! `--fade X` (0 to 0.9) fades the segments towards the paper by volume
 //! (`X × (1 − (volume / largest)^¼)`): the largest not at all.
+//! `--exits` is how a segment cut at the edge of a map framed with
+//! `--frame boundary` ends past the boundary: `fade` (default, each line
+//! fades into the paper), `dashed` (each line goes on dashed) or `arrow`
+//! (an arrowhead, the former look).
 //!
 //! Writes, in `DIR` (default `out`):
 //!
@@ -90,7 +107,19 @@
 //!   (`aviso (tikz): ...`). The value after `--tikz` is optional:
 //!   the next argument is taken as its value unless it starts with `--` or
 //!   ends with `.json`; any value other than `picture` or `standalone` is
-//!   an error.
+//!   an error;
+//! - with `--geojson`, `NAME.geojson`: the corridor figure as GeoJSON
+//!   (chapter 13), every paint operation in paint order, in the
+//!   coordinates of the input (not longitude and latitude unless the input
+//!   is); with a schematic layout, also `NAME-esquematico.geojson`;
+//! - with `--pdf`, `NAME.pdf`: the corridor figure as a vector PDF, one
+//!   page the size of the SVG (1 px = 1 pt), the labels as text in the Go
+//!   font embedded by `rpic-render`; with a schematic layout, also
+//!   `NAME-esquematico.pdf`. The figure is laid out again for it with the
+//!   Go font's widths (`FontProfile::Go`), so the labels fit their halos;
+//!   the `.svg` files keep the Helvetica widths. Only in a build with the
+//!   `pdf` feature (`cargo install milkflow-cli --features pdf`); without
+//!   it `--pdf` is an error. `tools/pdf.sh` is the LaTeX route (TikZ).
 
 use milkflow::model::{Error, Input};
 use milkflow::pipeline::{self, Options, Represent, SkeletonSource};
@@ -106,6 +135,9 @@ struct Args {
     group: bool,
     /// `--group LEVEL`: aggregate by that level of the nodes' `groups`.
     group_level: Option<String>,
+    aggregate: Option<usize>,
+    aggregate_keep: Option<Vec<String>>,
+    aggregate_method: Option<milkflow::aggregate::Method>,
     k: usize,
     mu: f64,
     max_stretch: Option<f64>,
@@ -116,6 +148,8 @@ struct Args {
     frame_on_boundary: bool,
     schematic: bool,
     html: bool,
+    geojson: bool,
+    pdf: bool,
     theme: svg::Theme,
     directions: svg::Directions,
     stroke: svg::Stroke,
@@ -130,6 +164,7 @@ struct Args {
     corner_radius: Option<f64>,
     fade: Option<f64>,
     place_shape: svg::PlaceShape,
+    exits: svg::Exits,
     rail_width: Option<f64>,
     rail_gap: Option<f64>,
     max_rails: Option<usize>,
@@ -153,6 +188,9 @@ fn parse() -> Result<Args, Error> {
         name: None,
         group: false,
         group_level: None,
+        aggregate: None,
+        aggregate_keep: None,
+        aggregate_method: None,
         k: 3,
         mu: 4.0,
         max_stretch: None,
@@ -163,6 +201,8 @@ fn parse() -> Result<Args, Error> {
         frame_on_boundary: false,
         schematic: false,
         html: false,
+        geojson: false,
+        pdf: false,
         theme: svg::Theme::Light,
         directions: svg::Directions::Sum,
         stroke: svg::Stroke::Solid,
@@ -176,6 +216,7 @@ fn parse() -> Result<Args, Error> {
         corner_radius: None,
         fade: None,
         place_shape: svg::PlaceShape::Circle,
+        exits: svg::Exits::default(),
         rail_width: None,
         rail_gap: None,
         max_rails: None,
@@ -208,12 +249,44 @@ fn parse() -> Result<Args, Error> {
                     a.group_level = it.next();
                 }
             }
+            "--aggregate" => {
+                a.aggregate = Some(
+                    value("--aggregate")?
+                        .parse()
+                        .map_err(|_| bad("--aggregate"))?,
+                )
+            }
+            "--aggregate-method" => {
+                a.aggregate_method = Some(match value("--aggregate-method")?.as_str() {
+                    "ward" => milkflow::aggregate::Method::Ward,
+                    "gravity" => milkflow::aggregate::Method::Gravity,
+                    _ => return Err(bad("--aggregate-method")),
+                })
+            }
+            "--aggregate-keep" => {
+                a.aggregate_keep = Some(
+                    value("--aggregate-keep")?
+                        .split(',')
+                        .map(|id| id.trim().to_string())
+                        .filter(|id| !id.is_empty())
+                        .collect(),
+                )
+            }
             "--version" | "-V" => {
                 println!("milkflow {}", env!("CARGO_PKG_VERSION"));
                 std::process::exit(0);
             }
             "--schematic" => a.schematic = true,
             "--html" => a.html = true,
+            "--geojson" => a.geojson = true,
+            "--pdf" => {
+                if !cfg!(feature = "pdf") {
+                    return Err(Error(
+                        "--pdf needs a build with the pdf feature: cargo install milkflow-cli --features pdf (or cargo build --release -p milkflow-cli --features pdf)".into(),
+                    ));
+                }
+                a.pdf = true;
+            }
             "--k" => a.k = value("--k")?.parse().map_err(|_| bad("--k"))?,
             "--mu" => a.mu = value("--mu")?.parse().map_err(|_| bad("--mu"))?,
             "--max-stretch" => {
@@ -317,6 +390,14 @@ fn parse() -> Result<Args, Error> {
                         .parse()
                         .map_err(|_| bad("--corner-radius"))?,
                 )
+            }
+            "--exits" => {
+                a.exits = match value("--exits")?.as_str() {
+                    "arrow" => svg::Exits::Arrow,
+                    "dashed" => svg::Exits::Dashed,
+                    "fade" => svg::Exits::Fade,
+                    _ => return Err(bad("--exits")),
+                };
             }
             "--place-shape" => {
                 a.place_shape = match value("--place-shape")?.as_str() {
@@ -477,6 +558,15 @@ fn parse() -> Result<Args, Error> {
     if let Some(s) = &a.schematic_options {
         s.validate()?;
     }
+    if a.aggregate_keep.is_some() && a.aggregate.is_none() {
+        return Err(Error("--aggregate-keep needs --aggregate".into()));
+    }
+    if a.aggregate_method.is_some() && a.aggregate.is_none() {
+        return Err(Error("--aggregate-method needs --aggregate".into()));
+    }
+    if a.aggregate.is_some() && a.group {
+        return Err(Error("--aggregate cannot be combined with --group".into()));
+    }
     if a.direction_colours && a.directions != svg::Directions::Split {
         return Err(Error("--direction-colours needs --directions split".into()));
     }
@@ -543,6 +633,7 @@ fn run() -> Result<(), Error> {
         direction_colours: a.direction_colours,
         corners: a.corners,
         place_shape: a.place_shape,
+        exits: a.exits,
         line_width: a.line_width.unwrap_or_default(),
         line_colours: a.line_colours.clone().unwrap_or_default(),
         lang: a.lang,
@@ -592,6 +683,11 @@ fn run() -> Result<(), Error> {
     let opts = Options {
         group: a.group,
         group_level: a.group_level.clone(),
+        aggregate: a.aggregate.map(|to| milkflow::aggregate::Aggregate {
+            to,
+            keep: a.aggregate_keep.clone().unwrap_or_default(),
+            method: a.aggregate_method.unwrap_or_default(),
+        }),
         k: a.k,
         filter,
         schematic_options: a.schematic_options.clone(),
@@ -610,11 +706,22 @@ fn run() -> Result<(), Error> {
         },
         schematic: a.schematic,
         tikz: a.tikz.is_some(),
+        geojson: a.geojson,
         lines: a.lines,
         max_categories: a.max_categories,
         style,
     };
-    let run = pipeline::run(&input, &opts)?;
+    let mut run = pipeline::run(&input, &opts)?;
+    // The figures for the PDF: laid out again with the widths of the font
+    // the PDF is drawn with; the run keeps its own style for the rest.
+    let pdf_svgs = a.pdf.then(|| {
+        let font = run.style.font;
+        run.style.font = svg::FontProfile::Go;
+        let figures = (run.svg(), run.schematic_svg());
+        run.style.font = font;
+        figures
+    });
+    let run = run;
     let (problem, flowspec, design) = (&run.problem, &run.spec, &run.design);
 
     let every = filter::all(problem);
@@ -674,13 +781,28 @@ fn run() -> Result<(), Error> {
         warn_tikz_notes(&t);
         files.push((format!("{name}.tex"), t));
     }
+    if a.geojson {
+        files.push((format!("{name}.geojson"), run.geojson()));
+        if let Some(g) = run.schematic_geojson() {
+            files.push((format!("{name}-esquematico.geojson"), g));
+        }
+    }
     if a.html {
-        let grouped = opts.grouped_input(&input)?;
         let opts = html::PageOptions {
             title: String::new(),
-            members: html::group_members(&grouped, problem, a.group),
+            members: run.page_members(&input, &opts)?,
         };
         files.push((format!("{name}.html"), html::page(&run, &opts)));
+    }
+    let mut files: Vec<(String, Vec<u8>)> = files
+        .into_iter()
+        .map(|(f, c)| (f, c.into_bytes()))
+        .collect();
+    if let Some((corridors, schematic)) = &pdf_svgs {
+        files.push((format!("{name}.pdf"), to_pdf(corridors)?));
+        if let Some(s) = schematic {
+            files.push((format!("{name}-esquematico.pdf"), to_pdf(s)?));
+        }
     }
     for (file, content) in &files {
         let path = a.out.join(file);
@@ -709,6 +831,13 @@ fn run() -> Result<(), Error> {
         acc.pairs,
         design.iter().filter(|d| **d).count()
     );
+    if let Some(agg) = &flowspec.meta.aggregation {
+        println!(
+            "  agregação    {} lugares por proximidade; {} reúnem mais de um nó",
+            m.places,
+            agg.members.len()
+        );
+    }
     println!(
         "  volume       {:.1}% em corredores · {:.1}% interno · {:.1}% filtrado · {:.1}% sem caminho",
         pct(acc.routed),
@@ -784,6 +913,18 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// The SVG as a vector PDF (`rpic-render`: svg2pdf with the Go font).
+#[cfg(feature = "pdf")]
+fn to_pdf(svg: &str) -> Result<Vec<u8>, Error> {
+    rpic_render::to_pdf(svg).map_err(|e| Error(format!("pdf: {e}")))
+}
+
+/// Never called: `--pdf` is refused when the feature is off.
+#[cfg(not(feature = "pdf"))]
+fn to_pdf(_svg: &str) -> Result<Vec<u8>, Error> {
+    Err(Error("--pdf needs a build with the pdf feature".into()))
 }
 
 /// What the TikZ figure could not draw as asked (its `% Note:` lines,

@@ -133,17 +133,24 @@ try {
   for (const id of ids) manifest[id] = byId.get(id); // catalogue order, whatever the workers' order
 
   // A detail of the map framed on the boundary: the same SVG, its viewBox
-  // narrowed to the exit arrows in the left third of the canvas (the
-  // figure's own bytes otherwise), so the arrows can be seen.
+  // narrowed to the ends past the boundary (`exits: "fade"`, the default)
+  // in the left third of the canvas (the figure's own bytes otherwise), so
+  // they can be seen. The far end of each segment's last fading piece, and
+  // the segment's tooltip.
   for (const lang of LANGS) {
     const file = path.join(out, `fr-boundary.${lang}.svg`);
     const src = fs.readFileSync(file, "utf8");
     const W = Number(src.match(/viewBox="0 0 ([\d.]+) /)[1]);
-    const group = src.slice(src.indexOf('<g class="exits"'), src.indexOf("</g>", src.indexOf('<g class="exits"')));
-    const exits = [...group.matchAll(/<path d="M([\d.]+) ([\d.]+)[^"]*"><title>([^<]*)<\/title>/g)]
-      .map((m) => ({ x: +m[1], y: +m[2], title: m[3].split("\n")[0].replace(/:[^:]*$/, "") }))
-      .filter((e) => e.x < W / 3);
-    if (!exits.length) throw new Error("fr-boundary: no exit arrow in the left third");
+    const exits = [];
+    for (const g of src.matchAll(/<g class="seg"[^>]*>([\s\S]*?)<\/g>/g)) {
+      const ends = [...g[1].matchAll(/<path class="exit" d="([^"]*)"/g)];
+      const title = g[1].match(/<title>([^<]*)<\/title>/);
+      if (!ends.length || !title) continue;
+      const pts = [...ends[ends.length - 1][1].matchAll(/([\d.]+) ([\d.]+)/g)];
+      const [x, y] = pts[pts.length - 1].slice(1, 3).map(Number);
+      if (x < W / 3) exits.push({ x, y, title: title[1].split("\n")[0].replace(/:[^:]*$/, "") });
+    }
+    if (!exits.length) throw new Error("fr-boundary: no end past the boundary in the left third");
     const x0 = Math.max(0, Math.min(...exits.map((e) => e.x)) - 140);
     const x1 = Math.max(...exits.map((e) => e.x)) + 200;
     const y1 = Math.max(...exits.map((e) => e.y)) + 8;

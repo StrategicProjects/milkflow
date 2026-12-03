@@ -2,7 +2,7 @@
 #'
 #' Aggregates, filters and routes origin-destination flows through a few
 #' shared corridors, in the style of a transit map, and draws the result as
-#' SVG (and, on request, TikZ and an interactive HTML page). Optionally also
+#' SVG (and, on request, TikZ, GeoJSON and an interactive HTML page). Optionally also
 #' computes a schematic (octilinear) layout, and splits each corridor into
 #' one line per category of the flows.
 #'
@@ -65,6 +65,54 @@
 #' figure is the same as with `group = "group"`, only the parameters
 #' recorded differ.
 #'
+#' @section Automatic aggregation:
+#' Without groups of your own, `aggregate = 30` merges neighbouring places
+#' until 30 remain besides the isolated ones. The mass of a place is the
+#' volume that starts or ends at it (a flow from a place to itself counts at
+#' both ends). Neighbours are near: edges of the Delaunay triangulation of
+#' the places that are Gabriel edges (they do not jump over another place)
+#' and no longer than 4 times the median of those edges, contracted after
+#' each merge. Two methods choose each merge:
+#'
+#' - `method = "ward"` (the default) merges the pair of neighbouring groups
+#'   of least `m_a * m_b / (m_a + m_b) * d^2`, `m` their masses and `d` the
+#'   distance between their mass-weighted centroids: compact groups of
+#'   similar weight, and two heavy places very close to each other (Recife
+#'   and Olinda) merge early.
+#' - `method = "gravity"`: the group of smallest mass joins the neighbouring
+#'   group of largest `mass / distance^2`, the distance measured between the
+#'   two representatives: heavy neighbouring places stay apart to the end,
+#'   while the light interior becomes a few large groups.
+#'
+#' A place without a near neighbour (an island, a capital of another state)
+#' stays alone and does not count in `to`; when no merge is left before `to`
+#' the call stops there. Both are reported in `x$spec$meta$warnings`, and the
+#' classes of width are then fitted to the segments between the other places.
+#' Each group is drawn at, and named after, its member of largest mass (its
+#' representative), so the map keeps real names at real places; the
+#' centroids only serve the choice. Ties are broken by mass and then by id,
+#' and the result does not depend on the order of the rows.
+#'
+#' `aggregate = list(to = 30, keep = c("2611606", "2607901"))` protects the
+#' nodes of `keep`: they are never absorbed (they may absorb others, and
+#' then represent their group), and two of them never merge. `to` must be at
+#' least 1 and at least the number of nodes in `keep`. With `to` at least
+#' the number of places nothing is merged and the output is byte for byte
+#' that of a call without `aggregate`; otherwise
+#' `x$spec$meta$params$aggregate` records the option (with its method) and
+#' `x$spec$meta$aggregation$members` lists, for each place that stands for
+#' several nodes, their ids (the interactive page shows their names). As
+#' with `group`, the flows inside a group become its internal volume, the
+#' accounting closes and `members` counts the nodes. `aggregate` and `group`
+#' cannot be combined.
+#'
+#' Both methods are spatial: they ignore who exchanges flow with whom.
+#' `ward` may, at an intermediate `to`, elect a minor centre as the
+#' representative of a compact piece of the interior; `gravity` keeps large
+#' neighbours apart and draws a small place into the heavy place near it
+#' even when its flows go elsewhere. There are no zoom levels: another `to`
+#' is another call.
+#'
 #' @section Warnings:
 #' The core reports what it changed in the input without refusing it
 #' (repeated pairs summed, nodes at the same point merged, categories merged
@@ -107,10 +155,12 @@
 #'     `segment` (the `id` of the segment in `x$spec$segments`), `position`
 #'     (1 is the leftmost line for a traveller going from end `a` to end
 #'     `b` of the segment), `category` and `label` (as in the legend),
-#'     `flow_ab`, `flow_ba` (the volume of the category in each direction)
-#'     and `next_a`, `next_b`: list columns with the `id`s of the segments
+#'     `flow_ab`, `flow_ba` (the volume of the category in each direction),
+#'     `next_a`, `next_b`: list columns with the `id`s of the segments
 #'     the line continues into at end `a` and at end `b` (empty where it
-#'     ends).}
+#'     ends), and `ends_a`, `ends_b`: the volume of the line whose pairs
+#'     start or end at end `a` / end `b` (0 where everything goes
+#'     through; a line may both continue and stop at a place).}
 #' }
 #' Without categories, or with `lines = "off"`, both are `NULL` and the
 #' output is the one of a run without categories.
@@ -179,6 +229,10 @@
 #'     fade towards the paper, the largest not at all;}
 #'   \item{`place_shape`}{symbol of a place: `"circle"` (default) or
 #'     `"square"`;}
+#'   \item{`exits`}{with `frame_on_boundary`, how a segment cut at the edge
+#'     of the map ends past the boundary: `"fade"` (default, each line
+#'     fades into the paper), `"dashed"` (each line goes on dashed) or
+#'     `"arrow"` (an arrowhead);}
 #'   \item{`class_widths`}{stroke width of each width class, thinnest first
 #'     (default `c(1.5, 3, 5.5, 9, 14)`); always sent as an array;}
 #'   \item{`radius_min`, `radius_max`}{radius of the smallest and of the
@@ -195,7 +249,7 @@
 #'     (default `FALSE`). Nothing is cut silently: the places outside the
 #'     frame are not drawn and the honesty line counts them ("2 places off
 #'     the map"), and a segment towards one of them is cut at the edge of
-#'     the map and ends there with an arrowhead;}
+#'     the map and ends there as `exits` says;}
 #'   \item{`lines`}{in the lines mode, `"auto"` (default) draws one line per
 #'     category, `"off"` the corridors as one band (the lines stay in the
 #'     specification);}
@@ -235,6 +289,12 @@
 #'   aggregation), the name of a column of `nodes` that holds the group of
 #'   each node at some level (`NA`: the node stays alone), or `TRUE` (the
 #'   column `"group"`). See the section "Groups and levels".
+#' @param aggregate Optional automatic aggregation (see the
+#'   section "Automatic aggregation"): the number of places, e.g. `30`, or a
+#'   list with `to`, `keep` (ids of nodes never absorbed) and `method`
+#'   (`"ward"`, the default, or `"gravity"`), e.g.
+#'   `list(to = 30, keep = "2611606", method = "gravity")`. `NULL` (default):
+#'   none. Not with `group`.
 #' @param k Pairs per place that design the corridors (the `k` largest
 #'   outgoing and incoming); `0` uses every pair. Only for the default
 #'   filter, `"top_k"`.
@@ -278,6 +338,11 @@
 #' @param tikz Also write the figures as TikZ pictures (a bare
 #'   `tikzpicture`, for a LaTeX document that loads `tikz`), in `$tikz` and
 #'   `$schematic_tikz`; see [write_tikz()].
+#' @param geojson Also write the figures as GeoJSON, in `$geojson` and
+#'   `$schematic_geojson`: each paint operation of the figure in paint
+#'   order, in the input's coordinates (reproject before using it as RFC 7946
+#'   longitude and latitude); `places[].uses` tells which segments and
+#'   categories the flows of each place use. See [write_geojson()].
 #' @param html Also write the interactive page (one self-contained HTML
 #'   file, without network: the figures, a focus on each place, segment and
 #'   line, and the numbers in tooltips), in `$html`; see [write_html()].
@@ -312,6 +377,9 @@
 #'       asked for, or `NULL`;}
 #'     \item{`tikz`, `schematic_tikz`}{the figures as TikZ pictures, with
 #'       `tikz = TRUE` (and a schematic layout for the second), or `NULL`;}
+#'     \item{`geojson`, `schematic_geojson`}{the figures as GeoJSON text (a
+#'       `FeatureCollection` in the input's coordinates), with
+#'       `geojson = TRUE` (and a schematic layout for the second), or `NULL`;}
 #'     \item{`html`}{the interactive page, with `html = TRUE`, or `NULL`;}
 #'     \item{`json`}{the output of the core, verbatim.}
 #'   }
@@ -322,7 +390,7 @@
 #'   signalled as one warning of class `milkflow_warning` (see the section
 #'   "Warnings").
 #'
-#' @seealso [write_svg()], [write_tikz()], [write_html()], [flowmap_json()],
+#' @seealso [write_svg()], [write_tikz()], [write_geojson()], [write_html()], [flowmap_json()],
 #'   [demo_nodes].
 #' @export
 #' @examples
@@ -347,6 +415,10 @@
 #' towns$region <- ifelse(towns$district == "Coast", "Shore", "Upland")
 #' r <- flowmap(towns, demo_flows, group = "region")
 #' c(district = g$spec$meta$accounting$internal, region = r$spec$meta$accounting$internal)
+#'
+#' # Without groups: merge the towns by proximity into 6 places, Enlor kept.
+#' a <- flowmap(demo_nodes, demo_flows, aggregate = list(to = 6, keep = "T20"))
+#' a$spec$meta$aggregation$members
 #'
 #' # Corridors designed by the dominant flows only, figure in English.
 #' n <- flowmap(demo_nodes, demo_flows, filter = "dominant", style = list(lang = "en"))
@@ -378,7 +450,8 @@ flowmap <- function(nodes, flows, ...,
                     style = list(),
                     id = "id", x = "x", y = "y",
                     origin = "origin", destination = "destination", value = "value",
-                    category = NULL, label = NULL, weight = NULL) {
+                    category = NULL, label = NULL, weight = NULL, geojson = FALSE,
+                    aggregate = NULL) {
   if (...length()) {
     dots <- names(list(...))
     abort(paste0(
@@ -479,6 +552,7 @@ flowmap <- function(nodes, flows, ...,
 
   options <- json_obj(
     group = if (!is.null(group_level)) json_str(group_level) else json_bool(group),
+    aggregate = json_aggregate(aggregate),
     k = json_num(check_count(k, "k")),
     filter = json_filter(filter),
     mu = json_num(check_number(mu, "mu")),
@@ -488,6 +562,7 @@ flowmap <- function(nodes, flows, ...,
     schematic = json_bool(check_flag(schematic, "schematic")),
     schematic_options = json_schematic_options(schematic_options),
     tikz = json_bool(check_flag(tikz, "tikz")),
+    geojson = json_bool(check_flag(geojson, "geojson")),
     html = json_bool(check_flag(html, "html")),
     lines = json_str(lines),
     max_categories = json_num(check_count(max_categories, "max_categories")),
@@ -527,13 +602,14 @@ warn_core <- function(x) {
 #'   of ids) and `boundary` (a list of polylines).
 #' @param options JSON text with the options (`group`, `k`, `filter`, `mu`,
 #'   `max_stretch`, `skeleton`, `represent`, `schematic`,
-#'   `schematic_options`, `tikz`, `html`, `lines`, `max_categories`,
+#'   `schematic_options`, `tikz`, `geojson`, `html`, `lines`, `max_categories`,
 #'   `style`; see [flowmap()]); `""` or `"{}"` for the defaults. `filter` is
 #'   an object such as `{"kind": "dominant"}`; `group` is `true`, `false` or
 #'   the name of a level of the nodes' `groups`.
 #' @return One string: a JSON object with `spec`, `svg`, `schematic_spec`,
 #'   `schematic_svg`, `schematic_error`, with `"tikz": true` also `tikz` and
-#'   `schematic_tikz`, and with `"html": true` also `html`. Errors of the core are signalled as conditions of
+#'   `schematic_tikz`, with `"geojson": true` also `geojson` and
+#'   `schematic_geojson`, and with `"html": true` also `html`. Errors of the core are signalled as conditions of
 #'   class `milkflow_error`, with the core's message unchanged (positions
 #'   such as `flow #0` count from 0 in the JSON arrays).
 #' @export
@@ -585,6 +661,8 @@ new_milkflow <- function(json) {
       schematic_error = out$schematic_error,
       tikz = out$tikz,
       schematic_tikz = out$schematic_tikz,
+      geojson = out$geojson,
+      schematic_geojson = out$schematic_geojson,
       html = out$html,
       json = json
     ),
@@ -654,14 +732,17 @@ spec_lines <- function(s) {
       list(
         segment = g$id, position = i, category = cat$id, label = cat$label,
         flow_ab = l$flow_ab, flow_ba = l$flow_ba,
-        next_a = as.numeric(unlist(l$next_a)), next_b = as.numeric(unlist(l$next_b))
+        next_a = as.numeric(unlist(l$next_a)), next_b = as.numeric(unlist(l$next_b)),
+        ends_a = if (is.null(l$ends_a)) 0 else l$ends_a,
+        ends_b = if (is.null(l$ends_b)) 0 else l$ends_b
       )
     }, g$lines, seq_along(g$lines))
   }), recursive = FALSE)
   if (!length(rows)) {
     return(data.frame(
       segment = numeric(), position = integer(), category = character(), label = character(),
-      flow_ab = numeric(), flow_ba = numeric(), next_a = I(list()), next_b = I(list())
+      flow_ab = numeric(), flow_ba = numeric(), next_a = I(list()), next_b = I(list()),
+      ends_a = numeric(), ends_b = numeric()
     ))
   }
   col <- function(k, f) f(vapply(rows, function(r) r[[k]], f(1)))
@@ -673,6 +754,8 @@ spec_lines <- function(s) {
   )
   df$next_a <- lapply(rows, `[[`, "next_a")
   df$next_b <- lapply(rows, `[[`, "next_b")
+  df$ends_a <- col("ends_a", as.numeric)
+  df$ends_b <- col("ends_b", as.numeric)
   df
 }
 

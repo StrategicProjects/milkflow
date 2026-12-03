@@ -4,7 +4,7 @@
 
 test_that("flowmap_json() returns the native output byte for byte", {
   cases <- sub("\\.input\\.json$", "", dir(test_path("ref"), "\\.input\\.json$"))
-  expect_setequal(cases, c("tiny", "demo", "corridors", "lines", "tikz", "filter", "levels", "regions", "junctions"))
+  expect_setequal(cases, c("tiny", "demo", "corridors", "lines", "tikz", "filter", "levels", "regions", "junctions", "geojson", "aggregate"))
   for (case in cases) {
     out <- flowmap_json(ref_text(case, "input"), ref_text(case, "options"))
     expect_identical(charToRaw(out), charToRaw(ref_text(case, "expected")), label = case)
@@ -84,6 +84,22 @@ test_that("TikZ output matches the native output", {
   ref <- jsonlite::fromJSON(expected, simplifyVector = FALSE)
   expect_identical(m$tikz, ref$tikz)
   expect_identical(m$schematic_tikz, ref$schematic_tikz)
+})
+
+test_that("GeoJSON output matches the native output", {
+  m <- suppressWarnings(flowmap(
+    demo_nodes, demo_flows,
+    crs = "local", units = "m", boundary = list(demo_boundary), weight = "population",
+    schematic = TRUE, geojson = TRUE,
+    style = list(frame_on_boundary = TRUE, corridor_opacity = 0.85)
+  ))
+  expected <- ref_text("geojson", "expected")
+  expect_identical(m$json, expected)
+  ref <- jsonlite::fromJSON(expected, simplifyVector = FALSE)
+  expect_false(is.null(ref$geojson))
+  expect_false(is.null(ref$schematic_geojson))
+  expect_identical(m$geojson, ref$geojson)
+  expect_identical(m$schematic_geojson, ref$schematic_geojson)
 })
 
 test_that("a filter, the schematic options and the page match the native output", {
@@ -169,4 +185,41 @@ test_that("the junctions of a user skeleton match the native output", {
   expect_true(all(p$spec$nodes$kind == "place"))
   expect_null(p$spec$meta$metrics$junctions)
   expect_false(any(grepl("^Junctions", format(p))))
+})
+
+test_that("automatic aggregation matches the native output and closes the accounting", {
+  run <- function(...) {
+    flowmap(demo_nodes, demo_flows,
+      crs = "local", units = "m", boundary = list(demo_boundary), weight = "population", ...
+    )
+  }
+  a <- run(aggregate = list(to = 6, keep = "T20"), html = TRUE)
+  expect_identical(a$json, ref_text("aggregate", "expected"))
+  expect_equal(nrow(a$spec$nodes), 6)
+  expect_true("T20" %in% a$spec$nodes$id)
+  expect_identical(unlist(a$spec$meta$params$aggregate$keep), "T20")
+  expect_identical(a$spec$meta$params$aggregate$method, "ward")
+  g <- run(aggregate = list(to = 6, keep = "T20", method = "gravity"))
+  expect_identical(g$spec$meta$params$aggregate$method, "gravity")
+  expect_equal(nrow(g$spec$nodes), 6)
+  expect_true("T20" %in% g$spec$nodes$id)
+  members <- a$spec$meta$aggregation$members
+  expect_true(all(unlist(members, use.names = FALSE) %in% demo_nodes$id))
+  expect_false(anyDuplicated(unlist(members, use.names = FALSE)) > 0)
+  expect_equal(sum(a$spec$nodes$members), nrow(demo_nodes))
+  acc <- a$spec$meta$accounting
+  expect_equal(acc$total, sum(demo_flows$value))
+  expect_equal(acc$routed + acc$internal + acc$filtered + acc$unroutable, acc$total)
+  # A number is `to` alone; `to` at least the number of places changes nothing.
+  plain <- run()
+  expect_identical(run(aggregate = nrow(demo_nodes))$json, plain$json)
+  expect_equal(nrow(run(aggregate = 4)$spec$nodes), 4)
+  # Refusals.
+  expect_error(run(aggregate = 6, group = "district"), class = "milkflow_error")
+  expect_error(run(aggregate = list(to = 6, keep = "nope")), "unknown node", class = "milkflow_error")
+  expect_error(run(aggregate = list(to = 1, keep = c("T01", "T20"))), class = "milkflow_error")
+  expect_error(run(aggregate = "six"), "aggregate")
+  expect_error(run(aggregate = list(to = 6, min_share = 0.1)), "aggregate")
+  expect_error(run(aggregate = list(to = 6, method = "nearest")), "nearest", class = "milkflow_error")
+  expect_error(run(aggregate = list(to = 6, method = 2)), "method")
 })

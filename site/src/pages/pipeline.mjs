@@ -221,6 +221,25 @@ ${grid(c, [
   )}</p>
 </div>
 
+<div class="prose">
+<h3 id="aggregate">${t(
+    "Agregação automática: sem grupos dados",
+    "Automatic aggregation: without given groups",
+    "Agregación automática: sin grupos dados",
+    "Agrégation automatique : sans groupes donnés",
+  )}</h3>
+<p>${t(
+    `Sem <code>groups</code>, <code>aggregate: {"to": 15}</code> (<code>--aggregate 15</code>) funde lugares vizinhos até restarem 15. Vizinhos são as arestas de Gabriel da triangulação de Delaunay com até 4 vezes a mediana delas, contraídas a cada fusão. Pelo método padrão, <code>ward</code>, cada passo funde o par vizinho de menor <code>m<sub>a</sub>·m<sub>b</sub>/(m<sub>a</sub>+m<sub>b</sub>)·d²</code> (d entre os centroides ponderados pelo volume): grupos compactos e de peso parecido, e Recife e Olinda, pesados e colados, se juntam cedo. Com <code>"method": "gravity"</code>, o grupo de menor volume junta-se ao vizinho de maior <code>volume / distância²</code>, e os lugares pesados resistem até o fim. Cada grupo fica na posição e com o nome do seu lugar mais pesado, e o que corre dentro dele vira o seu anel. Os dois métodos são espaciais e ignoram quem troca fluxo com quem. Um lugar sem vizinho próximo (Fernando de Noronha, Natal, as capitais de outros estados) fica sozinho, fora do quadro, e não conta nos 15; as classes de largura se ajustam aos trechos entre os demais.`,
+    `Without <code>groups</code>, <code>aggregate: {"to": 15}</code> (<code>--aggregate 15</code>) merges neighbouring places until 15 remain. Neighbours are the Gabriel edges of the Delaunay triangulation up to 4 times their median, contracted after each merge. With the default method, <code>ward</code>, each step merges the neighbouring pair of least <code>m<sub>a</sub>·m<sub>b</sub>/(m<sub>a</sub>+m<sub>b</sub>)·d²</code> (d between the volume-weighted centroids): compact groups of similar weight, and Recife and Olinda, heavy and side by side, join early. With <code>"method": "gravity"</code>, the group of smallest volume joins the neighbour of largest <code>volume / distance²</code>, and heavy places hold out to the end. Each group sits at the position and takes the name of its heaviest place, and what runs inside it becomes its ring. Both methods are spatial and ignore who exchanges flow with whom. A place without a near neighbour (Fernando de Noronha, Natal, the capitals of other states) stays alone, off the frame, and does not count in the 15; the width classes fit the segments between the others.`,
+    `Sin <code>groups</code>, <code>aggregate: {"to": 15}</code> (<code>--aggregate 15</code>) funde lugares vecinos hasta que quedan 15. Los vecinos son las aristas de Gabriel de la triangulación de Delaunay de hasta 4 veces su mediana, contraídas tras cada fusión. Con el método por defecto, <code>ward</code>, cada paso funde el par vecino de menor <code>m<sub>a</sub>·m<sub>b</sub>/(m<sub>a</sub>+m<sub>b</sub>)·d²</code> (d entre los centroides ponderados por el volumen): grupos compactos y de peso parecido, y Recife y Olinda, pesados y pegados, se unen pronto. Con <code>"method": "gravity"</code>, el grupo de menor volumen se une al vecino de mayor <code>volumen / distancia²</code>, y los lugares pesados resisten hasta el final. Cada grupo queda en la posición y con el nombre de su lugar más pesado, y lo que corre dentro de él se convierte en su anillo. Los dos métodos son espaciales e ignoran quién intercambia flujo con quién. Un lugar sin vecino cercano (Fernando de Noronha, Natal, las capitales de otros estados) queda solo, fuera del cuadro, y no cuenta en los 15; las clases de grosor se ajustan a los tramos entre los demás.`,
+    `Sans <code>groups</code>, <code>aggregate: {"to": 15}</code> (<code>--aggregate 15</code>) fusionne des lieux voisins jusqu’à en laisser 15. Les voisins sont les arêtes de Gabriel de la triangulation de Delaunay d’au plus 4 fois leur médiane, contractées après chaque fusion. Avec la méthode par défaut, <code>ward</code>, chaque pas fusionne la paire voisine de plus petit <code>m<sub>a</sub>·m<sub>b</sub>/(m<sub>a</sub>+m<sub>b</sub>)·d²</code> (d entre les centroïdes pondérés par le volume) : des groupes compacts et de poids voisin, et Recife et Olinda, lourds et accolés, se réunissent tôt. Avec <code>"method": "gravity"</code>, le groupe de plus petit volume rejoint le voisin de plus grand <code>volume / distance²</code>, et les lieux lourds résistent jusqu’au bout. Chaque groupe prend la position et le nom de son lieu le plus lourd, et ce qui circule à l’intérieur devient son anneau. Les deux méthodes sont spatiales et ignorent qui échange du flux avec qui. Un lieu sans voisin proche (Fernando de Noronha, Natal, les capitales d’autres États) reste seul, hors du cadre, et ne compte pas dans les 15 ; les classes d’épaisseur s’ajustent aux tronçons entre les autres.`,
+  )}</p>
+</div>
+${grid(c, [
+    ["fr-boundary", { title: t("REGIC (PE), 214 lugares", "REGIC (PE), 214 places", "REGIC (PE), 214 lugares", "REGIC (PE), 214 lieux") }],
+    ["ag-15", { title: "<code>aggregate: {\"to\": 15}</code>" }],
+  ], 2)}
+
 <h2 id="step-c"><span class="step">(c)</span>${t("Filtro top-k: os pares de projeto", "Top-k filter: the design pairs", "Filtro top-k: los pares de diseño", "Filtre top-k : les paires de conception")}</h2>
 <div class="prose">
 <p>${t(
@@ -757,28 +776,28 @@ ${[
   )}</li>
 </ol>
 <p>${t(
-    "O desenho então mostra uma linha colorida por categoria, com conectores nos nós. Tudo isso, com outra cidade sintética que tem modos de transporte, está em <a href=\"lines.html\">Linhas</a>.",
-    "The drawing then shows one coloured line per category, with connectors at the nodes. All of it, with another synthetic city that has modes of transport, is in <a href=\"lines.html\">Lines</a>.",
-    "El dibujo muestra entonces una línea de color por categoría, con conectores en los nodos. Todo esto, con otra ciudad sintética que tiene modos de transporte, está en <a href=\"lines.html\">Líneas</a>.",
-    "Le dessin montre alors une ligne colorée par catégorie, avec des connecteurs aux nœuds. Tout cela, avec une autre ville synthétique qui a des modes de transport, se trouve dans <a href=\"lines.html\">Lignes</a>.",
+    "O desenho então mostra uma linha colorida por categoria, com conectores nos nós. Tudo isso está em <a href=\"lines.html\">Linhas</a>, com dados reais: a rede de influência das cidades de Pernambuco, uma linha por rede regional.",
+    "The drawing then shows one coloured line per category, with connectors at the nodes. All of it is in <a href=\"lines.html\">Lines</a>, with real data: the network of urban influence in Pernambuco, one line per regional network.",
+    "El dibujo muestra entonces una línea de color por categoría, con conectores en los nodos. Todo esto está en <a href=\"lines.html\">Líneas</a>, con datos reales: la red de influencia de las ciudades de Pernambuco, una línea por red regional.",
+    "Le dessin montre alors une ligne colorée par catégorie, avec des connecteurs aux nœuds. Tout cela se trouve dans <a href=\"lines.html\">Lignes</a>, avec des données réelles : le réseau d’influence des villes du Pernambouc, une ligne par réseau régional.",
   )}</p>
 </div>
 ${c.figure({
     src: "fig/s/l-esq." + c.lang + ".svg",
     alt: t(
-      "Uma cidade sintética com três modos de transporte desenhados como linhas coloridas lado a lado, em traçado esquemático.",
-      "A synthetic city with three modes of transport drawn as coloured lines side by side, on a schematic layout.",
-      "Una ciudad sintética con tres modos de transporte dibujados como líneas de colores lado a lado, en trazado esquemático.",
-      "Une ville synthétique avec trois modes de transport dessinés en lignes colorées côte à côte, en tracé schématique.",
+      "A rede de influência das cidades de Pernambuco com uma linha colorida por rede regional, lado a lado nos corredores, com posições fixas.",
+      "The network of urban influence in Pernambuco with one coloured line per regional network, side by side along the corridors, pinned.",
+      "La red de influencia de las ciudades de Pernambuco con una línea de color por red regional, lado a lado en los corredores, con posiciones fijas.",
+      "Le réseau d’influence des villes du Pernambouc avec une ligne colorée par réseau régional, côte à côte le long des corridors, à positions fixes.",
     ),
     caption: t(
-      "As linhas por categoria no esquemático (de <a href=\"lines.html#maps\">Linhas</a>).",
-      "Lines by category on the schematic layout (from <a href=\"lines.html#maps\">Lines</a>).",
-      "Las líneas por categoría en el esquemático (de <a href=\"lines.html#maps\">Líneas</a>).",
-      "Les lignes par catégorie sur le schéma (tiré de <a href=\"lines.html#maps\">Lignes</a>).",
+      "Uma linha por rede regional da REGIC em Pernambuco, com posições fixas (de <a href=\"lines.html#maps\">Linhas</a>).",
+      "One line per regional network of REGIC in Pernambuco, pinned (from <a href=\"lines.html#maps\">Lines</a>).",
+      "Una línea por red regional de la REGIC en Pernambuco, con posiciones fijas (de <a href=\"lines.html#maps\">Líneas</a>).",
+      "Une ligne par réseau régional de la REGIC au Pernambouc, à positions fixes (tiré de <a href=\"lines.html#maps\">Lignes</a>).",
     ),
     lazy: true,
-  }).replace("<figure", '<figure style="max-width:34rem"')}
+  })}
 `;
   return {
     title: t("Como funciona", "How it works", "Cómo funciona", "Fonctionnement"),

@@ -8,7 +8,7 @@
 //! workspace; otherwise those cases are skipped, saying so.
 
 use milkflow::pipeline::{self, Options};
-use milkflow::svg::{self, Directions, LinesStyle, Rect, Scene, Stroke, Style, Xy};
+use milkflow::svg::{self, Directions, Exits, LinesStyle, Rect, Scene, Stroke, Style, Xy};
 use std::path::PathBuf;
 
 fn workspace() -> PathBuf {
@@ -64,6 +64,13 @@ fn check_on_canvas(scene: &Scene, what: &str) {
             .iter()
             .for_each(|p| inside(*p, 0.0, "arrowhead"));
     }
+    for b in scene.bands() {
+        for e in &b.exits {
+            e.pts
+                .iter()
+                .for_each(|p| inside(*p, e.width / 2.0, "end past the boundary"));
+        }
+    }
     for d in scene.discs().iter().flatten() {
         inside((d.x, d.y), d.ring + 1.8, "symbol");
         if let Some((a, b)) = d.stub {
@@ -95,12 +102,17 @@ const FAR: &str = r#"{"nodes":[
 #[test]
 fn a_map_framed_on_the_boundary_draws_nothing_off_the_canvas() {
     let input = serde_json::from_str(FAR).unwrap();
-    for directions in [Directions::Sum, Directions::Split] {
-        for stroke in [Stroke::Solid, Stroke::Rails] {
+    for (directions, stroke, exits) in [Directions::Sum, Directions::Split]
+        .into_iter()
+        .flat_map(|d| [Stroke::Solid, Stroke::Rails].map(|s| (d, s)))
+        .flat_map(|(d, s)| [Exits::Arrow, Exits::Dashed, Exits::Fade].map(|e| (d, s, e)))
+    {
+        {
             let style = Style {
                 frame_on_boundary: true,
                 directions,
                 stroke,
+                exits,
                 ..Style::default()
             };
             let r = pipeline::run(
@@ -114,16 +126,22 @@ fn a_map_framed_on_the_boundary_draws_nothing_off_the_canvas() {
             .unwrap();
             let st = Style::fitted(&r.spec, &r.style);
             let scene = svg::scene(&r.spec, &st);
-            let what = format!("{directions:?} {stroke:?}");
+            let what = format!("{directions:?} {stroke:?} {exits:?}");
             check_on_canvas(&scene, &what);
             assert_eq!(scene.places_outside(), 2, "{what}");
-            assert!(
-                !scene.exits().is_empty(),
-                "{what}: the corridors that leave end with an arrow"
+            let ends = scene.bands().iter().map(|b| b.exits.len()).sum::<usize>();
+            assert_eq!(
+                (scene.exits().is_empty(), ends == 0),
+                (exits != Exits::Arrow, exits == Exits::Arrow),
+                "{what}: the corridors that leave end with an arrow, dashed or fading"
             );
             let svg = r.svg();
             assert!(svg.contains("2 lugares fora do quadro"), "{what}");
-            assert!(svg.contains("<g class=\"exits\""), "{what}");
+            assert_eq!(
+                svg.contains("<g class=\"exits\""),
+                exits == Exits::Arrow,
+                "{what}"
+            );
             // The pairs figure stops its lines at the same edge.
             let view = scene.view().unwrap();
             let pairs = r.pairs_svg(&vec![true; r.problem.pairs.len()]);
@@ -173,7 +191,9 @@ fn regic_framed_on_the_boundary_stays_on_the_canvas() {
     let scene = svg::scene(&r.spec, &Style::fitted(&r.spec, &r.style));
     check_on_canvas(&scene, "regic");
     assert!(scene.places_outside() > 0);
-    assert!(!scene.exits().is_empty());
+    // The default `exits: fade`: no arrowhead, the strokes go on.
+    assert!(scene.exits().is_empty());
+    assert!(scene.bands().iter().any(|b| !b.exits.is_empty()));
 }
 
 /// Whether the polyline, `w` wide, meets the rectangle.

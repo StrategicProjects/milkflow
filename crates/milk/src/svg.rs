@@ -48,8 +48,9 @@
 //! anchors and leader lines, the title, the legend keys with their texts
 //! in the style's language, the honesty line, the colours and the clip of
 //! the map. [`render`] writes the scene as SVG; [`crate::tikz::render`]
-//! writes the same scene as TikZ (chapter 12). Neither computes geometry
-//! of its own.
+//! writes the same scene as TikZ (chapter 12), and
+//! [`crate::geojson::render`] as GeoJSON in the coordinates of the input
+//! (chapter 13). None computes geometry of its own.
 //!
 //! ## Framing on the boundary
 //!
@@ -63,11 +64,39 @@
 //! - A place whose centre lies outside the view is not drawn (nor its
 //!   label); the honesty line adds `N lugares fora do quadro`.
 //! - A segment that leaves the view is cut at its edge (the longest part
-//!   inside is kept) and ends with an arrowhead in the stroke colour (with
-//!   one colour per direction and one lane alone, in the colour of that
-//!   lane), its tip on the edge, pointing out along the segment, as wide as
-//!   the bundle plus 4 px (at least 6 px) and twice as long as wide (the
-//!   proportion of pic's arrows); the band stops where the arrowhead begins. Its tooltip is the segment's.
+//!   inside is kept). Let `W` be the bundle's width plus 4 px (at least
+//!   6 px). The end goes on `2W + 10` px past the place where the path
+//!   last leaves the boundary (no further than the view's edge), and
+//!   [`Style::exits`] says how that end is drawn:
+//!   - [`Exits::Fade`] (the default): the casing stops at the crossing
+//!     (with round caps, its cap ends there) and every stroke (solid
+//!     band, lane, rail, line) goes on in its own width and fades into
+//!     the paper (the background; the halo colour over a base map): one
+//!     piece per 3 px of its length, rounded, from 6 to 16, piece `i` of
+//!     `n` in its colour (already faded by volume with `fade`) mixed
+//!     `(i + ½) / n` of the way to the paper, butt ends, each piece but
+//!     the last running 0.5 px under the next so no seam shows. Opaque
+//!     colours, not opacity: the same in the SVG, the TikZ picture and
+//!     the GeoJSON, and nothing adds up under `corridor_opacity`.
+//!   - [`Exits::Dashed`]: the casing stops as above; every stroke stops
+//!     at the crossing (with round caps, its cap ends there) and goes on,
+//!     in its own colour and width, as dashes with butt ends: a gap at
+//!     the crossing, then dashes of `clamp(2w, 4, 8)` px and gaps of
+//!     `clamp(w, 2.5, 5)` px, `w` the widest stroke of the bundle, so the
+//!     lines of a bundle are dashed together; as many whole dashes as fit
+//!     the centre line's end (at least one).
+//!   - [`Exits::Arrow`]: the band stops `2W` px short of the end, which
+//!     carries an arrowhead in the stroke colour (with one colour per
+//!     direction and one lane alone, in the colour of that lane), its tip
+//!     at the end, pointing out along the segment, `W` wide and twice as
+//!     long as wide (the proportion of pic's arrows). Where the part
+//!     inside is short, the arrowhead is shortened to three quarters of
+//!     it. The arrowhead's tooltip is the segment's.
+//!
+//!   With split lanes the separator between them stops at the crossing
+//!   too. The dashed and fading ends are part of their band
+//!   ([`Band::exits`]), drawn right after its strokes, in its `g.seg`
+//!   group (an end of a line as `path.line.exit` with `data-cat`).
 //! - No connector of the lines mode passes through a node outside the
 //!   view.
 //! - In [`render_pairs`] a pair line stops at the same edge.
@@ -125,7 +154,9 @@
 //! In the lines mode the connectors at the nodes (each on its casing), then
 //! the ends of lines drawn over them, go between 3 and 4, over every
 //! segment and under the places. With `frame_on_boundary`, the arrowheads
-//! at the edge of the map come after the junction dots, in the same group.
+//! at the edge of the map ([`Exits::Arrow`]) come after the junction dots,
+//! in the same group; dashed or fading ends come right after the strokes
+//! of their band.
 //!
 //! One colour, the accent, carries the corridors; everything else is ink or
 //! grey. Volume is never coded by colour: it is the stroke width. The one
@@ -338,20 +369,69 @@
 //!   another at a node is cut cleanly, and the connectors go under the
 //!   place symbol: `<path class="link" data-cat="I" data-node="V">` (a
 //!   `<g class="link">` of pieces when it tapers) and `class="link-casing"`.
-//!   A line that ends at a node is trimmed to the edge of the symbol's
-//!   halo (`√(r² − o²)` for a lane at offset `o`), so it ends at the
-//!   symbol and not under it.
+//! - **Ends at a place.** A line that ends at a place *converges to its
+//!   centre*, so that the lines that stop there enter the symbol and the
+//!   ones that pass keep their lanes beside it. Its lane stops at
+//!   `ρ + 3 s` px from the node (`+ 2R` with bevels when `s > 0`, `R` the
+//!   corner radius), `s = max(0, a − 0.75 ρ)`, `ρ` the radius of the
+//!   symbol (with its ring; a grown station's) and `a` the farthest any
+//!   line stopping there from that segment lies aside of the centre
+//!   (measured across the centre line's heading into the node; the lines
+//!   of a bundle start together and fan in without crossing), never more
+//!   than 40% of the lane; a lane within three quarters of the radius
+//!   already meets the symbol squarely and runs on to it straight. From
+//!   there a cubic Bézier tangent to the lane (handle 0.5 of the chord)
+//!   reaches the place's centre along the centre line's heading (handle
+//!   0.3), as a polyline of 16 pieces. With [`Corners::Mitre`] and
+//!   [`Corners::Bevel`] (and so in the usual orthogonal figure, drawn with
+//!   bevels) straight pieces: on along the lane for `2R` (bevels only),
+//!   obliquely to the point `ρ` before the centre on the centre line, and
+//!   along it into the centre, under the symbol; with bevels both bends
+//!   are cut by a straight piece of up to `R` each side (as the bevel cuts
+//!   a bend), so the line leaves its lane without a notch and arrives in
+//!   line with the segment; mitres keep plain corners. The oblique pieces
+//!   of a bundle all aim at the same point: a fan of rays that does not
+//!   cross (a jog of horizontal and vertical pieces was rejected, as every
+//!   line of the bundle would turn on the same cross line and the jogs
+//!   would lie on top of each other). The stretch keeps the lane's width
+//!   and is part of the line (its stroke, its GeoJSON feature, its TikZ
+//!   path end at the node's position). Lines converge only to the places
+//!   they meet (not to a junction, not at an exit cut by the frame: those
+//!   are trimmed, as before, to the edge of the symbol's halo, `√(r² −
+//!   o²)` for a lane at offset `o`). With many lines and a small symbol
+//!   they overlap before reaching it (a bundle much wider than the symbol
+//!   cannot meet it in a point without overlap); their casings keep them
+//!   apart (below).
+//! - **Lines that stop and go on.** At a hub of its category a line both
+//!   continues (connectors to its other segments) and carries flow that
+//!   starts or ends there (`ends_a`, `ends_b` of the spec). When that
+//!   share is at least [`STOP_SHARE`] (5%) of the line's volume on the
+//!   segment, the line also gets a *branch* into the place: the same
+//!   converging stretch as a line that ends there, leaving the lane at the
+//!   same distance (or where the lane stops for its connectors, if that is
+//!   farther), so it fans in with the lines that end there; its lane and
+//!   connectors are as before. Below 5% the stop is too small to show and
+//!   the line just passes. A line gets at most one branch per place, even
+//!   when it stops there from several segments: the one from the segment
+//!   where it stops the most (on a tie, the lowest segment index), so a
+//!   hub where many lines stop and go on stays legible. The branch is a
+//!   [`LineEnd`], drawn over the connectors on its casing.
 //! - **Order at a node.** The connectors of a node are drawn from the
 //!   sharpest turn to the straightest (by the cosine between the heading
 //!   in and the heading out), so a line that runs straight through stays
 //!   whole on top and each casing cuts the turns under it cleanly. A line
-//!   that *ends* at a node where connectors pass has its last stretch (as
-//!   far as a continuing line is trimmed there, at most half its lane)
-//!   drawn again over the connectors, on its own casing with butt ends
-//!   (`<path class="link line-end">` on a `class="link-casing line-end"`):
-//!   the casings of the connectors no longer notch its end into a step
-//!   beside the symbol. The order of the lines across each bundle is not
-//!   changed.
+//!   that *ends* at a node where connectors pass, or at a place where
+//!   another line also converges (a branch counts), has its last stretch
+//!   drawn again over
+//!   the connectors, on its own casing with butt ends (`<path class="link
+//!   line-end">` on a `class="link-casing line-end"`): its converging
+//!   stretch and the lane as far as a continuing line is trimmed there
+//!   (at a junction, that far alone, at most half its lane). The casings
+//!   of the connectors no longer notch it, it crosses the passing lines
+//!   cleanly on its way in, and the lines of a fan are told apart: at
+//!   each node the ends go from the one that starts farthest aside to the
+//!   nearest, so the inner lines lie on top. The order of the lines
+//!   across each bundle is not changed.
 //! - **Station.** The place keeps its circle: a capsule across the
 //!   bundle was tried on paper and dropped, as places here have lines in
 //!   many directions (a capsule fits one), and the circle on its halo
@@ -522,6 +602,17 @@
 //! wider fallbacks (DejaVu Sans is about 10% wider) can make neighbouring
 //! labels touch.
 //!
+//! That is the default font profile, [`FontProfile::Helvetica`]. The
+//! other, [`FontProfile::Go`], measures with the advance widths of the Go
+//! font, regular and bold, read from the font files (ASCII, Latin-1 and a
+//! few punctuation marks; `tools/go_metrics.py` generates the tables; any
+//! other character 0.6 em, 0.65 in bold), and declares `font-family` Go.
+//! It is the font `rpic-render` embeds when the command line writes a PDF
+//! (`--pdf`): measured with the font that is drawn, the labels keep inside
+//! their halos and clear of each other. The profile is set before the
+//! layout, so the labels, the legend rows and the canvas follow it. It is
+//! a field of the Rust API only, not read from JSON.
+//!
 //! ## Numbers
 //!
 //! Coordinates are written with one decimal and widths with two, so equal
@@ -623,8 +714,8 @@ pub struct Style {
     /// Frame the drawing on the boundary alone, when there is one: places
     /// far outside it (a destination in another state) are not drawn and
     /// counted in the honesty line, and the segments towards them end at
-    /// the edge of the map with an arrowhead (see the chapter, "Framing on
-    /// the boundary").
+    /// the edge of the map as [`Style::exits`] says (see the chapter,
+    /// "Framing on the boundary").
     pub frame_on_boundary: bool,
     /// A named accent colour, tuned for each theme (see the chapter,
     /// "Palettes"). `None` takes the theme's own; an explicit `accent`
@@ -651,6 +742,9 @@ pub struct Style {
     pub fade: f64,
     /// The symbol of a place.
     pub place_shape: PlaceShape,
+    /// How a segment cut at the edge of a map framed on the boundary
+    /// ends (see the chapter, "Framing on the boundary").
+    pub exits: Exits,
     /// Width of one rail of [`Stroke::Rails`], px. Positive.
     #[serde(deserialize_with = "positive")]
     pub rail_width: f64,
@@ -672,6 +766,35 @@ pub struct Style {
     pub line_colours: Vec<String>,
     /// The language of the fixed texts: legend, honesty line, tooltips.
     pub lang: Lang,
+    /// The font the text widths are measured with, and the `font-family`
+    /// of the SVG (see the chapter, "Text width estimate"). Not read from
+    /// JSON: only the Rust API sets it (the command line's `--pdf`).
+    #[serde(skip)]
+    pub font: FontProfile,
+}
+
+/// The font a figure is measured and drawn with (see the chapter, "Text
+/// width estimate").
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum FontProfile {
+    /// Helvetica's widths; `font-family` Helvetica Neue, Helvetica, Arial,
+    /// sans-serif: for browsers and other SVG renderers.
+    #[default]
+    Helvetica,
+    /// The Go font's widths (regular and bold); `font-family` Go,
+    /// sans-serif: for the PDF of the command line, which `rpic-render`
+    /// draws with the Go font it embeds.
+    Go,
+}
+
+impl FontProfile {
+    /// The `font-family` of the SVG.
+    fn family(self) -> &'static str {
+        match self {
+            FontProfile::Helvetica => FONT,
+            FontProfile::Go => "Go, sans-serif",
+        }
+    }
 }
 
 /// Whether the lines of the categories are drawn (see the chapter, "The
@@ -836,6 +959,7 @@ impl Default for Style {
             corner_radius: 12.0,
             fade: 0.0,
             place_shape: PlaceShape::Circle,
+            exits: Exits::Fade,
             rail_width: RAIL,
             rail_gap: RAIL_GAP,
             max_rails: MAX_RAILS,
@@ -843,6 +967,7 @@ impl Default for Style {
             line_width: LineWidth::Fixed,
             line_colours: Vec::new(),
             lang: Lang::Pt,
+            font: FontProfile::Helvetica,
         }
     }
 }
@@ -910,6 +1035,23 @@ pub enum PlaceShape {
     Circle,
     /// A square with rounded corners, of the same area as the circle.
     Square,
+}
+
+/// How a segment that leaves a map framed on the boundary ends past the
+/// place where it crosses the boundary (see the chapter, "Framing on the
+/// boundary").
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Exits {
+    /// The band stops at the base of an arrowhead pointing out of the
+    /// map: the former look.
+    Arrow,
+    /// Every stroke goes on past the crossing as a short dashed piece, in
+    /// its own colour and width.
+    Dashed,
+    /// Every stroke goes on past the crossing and fades into the paper.
+    #[default]
+    Fade,
 }
 
 /// The colour scheme of a figure (see the chapter, "Themes").
@@ -1712,7 +1854,7 @@ fn pair_width(v: f64, spec: &FlowSpec, style: &Style) -> f64 {
     }
 }
 
-fn class_width(style: &Style, class: u8) -> f64 {
+pub(crate) fn class_width(style: &Style, class: u8) -> f64 {
     let w = &style.class_widths;
     match w.get(class as usize).or(w.last()) {
         Some(&x) if x.is_finite() && x > 0.0 => x,
@@ -1916,11 +2058,82 @@ fn char_em(c: char) -> f64 {
     }
 }
 
-/// Estimated width of `text` at `size` px (see the chapter).
-fn text_width(text: &str, size: f64, bold: bool) -> f64 {
-    let em: f64 = text.chars().map(char_em).sum();
-    em * size * if bold { 1.08 } else { 1.0 }
+/// Estimated width of `text` at `size` px with `font` (see the chapter).
+fn text_width(text: &str, size: f64, bold: bool, font: FontProfile) -> f64 {
+    match font {
+        FontProfile::Helvetica => {
+            let em: f64 = text.chars().map(char_em).sum();
+            em * size * if bold { 1.08 } else { 1.0 }
+        }
+        FontProfile::Go => {
+            let em: f64 = text.chars().map(|c| go_em(c, bold)).sum();
+            em * size
+        }
+    }
 }
+
+/// Advance width of `c` in the Go font, in ems: the tables below for
+/// ASCII, Latin-1 and a few punctuation marks; any other character 0.6 em
+/// (0.65 in bold).
+fn go_em(c: char, bold: bool) -> f64 {
+    let (ascii, latin1, other) = if bold {
+        (&GO_BOLD_ASCII, &GO_BOLD_LATIN1, &GO_BOLD_OTHER)
+    } else {
+        (&GO_REGULAR_ASCII, &GO_REGULAR_LATIN1, &GO_REGULAR_OTHER)
+    };
+    let thousandths = match c {
+        ' '..='~' => Some(ascii[c as usize - 32]),
+        '\u{a0}'..='ÿ' => Some(latin1[c as usize - 0xA0]),
+        _ => other.iter().find(|(o, _)| *o == c).map(|(_, w)| *w),
+    };
+    match thousandths {
+        Some(t) => f64::from(t) / 1000.0,
+        None if bold => 0.65,
+        None => 0.6,
+    }
+}
+
+// Generated by tools/go_metrics.py from rpic-render 0.19.1 fonts/; do not edit.
+/// Go Regular advance widths, in thousandths of an em, for ' ' ..= '~'.
+const GO_REGULAR_ASCII: [u16; 95] = [
+    278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 584, 584, 316, 584, 316, 278, 556, 556, 556,
+    556, 556, 556, 556, 556, 556, 556, 306, 306, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667,
+    611, 778, 722, 399, 496, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667,
+    667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 247, 253, 500,
+    268, 833, 556, 556, 556, 556, 333, 500, 283, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,
+];
+/// Go Regular advance widths for '\u{a0}' ..= 'ÿ'.
+const GO_REGULAR_LATIN1: [u16; 96] = [
+    278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 556, 400, 584, 333,
+    333, 333, 556, 537, 267, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667,
+    1000, 722, 667, 667, 667, 667, 399, 399, 399, 399, 727, 722, 778, 778, 778, 778, 778, 584, 778,
+    722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556,
+    247, 247, 247, 247, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556,
+    500,
+];
+/// Go Regular: other characters.
+const GO_REGULAR_OTHER: [(char, u16); 5] =
+    [('–', 500), ('—', 1000), ('·', 267), ('’', 222), ('‘', 222)];
+/// Go Bold advance widths, in thousandths of an em, for ' ' ..= '~'.
+const GO_BOLD_ASCII: [u16; 95] = [
+    278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 558, 584, 278, 584, 278, 278, 556, 556, 556,
+    556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667,
+    611, 778, 722, 453, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667,
+    667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 289, 288, 556,
+    298, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,
+];
+/// Go Bold advance widths for '\u{a0}' ..= 'ÿ'.
+const GO_BOLD_LATIN1: [u16; 96] = [
+    278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 556, 400, 584, 495,
+    495, 333, 611, 556, 277, 333, 495, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722,
+    1000, 722, 667, 667, 667, 667, 453, 453, 453, 453, 722, 722, 778, 778, 778, 778, 778, 584, 778,
+    722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556,
+    289, 289, 289, 289, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611,
+    556,
+];
+/// Go Bold: other characters.
+const GO_BOLD_OTHER: [(char, u16); 5] =
+    [('–', 556), ('—', 1000), ('·', 277), ('’', 278), ('‘', 278)];
 
 /// Escape for XML text and attribute values; drops the control characters
 /// XML 1.0 does not allow.
@@ -2156,7 +2369,8 @@ pub struct Scene<'a> {
     /// The colour of each category of the legend, in the lines mode.
     line_colours: Vec<String>,
     /// In the lines mode, each lane of each segment as drawn: trimmed at
-    /// the nodes (see the chapter, "Continuity at the nodes"); empty when
+    /// the nodes, and run on to the centre of each place where its line
+    /// ends (see the chapter, "Continuity at the nodes"); empty when
     /// nothing is left of it.
     shown: Vec<Vec<Vec<Xy>>>,
     /// The connectors through the nodes, in drawing order.
@@ -2198,9 +2412,12 @@ pub struct Scene<'a> {
     /// The ends of segments cut at the edge of `view`: the point on the
     /// edge and the direction of travel out of the map.
     exits: Vec<Exit>,
+    /// With [`Exits::Dashed`] and [`Exits::Fade`]: the ends of segments
+    /// cut at the edge of `view`, where their strokes go on outside.
+    cuts: Vec<Cut>,
     /// In the lines mode, the last stretch of each line that ends at a
-    /// node where connectors pass: drawn over them (see the chapter,
-    /// "Continuity at the nodes").
+    /// node where connectors pass or other lines converge: drawn over
+    /// them (see the chapter, "Continuity at the nodes").
     ends: Vec<LineEnd>,
 }
 
@@ -2247,6 +2464,42 @@ pub struct Band {
     /// The tooltip of the whole segment, when the strokes have none
     /// (rails).
     pub tooltip: Option<String>,
+    /// With [`Exits::Dashed`] or [`Exits::Fade`], at an end cut at the
+    /// edge of the map: what each stroke draws past the place where the
+    /// segment leaves the boundary, drawn after the strokes, with butt
+    /// caps and no casing.
+    pub exits: Vec<ExitStroke>,
+}
+
+/// A piece of a stroke past the place where its segment leaves the
+/// boundary ([`Exits::Dashed`], [`Exits::Fade`]): it starts at the
+/// crossing (dashed: one gap past it) and runs out along the segment.
+#[derive(Debug, Clone)]
+pub struct ExitStroke {
+    pub pts: Vec<Xy>,
+    /// The width of the stroke it continues.
+    pub width: f64,
+    pub colour: String,
+    /// The role of the stroke it continues.
+    pub role: Role,
+    /// [`Exits::Dashed`]: the length of a dash and of a gap, px, the
+    /// pattern starting with a dash at the first point, one gap past the
+    /// crossing (where the stroke inside stops).
+    pub dash: Option<(f64, f64)>,
+    /// [`Exits::Fade`]: the index of the piece from the crossing (0 at
+    /// the crossing) and how many pieces the end has.
+    pub step: Option<(usize, usize)>,
+}
+
+/// An end of a segment cut at the edge of the view, with
+/// [`Exits::Dashed`] or [`Exits::Fade`]: the point where the stroke
+/// leaves the boundary, on the undrawn path.
+#[derive(Debug, Clone)]
+struct Cut {
+    segment: usize,
+    /// Whether the cut end is the end of the path (else its start).
+    at_end: bool,
+    at: Xy,
 }
 
 /// The end of a segment cut at the edge of the map with
@@ -2283,7 +2536,8 @@ impl Exit {
 }
 
 /// The last stretch of a line that ends at a node (lines mode), drawn on
-/// a casing over the connectors that pass there.
+/// a casing over the connectors that pass there and the other lines
+/// that converge there; at a place it ends at the place's centre.
 #[derive(Debug, Clone)]
 pub struct LineEnd {
     /// Index of the node.
@@ -2438,7 +2692,7 @@ fn layout(spec: &FlowSpec, style: &Style) -> Layout {
     }
     let (mut x, mut row) = (m, 0usize);
     for key in items {
-        let width = key_width(&key, small, words);
+        let width = key_width(&key, small, words, style.font);
         if x + width > w - m && x > m {
             x = m;
             row += 1;
@@ -2539,6 +2793,7 @@ impl<'a> Scene<'a> {
             view: None,
             outside: 0,
             exits: Vec::new(),
+            cuts: Vec::new(),
             ends: Vec::new(),
             style,
         };
@@ -2657,6 +2912,28 @@ impl<'a> Scene<'a> {
         self.view
     }
 
+    /// The canvas point of spec coordinates `p` (y up): the uniform map
+    /// of the frame (see the chapter, "Canvas").
+    pub fn map(&self, p: [f64; 2]) -> Xy {
+        self.frame.map(p)
+    }
+
+    /// The spec coordinates (y up) of canvas point `p`: the inverse of
+    /// [`Scene::map`].
+    pub fn unmap(&self, p: Xy) -> [f64; 2] {
+        let f = &self.frame;
+        [
+            f.min_x + (p.0 - f.ox) / f.scale,
+            f.max_y - (p.1 - f.oy) / f.scale,
+        ]
+    }
+
+    /// Spec (input-coordinate) units per canvas px: what a length of the
+    /// canvas measures in the coordinates of the input.
+    pub fn per_px(&self) -> f64 {
+        1.0 / self.frame.scale
+    }
+
     /// How many places fall outside [`Scene::view`] and are not drawn.
     pub fn places_outside(&self) -> usize {
         self.outside
@@ -2703,7 +2980,9 @@ impl<'a> Scene<'a> {
         &self.ends
     }
 
-    /// The arrowheads where a segment leaves the map (`frame_on_boundary`).
+    /// The arrowheads where a segment leaves the map (`frame_on_boundary`
+    /// with [`Exits::Arrow`]; none with the other [`Exits`], whose ends
+    /// are in [`Band::exits`]).
     pub fn exits(&self) -> &[Exit] {
         &self.exits
     }
@@ -2935,12 +3214,13 @@ impl<'a> Scene<'a> {
     }
 
     /// Cut every segment that leaves `view` at its edge (see the chapter,
-    /// "Framing on the boundary"): the longest part inside is kept, and
-    /// each end cut at the edge becomes an [`Exit`], the band stopping
-    /// the length of the arrowhead short of it. Such an end is shortened
-    /// to a head and [`EXIT_STUB`] after the place where the path last
-    /// leaves the boundary: an arrow at the edge of the map, not a line
-    /// to the edge of the picture.
+    /// "Framing on the boundary"): the longest part inside is kept. Such
+    /// an end is shortened to a head and [`EXIT_STUB`] after the place
+    /// where the path last leaves the boundary: an end at the edge of the
+    /// map, not a line to the edge of the picture. With [`Exits::Arrow`]
+    /// each end cut at the edge becomes an [`Exit`], the band stopping the
+    /// length of the arrowhead short of it; with the others it becomes a
+    /// [`Cut`] where the path last leaves the boundary.
     fn cut_at_view(&mut self, view: Rect) {
         let rings: Vec<Vec<Xy>> = self
             .spec
@@ -2954,6 +3234,7 @@ impl<'a> Scene<'a> {
             })
             .collect();
         let mut exits = Vec::new();
+        let mut cuts = Vec::new();
         for k in 0..self.paths.len() {
             let p = &self.paths[k];
             if p.len() < 2 || p.iter().all(|q| view.holds(*q)) {
@@ -2977,7 +3258,11 @@ impl<'a> Scene<'a> {
             // An end cut at the edge of the view does not run all the way
             // there: it stops a head and a little after the place where
             // the path last leaves the boundary.
-            let stub = head + EXIT_STUB;
+            let stub = if self.style.exits == Exits::Arrow {
+                head + EXIT_STUB
+            } else {
+                outside_length(width)
+            };
             if c1 {
                 if let Some(d) = last_leaving(&pts, &rings) {
                     let over = length(&pts) - d - stub;
@@ -2997,6 +3282,36 @@ impl<'a> Scene<'a> {
             }
             if pts.len() < 2 {
                 self.paths[k] = Vec::new();
+                continue;
+            }
+            if self.style.exits != Exits::Arrow {
+                // The strokes run on to the end; they change past the
+                // place where the path last leaves the boundary, no more
+                // than three eighths of the path from the end.
+                let len = length(&pts);
+                let ends = f64::from(u8::from(c0) + u8::from(c1)).max(1.0);
+                let most = (0.75 * len / ends).min(stub);
+                for at_end in [false, true] {
+                    if (at_end && !c1) || (!at_end && !c0) {
+                        continue;
+                    }
+                    let run: Vec<Xy> = if at_end {
+                        pts.clone()
+                    } else {
+                        pts.iter().rev().copied().collect()
+                    };
+                    let out = last_leaving(&run, &rings).map_or(most, |d| (len - d).min(most));
+                    if out > 0.0 {
+                        if let Some(&at) = trim(&run, 0.0, out).last() {
+                            cuts.push(Cut {
+                                segment: k,
+                                at_end,
+                                at,
+                            });
+                        }
+                    }
+                }
+                self.paths[k] = pts;
                 continue;
             }
             let toward = match lanes.as_slice() {
@@ -3040,6 +3355,7 @@ impl<'a> Scene<'a> {
             };
         }
         self.exits = exits;
+        self.cuts = cuts;
     }
 
     fn make_discs(&self) -> Vec<Option<Disc>> {
@@ -3276,7 +3592,8 @@ impl<'a> Scene<'a> {
         let _ = writeln!(
             s,
             "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\" \
-             font-family=\"{FONT}\" role=\"img\">",
+             font-family=\"{f}\" role=\"img\">",
+            f = st.font.family(),
             w = n1(st.width),
             h = n1(self.height)
         );
@@ -3707,15 +4024,164 @@ impl<'a> Scene<'a> {
                         l.colour = self.faded(&l.colour, g.flow_ab + g.flow_ba);
                     }
                 }
+                let mut casings = casings;
+                let exits = self.exit_strokes(k, &mut casings, &mut strokes);
                 Band {
                     segment: k,
                     centre: self.drawn[k].clone(),
                     casings,
                     strokes,
                     tooltip,
+                    exits,
                 }
             })
             .collect()
+    }
+
+    /// Where the drawn centre of segment `k` meets each of its cuts
+    /// ([`Exits::Dashed`], [`Exits::Fade`]): whether at the end of the
+    /// path, the point, and the unit direction out of the map there.
+    fn cut_planes(&self, k: usize) -> Vec<(bool, Xy, Xy)> {
+        let c = &self.drawn[k];
+        self.cuts
+            .iter()
+            .filter(|x| x.segment == k)
+            .filter_map(|x| {
+                let mut best: Option<(f64, Xy, Xy)> = None;
+                for w in c.windows(2) {
+                    let (u, l) = unit_vec(w[0], w[1]);
+                    if !(l.is_finite() && l > 0.0) {
+                        continue;
+                    }
+                    let t = ((x.at.0 - w[0].0) * u.0 + (x.at.1 - w[0].1) * u.1).clamp(0.0, l);
+                    let q = (w[0].0 + u.0 * t, w[0].1 + u.1 * t);
+                    let d = (q.0 - x.at.0).powi(2) + (q.1 - x.at.1).powi(2);
+                    // Ties go to the piece nearer the cut end.
+                    let better = best.is_none_or(|b| if x.at_end { d <= b.0 } else { d < b.0 });
+                    if better {
+                        best = Some((d, q, u));
+                    }
+                }
+                best.map(|(_, q, u)| (x.at_end, q, if x.at_end { u } else { (-u.0, -u.1) }))
+            })
+            .collect()
+    }
+
+    /// With [`Exits::Dashed`] or [`Exits::Fade`]: the strokes and casings
+    /// of segment `k` cut where it leaves the boundary, and what the
+    /// strokes draw past that (see the chapter, "Framing on the
+    /// boundary"). A casing stops there (with round caps, its cap ends
+    /// there); a stroke goes on, dashed or fading.
+    fn exit_strokes(
+        &self,
+        k: usize,
+        casings: &mut Vec<(Vec<Xy>, f64)>,
+        strokes: &mut Vec<BandStroke>,
+    ) -> Vec<ExitStroke> {
+        let mut out = Vec::new();
+        let round = self.style.corners != Corners::Mitre;
+        for (at_end, at, u) in self.cut_planes(k) {
+            for (pts, w) in casings.iter_mut() {
+                if let Some((inside, _)) = split_across(pts, at_end, at, u) {
+                    let cap = if round { *w / 2.0 } else { 0.0 };
+                    *pts = if at_end {
+                        trim(&inside, 0.0, cap)
+                    } else {
+                        trim(&inside, cap, 0.0)
+                    };
+                }
+            }
+            casings.retain(|(pts, _)| pts.len() >= 2);
+            let mut pieces: Vec<(Vec<Xy>, f64, String, Role)> = Vec::new();
+            for l in strokes.iter_mut() {
+                if let Some((inside, outside)) = split_across(&l.pts, at_end, at, u) {
+                    // Dashed, a round cap would run into the first gap: it
+                    // ends at the crossing. Fading, the first piece covers
+                    // it.
+                    let cap = if round && self.style.exits == Exits::Dashed {
+                        l.width / 2.0
+                    } else {
+                        0.0
+                    };
+                    l.pts = if at_end {
+                        trim(&inside, 0.0, cap)
+                    } else {
+                        trim(&inside, cap, 0.0)
+                    };
+                    pieces.push((outside, l.width, l.colour.clone(), l.role));
+                }
+            }
+            strokes.retain(|l| l.pts.len() >= 2);
+            if pieces.is_empty() {
+                continue;
+            }
+            match self.style.exits {
+                Exits::Dashed => {
+                    // One pattern for the bundle, from its widest stroke:
+                    // a gap at the crossing (the band visibly stops at
+                    // the boundary), then whole dashes and gaps, as many
+                    // as fit the centre line's piece outside (at least
+                    // one).
+                    let w = pieces.iter().map(|p| p.1).fold(0.0, f64::max);
+                    let (on, off) = dash_of(w);
+                    let centre = split_across(&self.drawn[k], at_end, at, u)
+                        .map_or(0.0, |(_, o)| length(&o));
+                    let n = (centre / (on + off)).floor().max(1.0);
+                    let total = n * on + (n - 1.0) * off;
+                    for (pts, width, colour, role) in pieces {
+                        let len = length(&pts);
+                        if len <= off {
+                            continue;
+                        }
+                        let pts = trim(&pts, off, (len - off - total).max(0.0));
+                        if pts.len() >= 2 {
+                            out.push(ExitStroke {
+                                pts,
+                                width,
+                                colour,
+                                role,
+                                dash: Some((on, off)),
+                                step: None,
+                            });
+                        }
+                    }
+                }
+                Exits::Fade => {
+                    // Into the paper; over a base map, into the halo.
+                    let paper = self.pal.background.as_ref().unwrap_or(&self.pal.halo);
+                    for (pts, width, colour, role) in pieces {
+                        let len = length(&pts);
+                        let steps = ((len / FADE_STEP).round() as usize)
+                            .clamp(FADE_STEPS_MIN, FADE_STEPS_MAX);
+                        let n = steps as f64;
+                        for i in 0..steps {
+                            let s0 = len * i as f64 / n;
+                            // Each piece but the last runs a little under
+                            // the next: no seam between them.
+                            let s1 = if i + 1 == steps {
+                                len
+                            } else {
+                                (len * (i + 1) as f64 / n + FADE_OVERLAP).min(len)
+                            };
+                            let piece = trim(&pts, s0, len - s1);
+                            if piece.len() < 2 {
+                                continue;
+                            }
+                            out.push(ExitStroke {
+                                pts: piece,
+                                width,
+                                colour: mix(&colour, paper, (i as f64 + 0.5) / n),
+                                role,
+                                dash: None,
+                                step: Some((i, steps)),
+                            });
+                        }
+                    }
+                }
+                Exits::Arrow => {}
+            }
+        }
+        out
     }
 
     fn segments(&self, s: &mut String) {
@@ -3821,6 +4287,22 @@ impl<'a> Scene<'a> {
                     }
                 }
             }
+            for e in &b.exits {
+                let class = match e.role {
+                    Role::Line { cat } => format!("line exit\" data-cat=\"{cat}"),
+                    _ => "exit".to_string(),
+                };
+                let dash = e.dash.map_or(String::new(), |(on, off)| {
+                    format!(" stroke-dasharray=\"{} {}\"", n2(on), n2(off))
+                });
+                let _ = writeln!(
+                    s,
+                    "<path class=\"{class}\" d=\"{}\" stroke=\"{}\" stroke-width=\"{}\" stroke-linecap=\"butt\"{dash}/>",
+                    self.d(e.pts.iter().copied()),
+                    esc(&e.colour),
+                    n2(e.width)
+                );
+            }
             s.push_str("</g>\n");
         }
         s.push_str("</g>\n");
@@ -3896,7 +4378,14 @@ impl<'a> Scene<'a> {
             let (g, p) = (&spec.segments[k], &self.drawn[k]);
             let (u0, _) = unit_vec(p[0], p[1]);
             let (u1, _) = unit_vec(p[p.len() - 1], p[p.len() - 2]);
-            let line = trim(p, cut(g.a, k, u0), cut(g.b, k, u1));
+            let mut line = trim(p, cut(g.a, k, u0), cut(g.b, k, u1));
+            // Past the place where the segment leaves the boundary the
+            // lanes are dashed or fade: the line between them stops there.
+            for (at_end, at, u) in self.cut_planes(k) {
+                if let Some((inside, _)) = split_across(&line, at_end, at, u) {
+                    line = inside;
+                }
+            }
             if line.len() >= 2 {
                 lines.push(line);
             }
@@ -4592,7 +5081,7 @@ impl Placer<'_> {
             self.style.font_size
         };
         let text = self.spec.nodes[i].label.trim().to_string();
-        let w = text_width(&text, fs, bold);
+        let w = text_width(&text, fs, bold, self.style.font);
         Text {
             bold,
             text,
@@ -5193,6 +5682,79 @@ fn arc(c: Xy, r: f64, a: Xy, b: Xy, depth: u32, out: &mut Vec<Xy>) {
 /// besides its head, px.
 const EXIT_STUB: f64 = 10.0;
 
+/// With [`Exits::Dashed`] and [`Exits::Fade`]: how far past the place
+/// where it leaves the boundary a segment goes on, for a bundle whose
+/// arrowhead would be `width` wide (the length of the arrow's stub and
+/// head).
+fn outside_length(width: f64) -> f64 {
+    EXIT_RATIO * width + EXIT_STUB
+}
+
+/// Least and most length of a dash and of a gap of [`Exits::Dashed`],
+/// px: a thin line does not dissolve into dots, a wide band still shows
+/// a few dashes.
+const DASH_MIN: f64 = 4.0;
+const DASH_MAX: f64 = 8.0;
+const GAP_MIN: f64 = 2.5;
+const GAP_MAX: f64 = 5.0;
+
+/// Length of a piece of an end that fades ([`Exits::Fade`]), px, before
+/// the count is rounded and kept within [`FADE_STEPS_MIN`] and
+/// [`FADE_STEPS_MAX`].
+const FADE_STEP: f64 = 3.0;
+pub const FADE_STEPS_MIN: usize = 6;
+pub const FADE_STEPS_MAX: usize = 16;
+/// How far each piece of a fading end runs under the next, px.
+const FADE_OVERLAP: f64 = 0.5;
+
+/// Dash and gap of [`Exits::Dashed`] for a bundle whose widest stroke is
+/// `w` px wide.
+fn dash_of(w: f64) -> (f64, f64) {
+    let w = if w.is_finite() { w.max(0.0) } else { 0.0 };
+    (
+        (2.0 * w).clamp(DASH_MIN, DASH_MAX),
+        w.clamp(GAP_MIN, GAP_MAX),
+    )
+}
+
+/// `pts` split where it last crosses (from the end of the path when
+/// `at_end`, else from its start) the line through `at` across the unit
+/// direction `u`, going out along `u`: the part inside, in the order of
+/// `pts`, and the part outside, from the crossing out. A polyline wholly
+/// on the outer side is all outside (the part inside empty); `None` when
+/// it lies on the inner side.
+fn split_across(pts: &[Xy], at_end: bool, at: Xy, u: Xy) -> Option<(Vec<Xy>, Vec<Xy>)> {
+    let run: Vec<Xy> = if at_end {
+        pts.to_vec()
+    } else {
+        pts.iter().rev().copied().collect()
+    };
+    let side = |p: Xy| (p.0 - at.0) * u.0 + (p.1 - at.1) * u.1;
+    for j in (0..run.len().saturating_sub(1)).rev() {
+        let (sa, sb) = (side(run[j]), side(run[j + 1]));
+        if sa <= 0.0 && sb > 0.0 {
+            let t = -sa / (sb - sa);
+            let x = (
+                run[j].0 + (run[j + 1].0 - run[j].0) * t,
+                run[j].1 + (run[j + 1].1 - run[j].1) * t,
+            );
+            let mut inside = run[..=j].to_vec();
+            if inside.last() != Some(&x) {
+                inside.push(x);
+            }
+            let mut outside = vec![x];
+            outside.extend_from_slice(&run[j + 1..]);
+            if !at_end {
+                inside.reverse();
+            }
+            return (inside.len() >= 2).then_some((inside, outside));
+        }
+    }
+    // A stroke that stops short of its node (lines mode) may lie past the
+    // line altogether.
+    (run.len() >= 2 && run.iter().all(|p| side(*p) > 0.0)).then(|| (Vec::new(), run))
+}
+
 /// How far along `path` (px) it last crosses one of `rings` (closed);
 /// `None` when it never does.
 fn last_leaving(path: &[Xy], rings: &[Vec<Xy>]) -> Option<f64> {
@@ -5327,6 +5889,23 @@ const LINK_PAD: f64 = 3.0;
 pub const CAT_SAMPLE: f64 = 18.0;
 /// A trim never takes more than this share of a lane, at each end.
 const TRIM_SHARE: f64 = 0.45;
+/// A line that ends at a place converges to its centre over the symbol's
+/// radius plus this many px of run per px it lies aside beyond
+/// [`CONVERGE_FREE`] of the radius (closer in, it already meets the
+/// symbol squarely)…
+const CONVERGE_RUN: f64 = 3.0;
+const CONVERGE_FREE: f64 = 0.75;
+/// …but never over more than this share of its lane.
+const CONVERGE_SHARE: f64 = 0.4;
+/// The handles of the converging stretch, as shares of its chord: where it
+/// leaves the lane and where it reaches the centre.
+const CONVERGE_LEAVE: f64 = 0.5;
+const CONVERGE_ARRIVE: f64 = 0.3;
+/// A line that also goes on at a place branches into it when the volume
+/// it stops there (`ends_a`, `ends_b`) is at least this share of its
+/// volume on the segment (and then only from the segment where it stops
+/// the most at that place).
+const STOP_SHARE: f64 = 0.05;
 
 /// The categorical colours on light paper (themes `light`, `print`,
 /// `basemap`) and on dark paper, by category index; the category without
@@ -5491,6 +6070,25 @@ fn lead(p: &[Xy]) -> Option<Xy> {
         .map(|&q| unit_vec(a, q).0)
 }
 
+/// A line that stops at a node, while the connectors are made (see
+/// [`Scene::make_links`]).
+struct Ending {
+    node: u32,
+    cat: u32,
+    /// Its segment and lane.
+    k: usize,
+    li: usize,
+    at_b: bool,
+    /// How far from the node its stretch over the connectors reaches.
+    reach: f64,
+    /// Whether it converges to the centre of a place.
+    converges: bool,
+    /// How far aside of the centre it leaves its lane.
+    off: f64,
+    /// For a line that also goes on, the branch into the centre.
+    branch: Option<Vec<Xy>>,
+}
+
 /// A connector of a line through a node (see the chapter, "Continuity at
 /// the nodes").
 #[derive(Debug, Clone)]
@@ -5558,15 +6156,84 @@ impl Scene<'_> {
         }
         // Where each category continues: (segment, category) -> lane.
         let lane_of = |k: usize, c: u32| self.lanes[k].iter().position(|l| l.cat == Some(c));
-        let mut shown: Vec<Vec<Vec<Xy>>> = vec![Vec::new(); m];
-        // The lines that end at a node: (node, category, segment, lane,
-        // at end `b`, how far the stretch over the connectors reaches).
-        let mut ending: Vec<(u32, u32, usize, usize, bool, f64)> = Vec::new();
+        // Where a line that ends converges to the centre of its place: at
+        // each end of each segment that meets a drawn place (not an exit
+        // at the frame, not a junction), the place's centre and the
+        // heading of the centre line into it.
+        let mut centre: Vec<[Option<(Xy, Xy)>; 2]> = vec![[None; 2]; m];
+        for (k, ends) in centre.iter_mut().enumerate() {
+            let p = &self.drawn[k];
+            if p.len() < 2 || self.lanes[k].is_empty() {
+                continue;
+            }
+            let g = &spec.segments[k];
+            for (side, v) in [(0usize, g.a), (1, g.b)] {
+                let Some(d) = self.discs.get(v as usize).and_then(Option::as_ref) else {
+                    continue;
+                };
+                let (end, heading) = end_and_heading(p, side == 1);
+                let (dx, dy) = (d.x - end.0, d.y - end.1);
+                if d.place && (dx * dx + dy * dy).sqrt() <= d.ring + 1.0 {
+                    ends[side] = Some(((d.x, d.y), heading));
+                }
+            }
+        }
+        // Whether each line goes on at each end, whether it stops at the
+        // place there (it ends, or it also carries flow that starts or ends
+        // there: see the chapter, "Ends at a place"), and at each end where
+        // lines converge, the farthest any of them lies sideways from the
+        // centre.
+        // A line that stops at a place and also goes on there gets a branch
+        // into the centre only when it stops at least STOP_SHARE of its flow,
+        // and then only one branch per line and place: from the segment that
+        // stops the most there, ties to the lowest segment index, so the
+        // choice is deterministic. Lines that simply end are not affected.
+        // A node cut off by the frame joins nothing.
+        let goes_on = |k: usize, c: u32, v: u32, next: &[u32]| {
+            self.discs.get(v as usize).is_some_and(Option::is_some)
+                && next
+                    .iter()
+                    .any(|&n| (n as usize) < m && lane_of(n as usize, c).is_some())
+                && lane_of(k, c).is_some()
+        };
+        let mut branch: BTreeMap<(u32, u32), (f64, usize)> = BTreeMap::new();
         for k in 0..m {
             let g = &spec.segments[k];
-            for (li, l) in self.lanes[k].iter().enumerate() {
+            for l in &self.lanes[k] {
+                let Some(c) = l.cat else { continue };
+                let line = g
+                    .lines
+                    .iter()
+                    .find(|x| x.category == c)
+                    .expect("a lane per line");
+                let all = line.flow_ab + line.flow_ba;
+                for (side, next, v, here) in [
+                    (0usize, &line.next_a, g.a, line.ends_a),
+                    (1, &line.next_b, g.b, line.ends_b),
+                ] {
+                    if centre[k][side].is_some()
+                        && l.pts.len() >= 2
+                        && here > 0.0
+                        && here >= STOP_SHARE * all
+                        && goes_on(k, c, v, next)
+                    {
+                        let e = branch.entry((v, c)).or_insert((here, k));
+                        if here > e.0 {
+                            *e = (here, k);
+                        }
+                    }
+                }
+            }
+        }
+        let mut goes: Vec<Vec<[bool; 2]>> = vec![Vec::new(); m];
+        let mut stops: Vec<Vec<[bool; 2]>> = vec![Vec::new(); m];
+        let mut aside = vec![[0.0f64; 2]; m];
+        for k in 0..m {
+            let g = &spec.segments[k];
+            for l in &self.lanes[k] {
                 let Some(c) = l.cat else {
-                    shown[k].push(l.pts.clone());
+                    goes[k].push([true; 2]);
+                    stops[k].push([false; 2]);
                     continue;
                 };
                 let line = g
@@ -5574,33 +6241,163 @@ impl Scene<'_> {
                     .iter()
                     .find(|x| x.category == c)
                     .expect("a lane per line");
+                let mut on = [false; 2];
+                let mut stop = [false; 2];
+                for (side, next, v) in [(0usize, &line.next_a, g.a), (1, &line.next_b, g.b)] {
+                    on[side] = goes_on(k, c, v, next);
+                    stop[side] = centre[k][side].is_some()
+                        && l.pts.len() >= 2
+                        && (!on[side] || branch.get(&(v, c)).is_some_and(|b| b.1 == k));
+                    if let (true, Some((o, u))) = (stop[side], centre[k][side]) {
+                        let (end, _) = end_and_heading(&l.pts, side == 1);
+                        let off = (u.0 * (o.1 - end.1) - u.1 * (o.0 - end.0)).abs();
+                        if off.is_finite() {
+                            aside[k][side] = aside[k][side].max(off);
+                        }
+                    }
+                }
+                goes[k].push(on);
+                stops[k].push(stop);
+            }
+        }
+        // How far from the node the lanes that stop at a place leave
+        // their lane, at each end: all the lines of a bundle together.
+        let lead = match self.style.corners {
+            Corners::Bevel => 2.0 * sane_or(self.style.corner_radius, 0.0, 12.0),
+            _ => 0.0,
+        };
+        let run_at = |k: usize, side: usize, ring: f64, len: f64| {
+            let shift = (aside[k][side] - CONVERGE_FREE * ring).max(0.0);
+            (ring + CONVERGE_RUN * shift + if shift > 0.0 { lead } else { 0.0 })
+                .min(CONVERGE_SHARE * len)
+        };
+        let mut shown: Vec<Vec<Vec<Xy>>> = vec![Vec::new(); m];
+        let mut ending: Vec<Ending> = Vec::new();
+        for k in 0..m {
+            let g = &spec.segments[k];
+            for (li, l) in self.lanes[k].iter().enumerate() {
+                let Some(c) = l.cat else {
+                    shown[k].push(l.pts.clone());
+                    continue;
+                };
                 let len = length(&l.pts);
                 let mut t = [0.0f64; 2];
-                for (side, next, v) in [(0usize, &line.next_a, g.a), (1, &line.next_b, g.b)] {
-                    // A node cut off by the frame joins nothing.
+                // The run of the converging stretch at each end, if any.
+                let mut run: [Option<f64>; 2] = [None; 2];
+                for (side, v) in [(0usize, g.a), (1, g.b)] {
                     let drawn = self.discs.get(v as usize).is_some_and(Option::is_some);
-                    let goes_on = drawn
-                        && next
-                            .iter()
-                            .any(|&n| (n as usize) < m && lane_of(n as usize, c).is_some());
-                    t[side] = if goes_on {
-                        cut[k][side]
+                    let disc = self.discs.get(v as usize).and_then(Option::as_ref);
+                    if stops[k][li][side] {
+                        run[side] = disc.map(|d| run_at(k, side, d.ring, len));
+                    }
+                    t[side] = if goes[k][li][side] {
+                        cut[k][side].min(TRIM_SHARE * len)
+                    } else if let Some(r) = run[side] {
+                        // A line that ends at a place converges to its
+                        // centre: its lane stops this far from the node.
+                        r
                     } else {
-                        // A line that ends here stops at the symbol.
-                        let r = self
-                            .discs
-                            .get(v as usize)
-                            .and_then(Option::as_ref)
-                            .map_or(0.0, |d| d.ring);
+                        // Elsewhere it stops at the symbol.
+                        let r = disc.map_or(0.0, |d| d.ring);
                         let t = (r * r - l.offset * l.offset).max(0.0).sqrt();
                         if drawn {
-                            ending.push((v, c, k, li, side == 1, cut[k][side] - t));
+                            ending.push(Ending {
+                                node: v,
+                                cat: c,
+                                k,
+                                li,
+                                at_b: side == 1,
+                                reach: cut[k][side] - t,
+                                converges: false,
+                                off: 0.0,
+                                branch: None,
+                            });
                         }
-                        t
+                        t.min(TRIM_SHARE * len)
                     };
-                    t[side] = t[side].min(TRIM_SHARE * len);
                 }
-                shown[k].push(trim(&l.pts, t[0], t[1]));
+                let mut pts = trim(&l.pts, t[0], t[1]);
+                if pts.len() >= 2 {
+                    for (side, v) in [(0usize, g.a), (1, g.b)] {
+                        let (Some(r), Some((o, u)), Some(d)) = (
+                            run[side],
+                            centre[k][side],
+                            self.discs.get(v as usize).and_then(Option::as_ref),
+                        ) else {
+                            continue;
+                        };
+                        let at_b = side == 1;
+                        if goes[k][li][side] {
+                            // It also goes on: a branch leaves the lane
+                            // where the lines that end there leave theirs
+                            // (or where the lane stops, if nearer), and
+                            // runs into the centre, besides the connectors.
+                            let base = if at_b {
+                                trim(&l.pts, 0.0, r)
+                            } else {
+                                trim(&l.pts, r, 0.0)
+                            };
+                            if base.len() < 2 {
+                                continue;
+                            }
+                            let (from, heading) = end_and_heading(&base, at_b);
+                            let piece =
+                                converge(from, heading, o, u, self.style.corners, d.ring, lead);
+                            let off = (u.0 * (o.1 - from.1) - u.1 * (o.0 - from.0)).abs();
+                            let extra = t[side] - r;
+                            let lb = length(&base);
+                            let mut branch = if extra > 1e-9 && extra < lb {
+                                if at_b {
+                                    trim(&base, lb - extra, 0.0)
+                                } else {
+                                    let mut p = trim(&base, 0.0, lb - extra);
+                                    p.reverse();
+                                    p
+                                }
+                            } else {
+                                vec![from]
+                            };
+                            branch.extend_from_slice(&piece[1..]);
+                            ending.push(Ending {
+                                node: v,
+                                cat: c,
+                                k,
+                                li,
+                                at_b,
+                                reach: 0.0,
+                                converges: true,
+                                off,
+                                branch: Some(branch),
+                            });
+                            continue;
+                        }
+                        let (from, heading) = end_and_heading(&pts, at_b);
+                        let piece = converge(from, heading, o, u, self.style.corners, d.ring, lead);
+                        let off = (u.0 * (o.1 - from.1) - u.1 * (o.0 - from.0)).abs();
+                        // Over the connectors: the stretch, and the lane
+                        // as far as a continuing line is trimmed.
+                        let keep = length(&piece) + (cut[k][side] - r).max(0.0);
+                        if at_b {
+                            pts.extend_from_slice(&piece[1..]);
+                        } else {
+                            let mut head: Vec<Xy> = piece.into_iter().rev().collect();
+                            head.extend_from_slice(&pts[1..]);
+                            pts = head;
+                        }
+                        ending.push(Ending {
+                            node: v,
+                            cat: c,
+                            k,
+                            li,
+                            at_b,
+                            reach: keep,
+                            converges: true,
+                            off,
+                            branch: None,
+                        });
+                    }
+                }
+                shown[k].push(pts);
             }
         }
         // The connectors, once per continuation.
@@ -5664,9 +6461,33 @@ impl Scene<'_> {
         // A line that ends where connectors pass: its last stretch, as far
         // as a continuing line is trimmed, goes over them, on its own
         // casing, so that their casings do not notch its end.
+        // Lines that converge to a place go over the connectors there and
+        // over each other (each on its casing, so the fan reads), from the
+        // outermost in.
         let mut ends = Vec::new();
-        for (v, c, k, li, at_b, reach) in ending {
-            if reach <= 0.0 || !links.iter().any(|x| x.node == v) {
+        for e in &ending {
+            let (v, k, li) = (e.node, e.k, e.li);
+            let width = self.lanes[k][li].width;
+            if let Some(b) = &e.branch {
+                // A branch is drawn here or nowhere.
+                if b.len() >= 2 {
+                    let end = LineEnd {
+                        node: v,
+                        cat: e.cat,
+                        pts: b.clone(),
+                        width,
+                    };
+                    ends.push((e.off, end));
+                }
+                continue;
+            }
+            let crowded = e.converges
+                && ending
+                    .iter()
+                    .filter(|x| x.node == v && x.converges)
+                    .nth(1)
+                    .is_some();
+            if e.reach <= 0.0 || !(crowded || links.iter().any(|x| x.node == v)) {
                 continue;
             }
             let pts = &shown[k][li];
@@ -5674,22 +6495,32 @@ impl Scene<'_> {
             if pts.len() < 2 || len <= 0.0 {
                 continue;
             }
-            let keep = reach.min(len / 2.0);
-            let piece = if at_b {
+            let keep = if e.converges {
+                e.reach.min(len)
+            } else {
+                e.reach.min(len / 2.0)
+            };
+            let piece = if keep >= len {
+                pts.clone()
+            } else if e.at_b {
                 trim(pts, len - keep, 0.0)
             } else {
                 trim(pts, 0.0, len - keep)
             };
             if piece.len() >= 2 {
-                ends.push(LineEnd {
-                    node: v,
-                    cat: c,
-                    pts: piece,
-                    width: self.lanes[k][li].width,
-                });
+                ends.push((
+                    e.off,
+                    LineEnd {
+                        node: v,
+                        cat: e.cat,
+                        pts: piece,
+                        width,
+                    },
+                ));
             }
         }
-        ends.sort_by_key(|e| e.node);
+        ends.sort_by(|(a, x), (b, y)| x.node.cmp(&y.node).then(b.total_cmp(a)));
+        let ends: Vec<LineEnd> = ends.into_iter().map(|x| x.1).collect();
         self.shown = shown;
         self.links = links;
         self.ends = ends;
@@ -5698,7 +6529,7 @@ impl Scene<'_> {
     /// The connectors, each on a casing of halo colour so that a line
     /// crossing another at a node is cut cleanly.
     fn write_links(&self, s: &mut String) {
-        if self.links.is_empty() {
+        if self.links.is_empty() && self.ends.is_empty() {
             return;
         }
         let _ = writeln!(
@@ -5943,6 +6774,61 @@ fn connector(p: Xy, u: Xy, q: Xy, v: Xy, corners: Corners) -> Curve {
     ])
 }
 
+/// The stretch of a line that ends at a place, from the end of its lane
+/// at `p`, heading `u`, to the centre `o` of the place, reached heading
+/// `v` (the centre line's heading into it; unit vectors): a cubic Bézier
+/// tangent to both, handles [`CONVERGE_LEAVE`] and [`CONVERGE_ARRIVE`] of
+/// the chord, in 16 pieces. With [`Corners::Mitre`] and [`Corners::Bevel`]
+/// straight pieces: on along `u` for `lead`, then obliquely to the point
+/// `ring` before the centre on its heading, then along `v` into it (under
+/// the symbol); with bevels each of the two bends is cut by a straight
+/// piece of up to `lead / 2` each side. Its first point is `p` and its
+/// last `o`.
+fn converge(p: Xy, u: Xy, o: Xy, v: Xy, corners: Corners, ring: f64, lead: f64) -> Vec<Xy> {
+    let (dx, dy) = (o.0 - p.0, o.1 - p.1);
+    let chord = (dx * dx + dy * dy).sqrt();
+    if chord.is_nan() || chord <= 1e-9 {
+        return vec![p, o];
+    }
+    if matches!(corners, Corners::Mitre | Corners::Bevel) {
+        // Along the heading into the centre, how far `p` lies.
+        let ahead = dx * v.0 + dy * v.1;
+        let ring = ring.max(0.0).min(ahead / 2.0);
+        let lead = lead.max(0.0).min((ahead - ring) / 2.0);
+        if !(ring.is_finite() && lead.is_finite()) || ring <= 0.0 {
+            return vec![p, o];
+        }
+        let a = (p.0 + u.0 * lead, p.1 + u.1 * lead);
+        let b = (o.0 - v.0 * ring, o.1 - v.1 * ring);
+        let path = [p, a, b, o];
+        let mut pts = if corners == Corners::Bevel {
+            bevel(&path, lead / 2.0)
+        } else {
+            distinct(&path)
+        };
+        if pts.len() < 2 {
+            return vec![p, o];
+        }
+        pts[0] = p;
+        let n = pts.len();
+        pts[n - 1] = o;
+        return pts;
+    }
+    let (h0, h1) = (CONVERGE_LEAVE * chord, CONVERGE_ARRIVE * chord);
+    let mut pts = Curve::Bezier([
+        p,
+        (p.0 + u.0 * h0, p.1 + u.1 * h0),
+        (o.0 - v.0 * h1, o.1 - v.1 * h1),
+        o,
+    ])
+    .sample();
+    // The ends exactly: the samples at 0 and 1 may differ in the last bit.
+    pts[0] = p;
+    let n = pts.len();
+    pts[n - 1] = o;
+    pts
+}
+
 /// The place of largest label weight (ties by index).
 fn main_place(spec: &FlowSpec) -> Option<usize> {
     let mut best: Option<(usize, f64)> = None;
@@ -5972,7 +6858,7 @@ fn key_text<'k>(key: &'k Key, w: &'static Words) -> &'k str {
 }
 
 /// Width of a legend key: sample plus text.
-fn key_width(key: &Key, size: f64, w: &'static Words) -> f64 {
+fn key_width(key: &Key, size: f64, w: &'static Words, font: FontProfile) -> f64 {
     let sample = match key {
         Key::Caption | Key::ColourCaption => 0.0,
         Key::Class { .. } | Key::Directions | Key::Heading { .. } => SAMPLE + 6.0,
@@ -5986,6 +6872,7 @@ fn key_width(key: &Key, size: f64, w: &'static Words) -> f64 {
             key_text(key, w),
             size,
             matches!(key, Key::Caption | Key::ColourCaption),
+            font,
         )
 }
 
@@ -6100,6 +6987,7 @@ mod tests {
                 },
                 metrics: Metrics::default(),
                 warnings: vec![],
+                aggregation: None,
             },
             nodes,
             segments,
@@ -6403,10 +7291,54 @@ mod tests {
     #[test]
     fn text_width_uses_base_letters() {
         assert_eq!(
-            text_width("São", 10.0, false),
-            text_width("Sao", 10.0, false)
+            text_width("São", 10.0, false, FontProfile::Helvetica),
+            text_width("Sao", 10.0, false, FontProfile::Helvetica)
         );
-        assert!(text_width("WWW", 10.0, false) > text_width("iii", 10.0, false));
+        assert!(
+            text_width("WWW", 10.0, false, FontProfile::Helvetica)
+                > text_width("iii", 10.0, false, FontProfile::Helvetica)
+        );
+    }
+
+    #[test]
+    fn go_profile_measures_with_the_go_widths() {
+        let (h, g) = (FontProfile::Helvetica, FontProfile::Go);
+        // Narrow letters are wider in Go: I 0.399 em against 0.278, l 0.268
+        // against 0.222.
+        assert!(text_width("Ilha", 10.0, false, g) > text_width("Ilha", 10.0, false, h));
+        // Same advance where the faces agree: digits, and most capitals.
+        assert_eq!(
+            text_width("2026 ABC", 10.0, false, g),
+            text_width("2026 ABC", 10.0, false, h)
+        );
+        // Bold: Go's own widths, not 8% more. Capitals come out narrower
+        // (W 0.944 against 1.08 × 0.944), lower case wider (o 0.611
+        // against 1.08 × 0.556).
+        assert!(text_width("WAVE", 10.0, true, g) < text_width("WAVE", 10.0, true, h));
+        assert!(text_width("ponto", 10.0, true, g) > text_width("ponto", 10.0, true, h));
+        // Latin-1 from the table: ã as a, Í (0.399) wider than in Helvetica.
+        assert_eq!(
+            text_width("ã", 10.0, false, g),
+            text_width("a", 10.0, false, g)
+        );
+        assert!(text_width("Í", 10.0, false, g) > text_width("Í", 10.0, false, h));
+        // Beyond the tables: 0.6 em, 0.65 in bold.
+        assert!((text_width("ł", 10.0, false, g) - 6.0).abs() < 1e-9);
+        assert!((text_width("ł", 10.0, true, g) - 6.5).abs() < 1e-9);
+    }
+
+    #[test]
+    fn font_profile_defaults_to_helvetica_and_is_not_json() {
+        assert_eq!(Style::default().font, FontProfile::Helvetica);
+        let svg = render(&sample(), &Style::default());
+        assert!(svg.contains(&format!("font-family=\"{FONT}\"")));
+        let go = Style {
+            font: FontProfile::Go,
+            ..Style::default()
+        };
+        let svg = render(&sample(), &go);
+        assert!(svg.contains("font-family=\"Go, sans-serif\""));
+        assert!(serde_json::from_str::<Style>(r#"{"font":"go"}"#).is_err());
     }
 
     /// A dense synthetic network: a cluster of `n` places (jittered grid;
@@ -7906,6 +8838,8 @@ mod tests {
             flow_ba: f / 2.0,
             next_a,
             next_b,
+            ends_a: 0.0,
+            ends_b: 0.0,
         };
         s.segments[0].lines = vec![
             line(0, 5000.0, vec![], vec![1]),
@@ -8040,10 +8974,12 @@ mod tests {
         }
         assert!(svg.contains("<title>ônibus\n"), "{svg}");
         // One connector (bus, through the junction 3), on its casing; the
-        // lines that end where it passes are drawn over it, as links too.
+        // lines that end where it passes are drawn over it, as links too,
+        // and so are the two that converge to the place 0.
         let sc = scene(&s, &Style::default());
         assert_eq!(sc.links().len(), 1);
-        assert!(sc.line_ends().iter().all(|e| e.node == 3));
+        assert!(sc.line_ends().iter().all(|e| e.node == 3 || e.node == 0));
+        assert_eq!(sc.line_ends().iter().filter(|e| e.node == 0).count(), 2);
         assert_eq!(svg.matches("class=\"link\" ").count(), 1);
         assert_eq!(
             svg.matches("class=\"link line-end\" ").count(),
@@ -8108,6 +9044,297 @@ mod tests {
             ..st.clone()
         };
         assert_eq!(render(&s, &split), render(&s, &st));
+    }
+
+    /// Four places in a row, `a c d b`, `gap` apart from `c` to `d` (10
+    /// elsewhere): `bus` runs through from `a` to `b`, `car` from `c` to
+    /// `d` only.
+    fn through(gap: f64) -> FlowSpec {
+        use crate::model::SpecLine;
+        let nodes = vec![
+            node("a", "A", [0.0, 0.0], 1000.0),
+            node("c", "C", [10.0, 0.0], 1000.0),
+            node("d", "D", [10.0 + gap, 0.0], 1000.0),
+            node("b", "B", [20.0 + gap, 0.0], 1000.0),
+        ];
+        let mut s = spec(
+            nodes,
+            vec![(0, 1, 800.0, 1), (1, 2, 1000.0, 1), (2, 3, 800.0, 1)],
+        );
+        let line = |category: u32, next_a: Vec<u32>, next_b: Vec<u32>| SpecLine {
+            category,
+            flow_ab: 400.0,
+            flow_ba: 200.0,
+            next_a,
+            next_b,
+            ends_a: 0.0,
+            ends_b: 0.0,
+        };
+        s.segments[0].lines = vec![line(0, vec![], vec![1])];
+        s.segments[1].lines = vec![line(0, vec![0], vec![2]), line(1, vec![], vec![])];
+        s.segments[2].lines = vec![line(0, vec![1], vec![])];
+        s.legend.categories = vec![
+            LegendCategory {
+                id: "bus".into(),
+                label: "ônibus".into(),
+                total: 1000.0,
+            },
+            LegendCategory {
+                id: "car".into(),
+                label: "carro".into(),
+                total: 600.0,
+            },
+        ];
+        s
+    }
+
+    /// How far `q` lies from the polyline `p`.
+    fn off_polyline(p: &[Xy], q: Xy) -> f64 {
+        p.windows(2)
+            .map(|w| {
+                let (d, l) = ((w[1].0 - w[0].0, w[1].1 - w[0].1), dist(w[0], w[1]));
+                let t = if l > 0.0 {
+                    (((q.0 - w[0].0) * d.0 + (q.1 - w[0].1) * d.1) / (l * l)).clamp(0.0, 1.0)
+                } else {
+                    0.0
+                };
+                dist(q, (w[0].0 + d.0 * t, w[0].1 + d.1 * t))
+            })
+            .fold(f64::INFINITY, f64::min)
+    }
+
+    fn dist(a: Xy, b: Xy) -> f64 {
+        ((a.0 - b.0).powi(2) + (a.1 - b.1).powi(2)).sqrt()
+    }
+
+    #[test]
+    fn lines_that_end_converge_to_the_centre_of_their_place() {
+        for gap in [10.0, 0.4] {
+            let s = through(gap);
+            for corners in [
+                Corners::Round,
+                Corners::Smooth,
+                Corners::Mitre,
+                Corners::Bevel,
+            ] {
+                let st = Style {
+                    corners,
+                    ..Style::default()
+                };
+                let sc = scene(&s, &st);
+                let what = format!("gap {gap} {corners:?}");
+                let at = |v: usize| {
+                    let d = sc.discs()[v].as_ref().expect("drawn");
+                    (d.x, d.y)
+                };
+                let line = |k: usize, c: u32| {
+                    let i = sc.lanes[k].iter().position(|l| l.cat == Some(c)).unwrap();
+                    (&sc.lanes[k][i], &sc.shown[k][i])
+                };
+                // Each end of a line at a place where it stops is the
+                // centre of the place.
+                for (k, c, a, b) in [(0, 0, Some(0), None), (2, 0, None, Some(3))]
+                    .into_iter()
+                    .chain([(1, 1, Some(1), Some(2))])
+                {
+                    let (lane, pts) = line(k, c);
+                    assert!(pts.len() >= 2, "{what}");
+                    if let Some(v) = a {
+                        assert!(dist(pts[0], at(v)) < 1e-9, "{what}: {:?}", pts[0]);
+                    }
+                    if let Some(v) = b {
+                        let q = pts[pts.len() - 1];
+                        assert!(dist(q, at(v)) < 1e-9, "{what}: {q:?}");
+                    }
+                    // What leaves the lane stays within 40% of it, at
+                    // either end.
+                    let len = length(&lane.pts);
+                    for &q in pts {
+                        if off_polyline(&lane.pts, q) > 1e-6 {
+                            let near = [a, b]
+                                .into_iter()
+                                .flatten()
+                                .map(|v| dist(q, at(v)))
+                                .fold(f64::INFINITY, f64::min);
+                            assert!(near <= CONVERGE_SHARE * len + 1e-6, "{what}: {q:?}");
+                        }
+                    }
+                }
+                // A line that runs through keeps its lane, trimmed at each
+                // end as far as a continuing line is (the two segments are
+                // in line: past the widest bundle and the pad), and its
+                // connectors start there.
+                let (lane, pts) = line(1, 0);
+                let t = (sc.extent[1] / 2.0 + LINK_PAD).min(TRIM_SHARE * length(&lane.pts));
+                assert_eq!(pts, &trim(&lane.pts, t, t), "{what}");
+                assert!(pts.iter().all(|&q| off_polyline(&lane.pts, q) < 1e-9));
+                assert_eq!(sc.links().len(), 2, "{what}");
+                for l in sc.links() {
+                    // From segment 0 into 1, or from 1 into 2.
+                    let p = l.pieces[l.pieces.len() - 1].0.sample();
+                    let q = l.pieces[0].0.sample()[0];
+                    let at = if l.s == 0 { p[p.len() - 1] } else { q };
+                    let want = if l.s == 0 { pts[0] } else { pts[pts.len() - 1] };
+                    assert!(dist(at, want) < 1e-6, "{what}: {at:?} {want:?}");
+                }
+                // The car converges at both ends: drawn over the connector
+                // there, ending at the centre.
+                let ends: Vec<&LineEnd> = sc.line_ends().iter().filter(|e| e.cat == 1).collect();
+                assert_eq!(ends.len(), 2, "{what}");
+                for e in ends {
+                    let v = e.node as usize;
+                    let p = &e.pts;
+                    assert!(
+                        dist(p[0], at(v)) < 1e-9 || dist(p[p.len() - 1], at(v)) < 1e-9,
+                        "{what}"
+                    );
+                }
+                let svg = render(&s, &st);
+                assert!(well_formed(&svg) && no_bad_numbers(&svg), "{what}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_line_that_stops_and_goes_on_gets_a_branch_besides_its_connectors() {
+        // `bus` goes on at both ends of segment 1 (c → d) and carries 600;
+        // say `stop` of it starts or ends at `c`.
+        let with = |stop: f64, corners: Corners| {
+            let mut s = through(10.0);
+            s.segments[1].lines[0].ends_a = stop;
+            let st = Style {
+                corners,
+                ..Style::default()
+            };
+            let sc = scene(&s, &st);
+            let lane = sc.lanes[1].iter().position(|l| l.cat == Some(0)).unwrap();
+            let t =
+                (sc.extent[1] / 2.0 + LINK_PAD).min(TRIM_SHARE * length(&sc.lanes[1][lane].pts));
+            // Its lane and its connectors are as before.
+            assert_eq!(sc.shown[1][lane], trim(&sc.lanes[1][lane].pts, t, t));
+            assert_eq!(sc.links().len(), 2);
+            let c = sc.discs()[1].as_ref().map(|d| (d.x, d.y)).unwrap();
+            let branches: Vec<LineEnd> = sc
+                .line_ends()
+                .iter()
+                .filter(|e| e.cat == 0)
+                .cloned()
+                .collect();
+            for e in &branches {
+                assert_eq!(e.node, 1);
+                // From its lane into the centre of `c`, within 40% of the
+                // lane.
+                assert!(dist(e.pts[e.pts.len() - 1], c) < 1e-9, "{:?}", e.pts);
+                let len = length(&sc.lanes[1][lane].pts);
+                assert!(
+                    e.pts
+                        .iter()
+                        .all(|&q| dist(q, c) <= CONVERGE_SHARE * len + 1e-6)
+                );
+                assert!(off_polyline(&sc.lanes[1][lane].pts, e.pts[0]) < 1e-6);
+            }
+            let svg = render(&s, &st);
+            assert!(well_formed(&svg) && no_bad_numbers(&svg));
+            branches.len()
+        };
+        for corners in [
+            Corners::Round,
+            Corners::Smooth,
+            Corners::Mitre,
+            Corners::Bevel,
+        ] {
+            // Pure through traffic: no branch.
+            assert_eq!(with(0.0, corners), 0, "{corners:?}");
+            // Below 5% of the line: none either; above, one.
+            assert_eq!(with(0.04 * 600.0, corners), 0, "{corners:?}");
+            assert_eq!(with(0.06 * 600.0, corners), 1, "{corners:?}");
+            assert_eq!(with(600.0, corners), 1, "{corners:?}");
+        }
+    }
+
+    #[test]
+    fn a_line_that_stops_at_a_place_from_several_segments_enters_it_once() {
+        // `bus` goes on at `c` between segments 0 and 1 and stops there
+        // from both; `car` ends at `c` and at `d`.
+        let branch_from = |from0: f64, from1: f64| {
+            let mut s = through(10.0);
+            s.segments[0].lines[0].ends_b = from0;
+            s.segments[1].lines[0].ends_a = from1;
+            let sc = scene(&s, &Style::default());
+            let at_c: Vec<&LineEnd> = sc
+                .line_ends()
+                .iter()
+                .filter(|e| e.cat == 0 && e.node == 1)
+                .collect();
+            assert_eq!(at_c.len(), 1, "{from0} {from1}");
+            // Every category that ends at a place still enters it.
+            for node in [1, 2] {
+                assert!(sc.line_ends().iter().any(|e| e.cat == 1 && e.node == node));
+            }
+            let lane_of = |k: usize| {
+                let i = sc.lanes[k].iter().position(|l| l.cat == Some(0)).unwrap();
+                sc.lanes[k][i].pts.clone()
+            };
+            let p = at_c[0].pts[0];
+            let (on0, on1) = (
+                off_polyline(&lane_of(0), p) < 1e-6,
+                off_polyline(&lane_of(1), p) < 1e-6,
+            );
+            assert!(on0 != on1, "{p:?}");
+            if on0 { 0 } else { 1 }
+        };
+        // The branch comes from the segment where the line stops the most;
+        // on a tie, from the lowest segment index.
+        assert_eq!(branch_from(300.0, 100.0), 0);
+        assert_eq!(branch_from(100.0, 300.0), 1);
+        assert_eq!(branch_from(200.0, 200.0), 0);
+        // A stop under 5% of the line is no candidate.
+        assert_eq!(branch_from(0.04 * 600.0, 200.0), 1);
+    }
+
+    #[test]
+    fn bevelled_entries_leave_the_lane_and_reach_the_centre_in_line() {
+        // A lane 6 px aside of a place at the origin, heading +x into it.
+        let (p, u, o, v) = ((-40.0, 6.0), (1.0, 0.0), (0.0, 0.0), (1.0, 0.0));
+        let b = converge(p, u, o, v, Corners::Bevel, 4.0, 16.0);
+        // p, the two ends of each cut bend, o.
+        assert_eq!(b.len(), 6, "{b:?}");
+        assert_eq!((b[0], b[b.len() - 1]), (p, o));
+        // On along the lane, then the cut, the oblique, the cut, and in
+        // along the heading: every turn under 45°.
+        assert!((b[1].1 - p.1).abs() < 1e-12 && b[1].0 > p.0);
+        assert!((b[4].1).abs() < 1e-12 && b[4].0 < 0.0);
+        for w in b.windows(3) {
+            let (d0, d1) = (unit_vec(w[0], w[1]).0, unit_vec(w[1], w[2]).0);
+            assert!(d0.0 * d1.0 + d0.1 * d1.1 > 0.7, "{b:?}");
+        }
+        // Mitres keep the corners plain: p, the oblique's end, o.
+        let m = converge(p, u, o, v, Corners::Mitre, 4.0, 0.0);
+        assert_eq!(m, vec![p, (-4.0, 0.0), o]);
+        // Two lanes of a bundle do not cross.
+        let q = converge((-40.0, 2.0), u, o, v, Corners::Bevel, 4.0, 16.0);
+        for (x, y) in b.iter().zip(&q) {
+            assert!(x.1 >= y.1 - 1e-12);
+        }
+    }
+
+    #[test]
+    fn lines_converge_only_to_places() {
+        // At the junction of the sample the lines that end stop at its
+        // dot, as before: trimmed, beside it, not at its centre.
+        let s = with_lines();
+        let sc = scene(&s, &Style::default());
+        let j = sc.discs()[3].as_ref().unwrap();
+        let k = 2; // j → c: `other` ends at the junction.
+        let pts = &sc.shown[k][0];
+        let lane = &sc.lanes[k][0];
+        let r = j.ring;
+        let t = (r * r - lane.offset * lane.offset).max(0.0).sqrt();
+        assert!((dist(pts[0], lane.pts[0]) - t).abs() < 1e-9, "{t} {pts:?}");
+        assert!(off_polyline(&lane.pts, pts[0]) < 1e-9);
+        // …and at the place `c` it reaches the centre.
+        let c = sc.discs()[2].as_ref().unwrap();
+        assert!(dist(pts[pts.len() - 1], (c.x, c.y)) < 1e-9);
     }
 
     #[test]

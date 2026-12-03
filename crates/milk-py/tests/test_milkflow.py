@@ -65,6 +65,25 @@ def test_schematic():
     r = milkflow.flowmap(case["nodes"], case["flows"], schematic=True, k=0)
     assert (r.schematic_svg is None) != (r.schematic_error is None)
     assert r.tikz is None and r.schematic_tikz is None
+    assert r.geojson is None and r.schematic_geojson is None
+
+
+def test_geojson():
+    case = json.loads(read("esquematico.input.json"))
+    plain = milkflow.flowmap(case["nodes"], case["flows"], k=0)
+    assert plain.geojson is None and plain.schematic_geojson is None
+    assert "geojson" not in json.loads(milkflow.flowmap_json(json.dumps(case), "{}"))
+    r = milkflow.flowmap(case["nodes"], case["flows"], schematic=True, k=0, geojson=True)
+    assert r.svg == milkflow.flowmap(case["nodes"], case["flows"], schematic=True, k=0).svg
+    assert (r.schematic_geojson is None) == (r.schematic_svg is None)
+    for text in (r.geojson, r.schematic_geojson):
+        if text is None:
+            continue
+        g = json.loads(text)
+        assert g["type"] == "FeatureCollection" and g["milkflow_scene"] == 1
+        assert g["features"] and [f["properties"]["order"] for f in g["features"]] == list(range(len(g["features"])))
+    raw = json.loads(milkflow.flowmap_json(json.dumps({"nodes": case["nodes"], "flows": case["flows"]}), '{"geojson": true, "k": 0}'))
+    assert raw["geojson"] == r.geojson
     assert r.schematic_spec is not None and r.schematic_spec["meta"]["params"]["schematic"]["method"]
 
 
@@ -321,6 +340,35 @@ def test_group_level_from_a_column():
     pd = pytest.importorskip("pandas")
     r2 = milkflow.flowmap(pd.DataFrame(rows), pd.DataFrame(LEVEL_FLOWS), group="municipio")
     assert r2.svg == r.svg
+
+
+def test_aggregate_merges_by_proximity_and_keeps_the_volume():
+    plain = milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS)
+    r = milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS, aggregate=2)
+    a = r.spec["meta"]["accounting"]
+    assert a["total"] == plain.spec["meta"]["accounting"]["total"] == 10
+    assert a["total"] == a["routed"] + a["internal"] + a["filtered"] + a["unroutable"]
+    # Masses z1 7, z2 6, z3 4, z4 3. Ward: z3–z4 is the cheapest pair
+    # (4·3/7·8 ≈ 13.7 against 7·6/13·5 ≈ 16.2 for z1–z2), then z1–z2; each
+    # group is named after its heaviest member.
+    assert sorted(n["id"] for n in r.spec["nodes"]) == ["z1", "z3"]
+    assert r.spec["meta"]["aggregation"]["members"] == {"z1": ["z1", "z2"], "z3": ["z3", "z4"]}
+    assert r.spec["meta"]["params"]["aggregate"] == {"to": 2, "method": "ward"}
+    # The other step gives the same groups here, and records itself.
+    g = milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS, aggregate={"to": 2, "method": "gravity"})
+    assert g.spec["meta"]["aggregation"] == r.spec["meta"]["aggregation"]
+    assert g.spec["meta"]["params"]["aggregate"]["method"] == "gravity"
+    with pytest.raises(ValueError, match="nearest"):
+        milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS, aggregate={"to": 2, "method": "nearest"})
+    kept = milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS, aggregate={"to": 2, "keep": ["z4"]})
+    assert "z4" in [n["id"] for n in kept.spec["nodes"]]
+    # Nothing to merge: the very output of the run without the option.
+    assert milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS, aggregate=4).svg == plain.svg
+    assert "aggregation" not in milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS, aggregate=4).spec["meta"]
+    with pytest.raises(ValueError, match="cannot be combined"):
+        milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS, aggregate=2, group="municipio")
+    with pytest.raises(ValueError, match="unknown node `zz`"):
+        milkflow.flowmap(LEVEL_NODES, LEVEL_FLOWS, aggregate={"to": 2, "keep": ["zz"]})
 
 
 def test_reproducibility_matrix():

@@ -16,6 +16,14 @@ categories = ["visualization", "science::geo", "command-line-utilities"]
 name = "milkflow"
 path = "src/main.rs"
 
+[features]
+# `--pdf`: the figures as vector PDF, converted from the SVG by
+# `rpic-render` (svg2pdf, with the Go font embedded; no system dependency).
+# Off by default: it adds the SVG/PDF stack to the build. Only its `raster`
+# feature (resvg + svg2pdf); its default `math` (RaTeX) is not needed.
+pdf = ["dep:rpic-render"]
+
 [dependencies]
 milkflow = { path = "../milk", version = "0.1.0" }
 serde_json.workspace = true
+rpic-render = { version = "0.19.1", default-features = false, features = ["raster"], optional = true }

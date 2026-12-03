@@ -243,6 +243,7 @@ fn main() {
             },
             metrics: Metrics::default(),
             warnings: vec![],
+            aggregation: None,
         },
         nodes,
         segments,

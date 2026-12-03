@@ -1,5 +1,6 @@
-// Gallery: public and synthetic data only, each example with the command
-// that made it and its honesty line.
+// Gallery: the real examples first (public data), then the maps over
+// MapLibre GL, then the synthetic city of "How it works"; each example
+// with the command that made it and its honesty line.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,13 +11,7 @@ const examples = JSON.parse(fs.readFileSync(path.join(here, "..", "..", "gallery
 const FIGS = {
   corredores: { pt: "Corredores", en: "Corridors", es: "Corredores", fr: "Corridors" },
   esquematico: { pt: "Esquemático", en: "Schematic", es: "Esquemático", fr: "Schématique" },
-  todas: { pt: "Todas as linhas retas", en: "Every straight line", es: "Todas las líneas rectas", fr: "Toutes les lignes droites" },
-  filtradas: {
-    pt: "As maiores linhas retas, com a mesma tinta",
-    en: "The largest straight lines, same ink",
-    es: "Las líneas rectas más grandes, con la misma tinta",
-    fr: "Les plus grandes lignes droites, à encre égale",
-  },
+  todas: { pt: "Antes: uma linha reta por par", en: "Before: one straight line per pair", es: "Antes: una línea recta por par", fr: "Avant : une ligne droite par paire" },
 };
 
 function shellQuote(a) {
@@ -25,7 +20,7 @@ function shellQuote(a) {
 
 export default function gallery(c) {
   const { t } = c;
-  const blocks = examples.map((ex) => {
+  const block = (ex) => {
     // The texts of site/gallery.json, every language required.
     const title = t(ex.title);
     const text = t(ex.text);
@@ -47,7 +42,7 @@ export default function gallery(c) {
         const src = `${dir}/${ex.name}-${k}.svg`;
         const desc = c.desc(src);
         const name = t(FIGS[k]);
-        return c.figure({
+        const fig = c.figure({
           src,
           alt: t(
             `${name}: ${title}. Linha de honestidade da figura: ${desc}`,
@@ -58,6 +53,9 @@ export default function gallery(c) {
           caption: `<b>${name}.</b> ${c.esc(desc)}`,
           paper: ex.paper === "dark" ? "paper dark-paper" : "paper",
         });
+        // A portrait figure alone in its row would be taller than the screen.
+        const [, w, h] = fig.match(/width="(\d+)" height="(\d+)"/) || [];
+        return ex.show.length === 1 && Number(h) > Number(w) ? fig.replace("<figure", '<figure style="max-width:34rem"') : fig;
       });
     const missingSchematic = ex.show.includes("esquematico") && !c.exists(`${dir}/${ex.name}-esquematico.svg`);
     const cmd = ["milkflow", ex.data, "--name", ex.name, "--title", "", ...ex.args, ...c.langArgs]
@@ -83,16 +81,20 @@ ${c.code(cmd)}
 <p class="links">${links}</p>
 <p class="source">${source}</p>
 </section>`;
-  });
-  const toc = examples.map((ex) => `<li><a href="#${ex.name}">${t(ex.title)}</a></li>`).join("");
+  };
+  const real = examples.filter((ex) => !ex.synthetic);
+  const synthetic = examples.filter((ex) => ex.synthetic);
+  const item = (ex) => `<li><a href="#${ex.name}">${t(ex.title)}</a></li>`;
+  const mapsTitle = t("Sobre um mapa (MapLibre GL)", "Over a map (MapLibre GL)", "Sobre un mapa (MapLibre GL)", "Sur une carte (MapLibre GL)");
+  const toc = [...real.map(item), `<li><a href="#maps">${mapsTitle}</a></li>`, ...synthetic.map(item)].join("");
   const body = `
 <div class="prose">
 <h1>${t("Galeria", "Gallery", "Galería", "Galerie")}</h1>
 <p class="lede">${t(
-    "Exemplos com dados públicos e sintéticos. Cada um traz o comando que o gerou, a linha de honestidade (quanto do volume está nos corredores, interno ou omitido) e, quando há, a página interativa: passe o cursor sobre um trecho para ver os pares que passam por ele, clique num lugar para ver só os fluxos dele.",
-    "Examples with public and synthetic data. Each one shows the command that made it, its honesty line (how much of the volume is in corridors, internal or left out) and, when there is one, the interactive page: hover a segment to see the pairs that run through it, click a place to see only its flows.",
-    "Ejemplos con datos públicos y sintéticos. Cada uno muestra el comando que lo generó, la línea de honestidad (cuánto del volumen está en los corredores, es interno u omitido) y, cuando la hay, la página interactiva: pasa el cursor sobre un tramo para ver los pares que pasan por él, haz clic en un lugar para ver solo sus flujos.",
-    "Des exemples avec des données publiques et synthétiques. Chacun donne la commande qui l’a produit, sa ligne d’honnêteté (quelle part du volume est dans les corridors, interne ou omise) et, s’il y en a une, la page interactive : survolez un tronçon pour voir les paires qui y passent, cliquez sur un lieu pour ne voir que ses flux.",
+    "Exemplos com dados públicos: a rede de influência das cidades de Pernambuco (REGIC, IBGE) e as viagens entre os municípios da Região Metropolitana do Recife; no fim, a cidade sintética de <a href=\"pipeline.html\">Como funciona</a>. Cada um traz o comando que o gerou, a linha de honestidade (quanto do volume está nos corredores, interno ou omitido) e, quando há, a página interativa: passe o cursor sobre um trecho para ver os pares que passam por ele, clique num lugar para ver só os fluxos dele.",
+    "Examples with public data: the network of urban influence in Pernambuco (REGIC, IBGE) and the journeys between the municipalities of the Recife metropolitan region; at the end, the synthetic city of <a href=\"pipeline.html\">How it works</a>. Each one shows the command that made it, its honesty line (how much of the volume is in corridors, internal or left out) and, when there is one, the interactive page: hover a segment to see the pairs that run through it, click a place to see only its flows.",
+    "Ejemplos con datos públicos: la red de influencia de las ciudades de Pernambuco (REGIC, IBGE) y los viajes entre los municipios de la Región Metropolitana de Recife; al final, la ciudad sintética de <a href=\"pipeline.html\">Cómo funciona</a>. Cada uno muestra el comando que lo generó, la línea de honestidad (cuánto del volumen está en los corredores, es interno u omitido) y, cuando la hay, la página interactiva: pasa el cursor sobre un tramo para ver los pares que pasan por él, haz clic en un lugar para ver solo sus flujos.",
+    "Des exemples avec des données publiques : le réseau d’influence des villes du Pernambouc (REGIC, IBGE) et les déplacements entre les communes de la région métropolitaine de Recife ; à la fin, la ville synthétique de <a href=\"pipeline.html\">Fonctionnement</a>. Chacun donne la commande qui l’a produit, sa ligne d’honnêteté (quelle part du volume est dans les corridors, interne ou omise) et, s’il y en a une, la page interactive : survolez un tronçon pour voir les paires qui y passent, cliquez sur un lieu pour ne voir que ses flux.",
   )}</p>
 <p class="small">${t(
     "As figuras são as do programa, sem retoque. As páginas interativas são arquivos HTML autônomos, que abrem direto do disco. Para variações de estilo do mesmo dado, veja <a href=\"styles.html\">Estilos</a>; para linhas por categoria, <a href=\"lines.html\">Linhas</a>; para outros filtros, <a href=\"filters.html\">Filtros</a>.",
@@ -100,11 +102,11 @@ ${c.code(cmd)}
     "Las figuras son las del programa, sin retoques, dibujadas con <code>--lang es</code> para esta página. Las páginas interactivas son archivos HTML autónomos que se abren directamente desde el disco. Para variaciones de estilo de los mismos datos, consulta <a href=\"styles.html\">Estilos</a>; para líneas por categoría, <a href=\"lines.html\">Líneas</a>; para otros filtros, <a href=\"filters.html\">Filtros</a>. El resumen que imprime el programa está en portugués.",
     "Les figures sont celles du programme, sans retouche, dessinées avec <code>--lang fr</code> pour cette page. Les pages interactives sont des fichiers HTML autonomes qui s’ouvrent directement depuis le disque. Pour des variantes de style des mêmes données, voir <a href=\"styles.html\">Styles</a> ; pour les lignes par catégorie, <a href=\"lines.html\">Lignes</a> ; pour d’autres filtres, <a href=\"filters.html\">Filtres</a>. Le résumé imprimé par le programme est en portugais.",
   )}</p>
-<ul class="toc">${toc}<li><a href="#maps">${t("Sobre um mapa (MapLibre GL)", "Over a map (MapLibre GL)", "Sobre un mapa (MapLibre GL)", "Sur une carte (MapLibre GL)")}</a></li></ul>
+<ul class="toc">${toc}</ul>
 </div>
-${blocks.join("\n")}
+${real.map(block).join("\n")}
 <section class="example" id="maps" aria-labelledby="maps-h">
-<h2 id="maps-h">${t("Sobre um mapa (MapLibre GL)", "Over a map (MapLibre GL)", "Sobre un mapa (MapLibre GL)", "Sur une carte (MapLibre GL)")}</h2>
+<h2 id="maps-h">${mapsTitle}</h2>
 <p>${t(
     "Estes mapas são as únicas páginas do site que usam a rede: carregam o MapLibre GL e o mapa de fundo do OpenFreeMap. São feitos por <code>tools/maplibre.py</code> a partir do FlowSpec que o programa grava; alterne entre o desenho geográfico e o de posições fixas (<code>--pin</code>).",
     "These maps are the only pages of the site that use the network: they load MapLibre GL and the OpenFreeMap base map. They are made by <code>tools/maplibre.py</code> from the FlowSpec the program writes; switch between the geographic drawing and the pinned one (<code>--pin</code>).",
@@ -121,14 +123,15 @@ ${[
   )
   .join("\n")}
 </section>
+${synthetic.map(block).join("\n")}
 `;
   return {
     title: t("Galeria", "Gallery", "Galería", "Galerie"),
     description: t(
-      "Exemplos do milkflow com dados públicos e sintéticos.",
-      "milkflow examples with public and synthetic data.",
-      "Ejemplos de milkflow con datos públicos y sintéticos.",
-      "Exemples de milkflow avec des données publiques et synthétiques.",
+      "Exemplos do milkflow com dados públicos: a rede de influência das cidades de Pernambuco e a Região Metropolitana do Recife.",
+      "milkflow examples with public data: the network of urban influence in Pernambuco and the Recife metropolitan region.",
+      "Ejemplos de milkflow con datos públicos: la red de influencia de las ciudades de Pernambuco y la Región Metropolitana de Recife.",
+      "Exemples de milkflow avec des données publiques : le réseau d’influence des villes du Pernambouc et la région métropolitaine de Recife.",
     ),
     body,
   };

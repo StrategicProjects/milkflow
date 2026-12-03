@@ -233,8 +233,101 @@ fn lines_add_up_to_the_segments_and_the_legend_to_the_routed_volume() {
                     .sum();
                 assert!((sum - t.flow).abs() <= 1e-9 * t.flow.max(1.0));
             }
+            // At each end of each line, what it stops there and what turns
+            // through there add up to what it carries (invariant (T) by
+            // category), and it continues where some of it turns.
+            for g in &s.segments {
+                for l in &g.lines {
+                    let all = l.flow_ab + l.flow_ba;
+                    for (v, other, ends, next) in [
+                        (g.a, g.b, l.ends_a, &l.next_a),
+                        (g.b, g.a, l.ends_b, &l.next_b),
+                    ] {
+                        let through: f64 = run
+                            .category_turns
+                            .iter()
+                            .filter(|u| {
+                                u.node == v
+                                    && u.category == l.category
+                                    && (u.a == other || u.b == other)
+                            })
+                            .map(|u| u.flow)
+                            .sum();
+                        assert!(
+                            (ends + through - all).abs() <= 1e-9 * all.max(1.0),
+                            "seed {seed}: {ends} + {through} vs {all}"
+                        );
+                        assert_eq!(through > 0.0, !next.is_empty(), "seed {seed}");
+                    }
+                }
+            }
         }
     }
+}
+
+#[test]
+fn a_line_can_stop_at_a_hub_and_go_on() {
+    // a — b — c in a row: bus from a to c passes b; bus from a to b stops
+    // there; car only passes.
+    let i = input(
+        vec![
+            node("a", 0.0, 0.0),
+            node("b", 10.0, 0.0),
+            node("c", 20.0, 0.0),
+        ],
+        vec![
+            cat("a", "c", 5.0, Some("bus")),
+            cat("a", "b", 3.0, Some("bus")),
+            cat("a", "c", 2.0, Some("car")),
+        ],
+    );
+    let run = pipeline::run(&i, &Options { k: 0, ..opts() }).unwrap();
+    let s = &run.spec;
+    spec::check_lines(s).unwrap();
+    let b = s.nodes.iter().position(|n| n.id == "b").unwrap() as u32;
+    let ab = s
+        .segments
+        .iter()
+        .find(|g| (g.a == b || g.b == b) && g.lines.len() == 2)
+        .expect("the segment a–b");
+    let bus = s
+        .legend
+        .categories
+        .iter()
+        .position(|c| c.id == "bus")
+        .unwrap() as u32;
+    let at_b = |l: &milkflow::model::SpecLine| {
+        if ab.b == b {
+            (l.ends_b, l.next_b.len())
+        } else {
+            (l.ends_a, l.next_a.len())
+        }
+    };
+    for l in &ab.lines {
+        let (ends, next) = at_b(l);
+        assert_eq!(next, 1, "{l:?}");
+        if l.category == bus {
+            assert_eq!(ends, 3.0);
+        } else {
+            assert_eq!(ends, 0.0);
+        }
+    }
+    // In the JSON only the stopping volume shows, where there is one.
+    let json = serde_json::to_string(s).unwrap();
+    assert!(json.contains("\"ends_a\":") || json.contains("\"ends_b\":"));
+    // The figure: the bus gets a branch into b besides its connector; the
+    // car, all through, does not.
+    let st = Style::fitted(s, &run.style);
+    let sc = svg::scene(s, &st);
+    let ends: Vec<_> = sc.line_ends().iter().filter(|e| e.node == b).collect();
+    assert!(ends.iter().any(|e| e.cat == bus));
+    assert!(ends.iter().all(|e| e.cat == bus));
+    let d = sc.discs()[b as usize].as_ref().unwrap();
+    for e in ends {
+        let q = e.pts[e.pts.len() - 1];
+        assert!((q.0 - d.x).abs() < 1e-9 && (q.1 - d.y).abs() < 1e-9);
+    }
+    assert!(sc.links().iter().any(|l| l.node == b && l.cat == bus));
 }
 
 #[test]
@@ -321,6 +414,8 @@ fn mk(nodes: &[(f64, f64)], segs: &[(u32, u32, &[u32])], k: u32) -> FlowSpec {
                     flow_ba: 0.0,
                     next_a: vec![],
                     next_b: vec![],
+                    ends_a: 0.0,
+                    ends_b: 0.0,
                 })
                 .collect(),
         })
@@ -334,6 +429,7 @@ fn mk(nodes: &[(f64, f64)], segs: &[(u32, u32, &[u32])], k: u32) -> FlowSpec {
             accounting: Accounting::default(),
             metrics: Metrics::default(),
             warnings: vec![],
+            aggregation: None,
         },
         nodes,
         segments,
@@ -773,13 +869,35 @@ fn the_first_line_is_on_the_left_of_the_traveller() {
         let svg = svg::render(&s, &Style::default());
         let lines = drawn_lines(&svg);
         assert_eq!(lines.iter().map(|l| l.1).collect::<Vec<_>>(), vec![2, 0, 1]);
-        let y: Vec<f64> = lines
-            .iter()
-            .map(|l| l.2.iter().map(|p| p.1).sum::<f64>() / l.2.len() as f64)
-            .collect();
-        // Horizontal bands.
+        // Each line ends at both places, so it converges to their centres
+        // at its ends (at most 40% of its lane each): its lane is read in
+        // the middle fifth, where the bands are horizontal.
+        let y_at = |pts: &[(f64, f64)], x: f64| -> f64 {
+            pts.windows(2)
+                .find(|w| (w[0].0 - x) * (w[1].0 - x) <= 0.0 && w[0].0 != w[1].0)
+                .map(|w| w[0].1 + (w[1].1 - w[0].1) * (x - w[0].0) / (w[1].0 - w[0].0))
+                .expect("a piece across x")
+        };
+        let mid = |pts: &[(f64, f64)]| {
+            let (x0, x1) = (pts[0].0, pts[pts.len() - 1].0);
+            [0.4, 0.5, 0.6].map(|t| y_at(pts, x0 + (x1 - x0) * t))
+        };
+        let y: Vec<f64> = lines.iter().map(|l| mid(&l.2)[1]).collect();
         for l in &lines {
-            assert!(l.2.iter().all(|p| (p.1 - l.2[0].1).abs() < 0.11), "{l:?}");
+            let m = mid(&l.2);
+            assert!(m.iter().all(|y| (y - m[0]).abs() < 0.11), "{l:?}");
+            // Both ends at the same height: the centres of the places.
+            let (p, q) = (l.2[0], l.2[l.2.len() - 1]);
+            assert!((p.1 - q.1).abs() < 0.11, "{l:?}");
+        }
+        // The three ends meet at each place.
+        for end in [0usize, 1] {
+            let at = |l: &DrawnLine| if end == 0 { l.2[0] } else { l.2[l.2.len() - 1] };
+            let p = at(&lines[0]);
+            assert!(lines.iter().all(|l| {
+                let q = at(l);
+                (p.0 - q.0).abs() < 0.11 && (p.1 - q.1).abs() < 0.11
+            }));
         }
         let gap = 3.0 + 1.0;
         for k in 1..3 {

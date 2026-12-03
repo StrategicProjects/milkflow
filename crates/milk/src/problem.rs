@@ -17,6 +17,11 @@
 //! - B4. A place sits at the weighted centroid of its members. The weight is
 //!   the node's `weight` when every member has one, otherwise the volume
 //!   that starts or ends at the node, otherwise 1.
+//! - B3′, B4′ (automatic aggregation, chapter 2b, [`Gather::Merge`]): after
+//!   B3 without grouping, the place of each node is replaced by the place
+//!   of its group's representative, and the place takes the id, the label
+//!   and the position of that representative (not a centroid, and not the
+//!   group's name as with `group`). Everything after B4 is unchanged.
 //! - B5. Sum the flows by (place of origin, place of destination). Zero
 //!   flows are dropped; flows inside a place become its `internal` volume.
 //!   **Repeated flows** — two or more flows with a positive value and the
@@ -124,7 +129,37 @@ pub fn at_level(input: &Input, level: &str) -> Result<Input, Error> {
 /// Build the canonical problem. `group` turns on aggregation by the nodes'
 /// `group` attribute. The categories of the flows are ignored.
 pub fn build(input: &Input, group: bool) -> Result<Problem, Error> {
-    build_inner(input, group, None).map(|(p, _)| p)
+    build_inner(input, Gather::Group(group), None).map(|(p, _, _)| p)
+}
+
+/// How B3 and B4 gather the nodes into places.
+#[derive(Debug, Clone, Copy)]
+pub enum Gather<'a> {
+    /// By the nodes' `group` when `true`, otherwise each node alone
+    /// (coincident nodes merged): [`build`].
+    Group(bool),
+    /// Automatic aggregation (chapter 2b): the map from the id of each
+    /// place of the build without grouping to the id of the place that
+    /// represents its group (absent: itself). A group is the place of its
+    /// representative: its id, its label and its position, not a centroid.
+    Merge(&'a BTreeMap<String, String>),
+}
+
+/// B with any [`Gather`], with the categories when `max_categories` is
+/// given (as [`build_categorized`], which checks it is at least 1), and the
+/// place of each input node (index into `places`, in the order of
+/// `input.nodes`).
+pub fn build_gathered(
+    input: &Input,
+    gather: Gather<'_>,
+    max_categories: Option<usize>,
+) -> Result<(Problem, Option<Categories>, Vec<u32>), Error> {
+    if max_categories == Some(0) {
+        return Err(Error(
+            "the largest number of categories must be at least 1".into(),
+        ));
+    }
+    build_inner(input, gather, max_categories)
 }
 
 /// [`build`], and Algorithm C: the categories of the flows, at most
@@ -140,14 +175,15 @@ pub fn build_categorized(
             "the largest number of categories must be at least 1".into(),
         ));
     }
-    build_inner(input, group, Some(max_categories))
+    build_inner(input, Gather::Group(group), Some(max_categories)).map(|(p, c, _)| (p, c))
 }
 
 fn build_inner(
     input: &Input,
-    group: bool,
+    gather: Gather<'_>,
     max_categories: Option<usize>,
-) -> Result<(Problem, Option<Categories>), Error> {
+) -> Result<(Problem, Option<Categories>, Vec<u32>), Error> {
+    let group = matches!(gather, Gather::Group(true));
     let mut warnings = Vec::new();
     if !input.additive {
         return Err(Error(
@@ -286,6 +322,14 @@ fn build_inner(
             merged += 1;
         }
         key[i] = format!("n:{}", input.nodes[first].id);
+        if let Gather::Merge(to) = gather {
+            if let Some(r) = to.get(&input.nodes[first].id) {
+                if !index.contains_key(r.as_str()) {
+                    return Err(Error(format!("aggregation: unknown representative `{r}`")));
+                }
+                key[i] = format!("n:{r}");
+            }
+        }
     }
     if merged > 0 {
         warnings.push(format!(
@@ -339,11 +383,24 @@ fn build_inner(
             let n = &input.nodes[nodes[0]];
             n.label.clone().unwrap_or_else(|| n.id.clone())
         };
+        let (label, x, y) = match gather {
+            // Chapter 2b: the representative's label and position.
+            Gather::Merge(_) => {
+                let r = index[id];
+                let n = &input.nodes[r];
+                (
+                    n.label.clone().unwrap_or_else(|| n.id.clone()),
+                    xy[r].0,
+                    xy[r].1,
+                )
+            }
+            Gather::Group(_) => (label, quantize(x), quantize(y)),
+        };
         places.push(Place {
             id: (*id).to_string(),
             label,
-            x: quantize(x),
-            y: quantize(y),
+            x,
+            y,
             internal: 0.0,
             members: nodes.len() as u32,
         });
@@ -505,7 +562,7 @@ fn build_inner(
             .as_ref()
             .is_none_or(|c| check_categories(&problem, c))
     );
-    Ok((problem, categories))
+    Ok((problem, categories, place_of))
 }
 
 /// Invariants (M1) and (M2).

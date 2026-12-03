@@ -12,7 +12,14 @@ test_that("categories give the lines as a long data frame", {
 
   l <- m$spec$lines
   expect_s3_class(l, "data.frame")
-  expect_named(l, c("segment", "position", "category", "label", "flow_ab", "flow_ba", "next_a", "next_b"))
+  expect_named(l, c(
+    "segment", "position", "category", "label", "flow_ab", "flow_ba", "next_a", "next_b",
+    "ends_a", "ends_b"
+  ))
+  # What a line stops at its ends is part of what it carries.
+  expect_true(all(l$ends_a >= 0 & l$ends_b >= 0))
+  expect_true(all(pmax(l$ends_a, l$ends_b) <= (l$flow_ab + l$flow_ba) * (1 + 1e-9)))
+  expect_true(any(l$ends_a + l$ends_b > 0))
   expect_true(all(l$segment %in% m$spec$segments$id))
   expect_true(all(l$category %in% cats$id))
   expect_type(l$next_a, "list")

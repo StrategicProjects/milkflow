@@ -30,7 +30,9 @@ Français).
 - **Filters** for dense matrices: top-k per place, dominant flows (Nystuen &
   Dacey), disparity (Serrano et al.), largest, share, threshold.
 - **Outputs**: SVG, a self-contained interactive HTML page (zoom, focus, rich
-  tooltips), TikZ for LaTeX, and a JSON drawing contract for your own
+  tooltips), TikZ for LaTeX, vector PDF from the command line (`--pdf`,
+  in a build with `--features pdf`), GeoJSON for web maps and GIS (`--geojson`,
+  option `geojson`: the drawn figure as GeoJSON — each paint operation in paint order, in the input's coordinates (reproject before using it as RFC 7946 lon/lat); `places[].uses` tells which segments/categories each place's flows use), and a JSON drawing contract for your own
   renderer.
 - **Styles**: themes (light, dark, print, base map), palettes, parallel
   rails, one lane per direction, round / mitre / smooth corners; legends and
@@ -73,8 +75,29 @@ milkflow in.json --pin --corners smooth          # places stay on the map
 milkflow in.json --schematic --theme dark --palette amber
 milkflow in.json --directions split --direction-colours
 milkflow in.json --filter dominant --group        # dominant flows between groups
+milkflow in.json --aggregate 30                   # 30 places, neighbours merged (Ward)
 milkflow in.json --tikz standalone --lang fr      # LaTeX, French legend
+milkflow in.json --geojson                        # NAME.geojson, in the input's coordinates
+milkflow in.json --schematic --pdf                # NAME.pdf, NAME-esquematico.pdf
 ```
+
+`--aggregate K` merges neighbouring places without `group`s of your own
+until K remain, each group drawn at and named after its heaviest place;
+`--aggregate-keep id1,id2` protects nodes. `--aggregate-method ward` (the
+default) merges the neighbouring pair of least
+m_a·m_b/(m_a+m_b)·d² between mass-weighted centroids (compact groups of
+similar weight); `--aggregate-method gravity` sends the lightest group to
+its near neighbour of largest mass / distance² (heavy neighbours stay
+apart). Near neighbours are the Delaunay edges that are
+Gabriel edges (they jump over no place) no longer than 4 times their median;
+a place without one (an island, a far capital) stays alone and does not
+count in K, and a warning says so. Both methods are spatial heuristics:
+they ignore who exchanges flow with whom.
+
+`--pdf` needs the optional `pdf` feature (`cargo install … milkflow-cli
+--features pdf`): the SVG is converted by `rpic-render` (svg2pdf, the Go
+font embedded, no system dependency), with the labels laid out again for the
+Go font's widths. `tools/pdf.sh` remains the LaTeX route (`--tikz standalone`).
 
 A Homebrew formula is in `packaging/homebrew/`.
 

@@ -20,7 +20,8 @@ function check() {
 /**
  * The raw entry point: input and options as JSON text, the outputs as JSON
  * text (`{spec, svg, schematic_spec, schematic_svg, schematic_error}`, plus
- * `tikz` and `schematic_tikz` with `options.tikz`, `html` with
+ * `tikz` and `schematic_tikz` with `options.tikz`, `geojson` and
+ * `schematic_geojson` with `options.geojson`, `html` with
  * `options.html`), with
  * the very bytes of the native library.
  */
@@ -74,6 +75,8 @@ export function flowmap(input, options = {}) {
     schematicError: out.schematic_error,
     tikz: out.tikz ?? null,
     schematicTikz: out.schematic_tikz ?? null,
+    geojson: out.geojson ?? null,
+    schematicGeojson: out.schematic_geojson ?? null,
     html: out.html ?? null,
   };
 }

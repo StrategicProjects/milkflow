@@ -1,0 +1,14 @@
+{
+ "aggregate": {
+  "to": 6,
+  "keep": [
+   "2607901"
+  ]
+ },
+ "schematic": true,
+ "html": true,
+ "style": {
+  "title": "Agregado — RMR",
+  "frame_on_boundary": true
+ }
+}

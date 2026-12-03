@@ -1,0 +1,15 @@
+{
+ "aggregate": {
+  "to": 6,
+  "keep": [
+   "2607901"
+  ],
+  "method": "gravity"
+ },
+ "schematic": true,
+ "html": true,
+ "style": {
+  "title": "Agregado (gravity) — RMR",
+  "frame_on_boundary": true
+ }
+}

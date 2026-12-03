@@ -1,0 +1,19 @@
+{"crs":"local","units":"m","nodes":[
+ {"id":"a","x":0,"y":0,"label":"A"},
+ {"id":"b","x":10,"y":0,"label":"B"},
+ {"id":"c","x":5,"y":8,"label":"C"},
+ {"id":"d","x":15,"y":9,"label":"D"},
+ {"id":"e","x":20,"y":2,"label":"E"},
+ {"id":"f","x":8,"y":-6,"label":"F"},
+ {"id":"g","x":-6,"y":6,"label":"G"},
+ {"id":"h","x":60,"y":3,"label":"H"}
+],
+"flows":[
+ {"origin":"a","destination":"b","value":500},{"origin":"b","destination":"c","value":300},
+ {"origin":"c","destination":"d","value":200},{"origin":"a","destination":"d","value":100},
+ {"origin":"d","destination":"e","value":250},{"origin":"f","destination":"a","value":80},
+ {"origin":"g","destination":"c","value":60},{"origin":"a","destination":"a","value":30},
+ {"origin":"e","destination":"h","value":120},{"origin":"b","destination":"a","value":220},
+ {"origin":"g","destination":"e","value":15}
+],
+"boundary":[[[-8,-8],[26,-8],[26,11],[-8,11],[-8,-8]]]}

@@ -55,8 +55,9 @@
 //!
 //! As in chapter 7: background, boundary (land fill on closed rings, coast
 //! stroke, at `context_opacity`), then, clipped above the legend, the
-//! casings, strokes, separators, connectors, the ends of lines over them,
-//! junctions and exit arrows (one transparency group when
+//! casings, strokes (each band's dashed or fading ends past the boundary
+//! right after its strokes), separators, connectors, the ends of lines
+//! over them, junctions and exit arrows (one transparency group when
 //! `corridor_opacity < 1`), and the places (halo, ring, stub, symbol);
 //! then leader lines, labels, title, legend and honesty line.
 //!
@@ -77,7 +78,7 @@
 //! | `milkflow casing`, `milkflow corridor` | under-stroke and stroke of a band (solid band, lane, rail) |
 //! | `milkflow line`, `milkflow link`, `milkflow link casing` | lines of the categories, connectors and their casings |
 //! | `milkflow separator` | the gap between two split lanes |
-//! | `milkflow junction`, `milkflow exit` | junction dots, arrows at the edge of the map |
+//! | `milkflow junction`, `milkflow exit` | junction dots; arrows, or dashed or fading ends, at the edge of the map |
 //! | `milkflow place halo`, `milkflow place`, `milkflow ring`, `milkflow stub` | a place |
 //! | `milkflow leader casing`, `milkflow leader` | leader lines |
 //! | `milkflow label`, `milkflow label major`, `milkflow title` | ordinary and top-5 labels, title |
@@ -526,6 +527,16 @@ impl Figure<'_, '_> {
                 }
             }
         }
+        // The colours of the ends that fade past the boundary.
+        let mut k = 0;
+        for band in sc.bands() {
+            for e in band.exits {
+                if !p.names.iter().any(|(c, _)| *c == e.colour) {
+                    p.add(&format!("exit{k}"), &e.colour, &e.colour, n, "exit");
+                    k += 1;
+                }
+            }
+        }
         p
     }
 
@@ -704,6 +715,24 @@ impl Figure<'_, '_> {
                     col(&s.colour),
                     pt(s.width),
                     polyline(&s.pts)
+                );
+            }
+            for e in &band.exits {
+                let dash = e.dash.map_or(String::new(), |(on, off)| {
+                    format!(", dash pattern=on {} off {}", pt(on), pt(off))
+                });
+                let what = match (e.role, e.step) {
+                    (Role::Line { cat }, Some((i, _))) => format!("line {cat}, fade {i}"),
+                    (Role::Line { cat }, None) => format!("line {cat}, dashed"),
+                    (_, Some((i, _))) => format!("fade {i}"),
+                    (_, None) => "dashed".into(),
+                };
+                let _ = writeln!(
+                    b,
+                    "\\draw[milkflow exit, draw={}, {ends}, line cap=butt, line width={}{dash}] {}; % exit, {what}",
+                    col(&e.colour),
+                    pt(e.width),
+                    polyline(&e.pts)
                 );
             }
         }

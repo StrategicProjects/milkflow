@@ -29,6 +29,15 @@
 //!   spaced in the list (the series is roughly geometric, so this is evenly
 //!   spaced in the logarithm).
 //! - W4. The class of a flow is the number of breaks not above it.
+//! - W5. **Isolated places of an aggregation** ([`fit_classes`], chapter
+//!   2b, A5): when `aggregate` merged places and left some isolated (a far
+//!   capital, an island), W1–W3 run on the segments with no end at an
+//!   isolated place, if any: the few, often tiny flows that reach those
+//!   places do not stretch the classes of the region. Every segment then
+//!   takes the class of its flow by W4 (below `lo`, the first class; above
+//!   `hi`, the last), and the legend's extremes stay the smallest and the
+//!   largest flow of all the segments, so the first and the last class
+//!   cover them. Without isolated places nothing changes.
 //!
 //! The breaks depend on the figure's own data: two figures are comparable
 //! only if drawn with the same legend. Classes hide differences inside a
@@ -49,7 +58,9 @@
 //!   order, with the routed volume of the category: the sum, over the
 //!   routed pairs in index order, of the pair's value in that category.
 //! - (Then `lanes::connect` fills the continuations `next_a`, `next_b` of
-//!   every line from the category turns, and `lanes::apply` orders them.)
+//!   every line from the category turns, `lanes::stops` the volumes
+//!   `ends_a`, `ends_b` each line stops at its ends from the category
+//!   ends, and `lanes::apply` orders them.)
 //!
 //! Invariants, checked by [`check_lines`]: (M7) of chapter 1 — the lines of
 //! a segment add up exactly to `flow_ab` and `flow_ba` (Algorithm K, step
@@ -57,7 +68,8 @@
 //! the legend totals add up to `accounting.routed` within `1e-9` relative
 //! (both are sums of the same values in different orders); a continuation
 //! names another segment at the same node, whose line of the same category
-//! names this one back.
+//! names this one back; `ends_a`, `ends_b` are finite, not negative and at
+//! most the line's volume (within `1e-9` relative).
 //!
 //! A spec without categories has no lines, an empty `legend.categories` and
 //! no `metrics.line_crossings`: its JSON is that of a spec built before
@@ -158,6 +170,54 @@ pub fn breaks(flows: &[f64]) -> Vec<f64> {
     (1..=want)
         .map(|j| candidates[(j * (candidates.len() + 1) / (want + 1)) - 1])
         .collect()
+}
+
+/// Algorithm W, step W5: refit the width classes of `spec` (its
+/// segments' `class`, the legend's `width_classes`, `classes_used`) to the
+/// segments with both ends at places marked in `core` (by node index). A
+/// no-op when every segment has both ends in `core`, or none has.
+pub fn fit_classes(spec: &mut FlowSpec, core: &[bool]) {
+    let carried = |s: &SpecSegment| s.flow_ab + s.flow_ba;
+    let inner: Vec<f64> = spec
+        .segments
+        .iter()
+        .filter(|s| core[s.a as usize] && core[s.b as usize])
+        .map(carried)
+        .collect();
+    if inner.is_empty() || inner.len() == spec.segments.len() {
+        return;
+    }
+    let breaks = breaks(&inner);
+    for s in &mut spec.segments {
+        s.class = class_of(s.flow_ab + s.flow_ba, &breaks);
+    }
+    let (lo, hi) = spec
+        .segments
+        .iter()
+        .map(carried)
+        .fold((f64::INFINITY, 0.0f64), |(lo, hi), f| {
+            (lo.min(f), hi.max(f))
+        });
+    let mut width_classes = Vec::new();
+    let mut edge = lo;
+    for (c, &b) in breaks.iter().enumerate() {
+        width_classes.push(WidthClass {
+            class: c as u8,
+            min: edge,
+            max: b,
+        });
+        edge = b;
+    }
+    width_classes.push(WidthClass {
+        class: breaks.len() as u8,
+        min: edge,
+        max: hi,
+    });
+    spec.legend.width_classes = width_classes;
+    let mut used: Vec<u8> = spec.segments.iter().map(|s| s.class).collect();
+    used.sort_unstable();
+    used.dedup();
+    spec.meta.metrics.classes_used = used.len();
 }
 
 /// Algorithm W, step W4.
@@ -306,6 +366,7 @@ pub fn build(
             accounting,
             metrics,
             warnings: problem.warnings.clone(),
+            aggregation: None,
         },
         nodes,
         segments,
@@ -371,6 +432,8 @@ pub fn add_lines(
                     flow_ba: ba,
                     next_a: Vec::new(),
                     next_b: Vec::new(),
+                    ends_a: 0.0,
+                    ends_b: 0.0,
                 }
             })
             .collect();
@@ -431,6 +494,21 @@ pub fn check_lines(spec: &FlowSpec) -> Result<(), String> {
                 "segment {}: lines add up to ({ab}, {ba}), not ({}, {})",
                 seg.id, seg.flow_ab, seg.flow_ba
             ));
+        }
+    }
+    // Stops: finite, not negative, within the line's volume.
+    for seg in &spec.segments {
+        for l in &seg.lines {
+            let all = l.flow_ab + l.flow_ba;
+            if [l.ends_a, l.ends_b]
+                .iter()
+                .any(|&e| !e.is_finite() || e < 0.0 || e > all * (1.0 + 1e-9))
+            {
+                return Err(format!(
+                    "segment {}: line {} stops more than it carries",
+                    seg.id, l.category
+                ));
+            }
         }
     }
     // Continuations: to another segment at the same node that carries the

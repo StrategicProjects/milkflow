@@ -1,14 +1,14 @@
-// Home page: the problem in one figure, three sentences, install, a minimal
-// example per language, the limit of the thesis.
+// Home page: a real example as the hero (REGIC, one line per regional
+// network), a few more real examples, the map, what the tool does, install,
+// a minimal example per language, the limit of the thesis.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const examples = JSON.parse(fs.readFileSync(path.join(here, "..", "..", "gallery.json"), "utf8"));
 export default function home(c) {
-  const { t, data } = c;
-  const acc = data.accounting_default;
-  const m = data.metrics;
-  const grouped = data.grouped;
-  const routedPct = c.pc(acc.routed, acc.total);
-  const internalPct = c.pc(acc.internal, acc.total);
-  const cmpPct = c.pc(data.comparator.volume, acc.total);
-  const trunks = data.top_segments.slice(0, 3).map((x) => `${x.a}–${x.b}`).join(", ");
+  const { t } = c;
 
   const install = c.tabs("install", [
     {
@@ -64,11 +64,32 @@ export default function home(c) {
     { key: "r", label: "R", html: c.code(c.example("minimo.R")) },
   ]);
 
-  // The hero's terminal: the gallery's own run of the city (site/gallery.json),
-  // without --html, and the figure it wrote.
-  const heroFig = `${c.galleryDir}/cidade-esquematico.svg`;
+  // The hero: the gallery's own run of REGIC with one line per regional
+  // network (site/gallery.json), its command in a terminal and the figure
+  // it wrote, full width under it.
+  const hero = examples.find((e) => e.name === "regic-redes");
+  const heroFig = `${c.galleryDir}/regic-redes-esquematico.svg`;
   const heroDesc = c.desc(heroFig);
   const flag = (s) => `<span class="c-flag">${s}</span>`;
+  const q = (a) => (/^#/.test(a) ? `<span class="c-str">"${a}"</span>` : a);
+  // The arguments as flag–value pairs, a few per line.
+  const pairs = [];
+  for (let i = 0; i < hero.args.length; i++) {
+    const a = hero.args[i];
+    const v = hero.args[i + 1];
+    if (v !== undefined && !v.startsWith("--")) {
+      pairs.push(`${flag(a)} ${q(v)}`);
+      i++;
+    } else pairs.push(flag(a));
+  }
+  if (c.langArgs.length) pairs.push(`${flag("--lang")} ${c.lang}`);
+  const lines = [];
+  for (const p of pairs) {
+    const last = lines[lines.length - 1];
+    const len = (x) => x.replace(/<[^>]+>/g, "").length;
+    if (last && len(last) + len(p) < 44 && !p.includes("line-colours")) lines[lines.length - 1] = `${last} ${p}`;
+    else lines.push(p);
+  }
   const term = `<div class="term">
 <div class="term-bar"><span class="d r" aria-hidden="true"></span><span class="d y" aria-hidden="true"></span><span class="d g" aria-hidden="true"></span><span class="term-title">${t("terminal", "terminal", "terminal", "terminal")}</span></div>
 <pre><code><span class="c-cmt"># ${t(
@@ -78,20 +99,65 @@ export default function home(c) {
     "depuis les sources, tant que les paquets ne sont pas publiés",
   )}</span>
 <span class="c-prompt">$</span> <span class="c-cmd">cargo</span> install ${flag("--path")} crates/milk-cli
-<span class="c-prompt">$</span> <span class="c-cmd">milkflow</span> cidade.json ${flag("--name")} cidade ${flag("--title")} <span class="c-str">""</span> \\
-    ${flag("--group")} ${flag("--schematic")}${c.langArgs.length ? ` ${flag("--lang")} ${c.lang}` : ""}
-<span class="c-ok">✓</span> out/cidade-corredores.svg
-<span class="c-ok">✓</span> out/cidade-esquematico.svg  <span class="c-cmt"># ${t("e mais 4 arquivos", "and 4 more files", "y 4 archivos más", "et 4 autres fichiers")}</span>
-<span class="c-cmt"># ${c.esc(heroDesc)}</span></code></pre>
-${c.figure({
+<span class="c-prompt">$</span> <span class="c-cmd">milkflow</span> ${hero.data} ${flag("--name")} ${hero.name} ${flag("--title")} <span class="c-str">""</span> \\
+${lines.map((l) => `    ${l}`).join(" \\\n")}
+<span class="c-ok">✓</span> out/${hero.name}-corredores.svg
+<span class="c-ok">✓</span> out/${hero.name}-esquematico.svg  <span class="c-cmt"># ${t("e mais 4 arquivos", "and 4 more files", "y 4 archivos más", "et 4 autres fichiers")}</span></code></pre>
+</div>`;
+  const heroFigure = c.figure({
     src: heroFig,
     alt: t(
-      `Saída do comando: a cidade sintética como mapa de metrô octilinear. ${heroDesc}.`,
-      `Output of the command: the synthetic city as an octilinear metro map. ${heroDesc}.`,
-      `Salida del comando: la ciudad sintética como mapa de metro octolineal. ${heroDesc}.`,
-      `Sortie de la commande : la ville synthétique en plan de métro octolinéaire. ${heroDesc}.`,
+      `Saída do comando: a rede de influência das cidades de Pernambuco, com uma linha colorida por rede regional, como um mapa de metrô sobre o contorno do estado. ${heroDesc}.`,
+      `Output of the command: the network of urban influence in Pernambuco, one coloured line per regional network, as a metro map over the state outline. ${heroDesc}.`,
+      `Salida del comando: la red de influencia de las ciudades de Pernambuco, con una línea de color por red regional, como un mapa de metro sobre el contorno del estado. ${heroDesc}.`,
+      `Sortie de la commande : le réseau d’influence des villes du Pernambouc, une ligne colorée par réseau régional, comme un plan de métro sur le contour de l’État. ${heroDesc}.`,
     ),
-  }).replace("<figure", '<figure class="term-fig"')}
+    caption: t(
+      `<b>Rede de influência das cidades de Pernambuco (REGIC 2018, IBGE), uma linha por rede regional.</b> ${c.esc(heroDesc)}. <a href="gallery.html#regic-redes">Na galeria</a>, com a fonte e a página dos dados.`,
+      `<b>Network of urban influence in Pernambuco (REGIC 2018, IBGE), one line per regional network.</b> ${c.esc(heroDesc)}. <a href="gallery.html#regic-redes">In the gallery</a>, with the source and the data.`,
+      `<b>Red de influencia de las ciudades de Pernambuco (REGIC 2018, IBGE), una línea por red regional.</b> ${c.esc(heroDesc)}. <a href="gallery.html#regic-redes">En la galería</a>, con la fuente y los datos.`,
+      `<b>Réseau d’influence des villes du Pernambouc (REGIC 2018, IBGE), une ligne par réseau régional.</b> ${c.esc(heroDesc)}. <a href="gallery.html#regic-redes">Dans la galerie</a>, avec la source et les données.`,
+    ),
+  }).replace("<figure", '<figure class="hero-fig"');
+
+  // A few more real examples, each linking to its gallery entry.
+  const show = (name, view, cls, title) => {
+    const src = `${c.galleryDir}/${name}-${view}.svg`;
+    const desc = c.desc(src);
+    const dark = examples.find((e) => e.name === name).paper === "dark";
+    return c.figure({
+      src,
+      alt: `${title.replace(/<[^>]+>/g, "")}. ${desc}`,
+      caption: `<b>${title}</b> <a href="gallery.html#${name}">${t("Na galeria →", "In the gallery →", "En la galería →", "Dans la galerie →")}</a>`,
+      paper: dark ? "paper dark-paper" : "paper",
+      lazy: true,
+    }).replace("<figure", `<figure class="${cls}"`);
+  };
+  const showcase = `<div class="showcase">
+${show("regic-redes-orto", "esquematico", "wide", t(
+    "A mesma rede só com trechos horizontais e verticais, cantos chanfrados e lugares quadrados.",
+    "The same network with horizontal and vertical pieces alone, bevelled corners and square places.",
+    "La misma red solo con tramos horizontales y verticales, esquinas biseladas y lugares cuadrados.",
+    "Le même réseau uniquement à l’horizontale et à la verticale, coins biseautés et lieux carrés.",
+  ))}
+${show("rmr-linhas", "esquematico", "", t(
+    "Região Metropolitana do Recife: viagens por dia útil no transporte público, uma linha por parte da região onde a viagem começa (Recife, Norte, Oeste, Sul).",
+    "Recife metropolitan region: public-transport journeys per working day, one line per part of the region where the journey starts (Recife, north, west, south).",
+    "Región Metropolitana de Recife: viajes por día laborable en transporte público, una línea por parte de la región donde empieza el viaje (Recife, norte, oeste, sur).",
+    "Région métropolitaine de Recife : déplacements en transports en commun par jour ouvrable, une ligne par partie de la région où commence le déplacement (Recife, nord, ouest, sud).",
+  ))}
+${show("rmr-linhas-orto", "esquematico", "", t(
+    "As mesmas linhas só com horizontais e verticais.",
+    "The same lines with horizontal and vertical pieces alone.",
+    "Las mismas líneas solo con horizontales y verticales.",
+    "Les mêmes lignes uniquement à l’horizontale et à la verticale.",
+  ))}
+${show("rmr-linhas-escuro", "esquematico", "", t(
+    "As mesmas linhas no tema escuro.",
+    "The same lines on the dark theme.",
+    "Las mismas líneas con tema oscuro.",
+    "Les mêmes lignes sur thème sombre.",
+  ))}
 </div>`;
 
   const badges = [
@@ -125,80 +191,44 @@ ${c.figure({
 </div>
 </div>
 ${term}
-</div></section>
-
-<section class="band alt" aria-labelledby="h-tangle"><div class="wrap">
-<h2 id="h-tangle">${t("Do novelo aos corredores", "From tangle to corridors", "De la maraña a los corredores", "De l’écheveau aux corridors")}</h2>
-<p class="sub">${t(
-    `Dado sintético (uma cidade inventada, a mesma de <a href="pipeline.html">Como funciona</a>). Para comparar com a mesma tinta: as ${m.segments} maiores linhas retas levariam ${cmpPct} do volume.`,
-    `Synthetic data (an invented city, the same as in <a href="pipeline.html">How it works</a>). For a comparison with the same ink: the ${m.segments} largest straight lines would carry ${cmpPct} of the volume.`,
-    `Datos sintéticos (una ciudad inventada, la misma de <a href="pipeline.html">Cómo funciona</a>). Para comparar con la misma tinta: las ${m.segments} líneas rectas más grandes llevarían el ${cmpPct} del volumen.`,
-    `Données synthétiques (une ville inventée, la même que dans <a href="pipeline.html">Fonctionnement</a>). Pour comparer à encre égale : les ${m.segments} plus grandes lignes droites porteraient ${cmpPct} du volume.`,
-  )}</p>
-<div class="row">
-${c.figure({
-    src: "fig/todas.svg",
-    alt: t(
-      `Cidade sintética: ${acc.pairs} pares origem–destino desenhados como linhas retas, um emaranhado em que não se distingue nenhuma estrutura.`,
-      `Synthetic city: ${acc.pairs} origin–destination pairs drawn as straight lines, a tangle where no structure can be told apart.`,
-      `Ciudad sintética: ${acc.pairs} pares origen–destino dibujados como líneas rectas, una maraña en la que no se distingue ninguna estructura.`,
-      `Ville synthétique : ${acc.pairs} paires origine–destination dessinées en lignes droites, un enchevêtrement où l’on ne distingue aucune structure.`,
-    ),
-    caption: t(
-      `<b>Todas as linhas retas.</b> ${c.nf(acc.pairs)} pares entre ${grouped.places} lugares, um traço por par.`,
-      `<b>Every straight line.</b> ${c.nf(acc.pairs)} pairs between ${grouped.places} places, one stroke per pair.`,
-      `<b>Todas las líneas rectas.</b> ${c.nf(acc.pairs)} pares entre ${grouped.places} lugares, un trazo por par.`,
-      `<b>Toutes les lignes droites.</b> ${c.nf(acc.pairs)} paires entre ${grouped.places} lieux, un trait par paire.`,
-    ),
-  })}
-${c.figure({
-    src: "fig/corredores.svg",
-    alt: t(
-      `Os mesmos fluxos em ${m.segments} corredores; os trechos mais carregados são ${trunks}.`,
-      `The same flows in ${m.segments} corridors; the most loaded segments are ${trunks}.`,
-      `Los mismos flujos en ${m.segments} corredores; los tramos más cargados son ${trunks}.`,
-      `Les mêmes flux sur ${m.segments} corridors ; les tronçons les plus chargés sont ${trunks}.`,
-    ),
-    caption: t(
-      `<b>Corredores.</b> ${m.segments} trechos levam ${routedPct} do volume; ${internalPct} é interno aos grupos.`,
-      `<b>Corridors.</b> ${m.segments} segments carry ${routedPct} of the volume; ${internalPct} is internal to the groups.`,
-      `<b>Corredores.</b> ${m.segments} tramos llevan el ${routedPct} del volumen; el ${internalPct} es interno a los grupos.`,
-      `<b>Corridors.</b> ${m.segments} tronçons portent ${routedPct} du volume ; ${internalPct} est interne aux groupes.`,
-    ),
-  })}
-${c.figure({
-    src: "fig/esquematico.svg",
-    alt: t(
-      "Os mesmos corredores redesenhados só com trechos horizontais, verticais e a 45 graus, como um mapa de metrô.",
-      "The same corridors redrawn with horizontal, vertical and 45-degree pieces only, as a metro map.",
-      "Los mismos corredores redibujados solo con tramos horizontales, verticales y a 45 grados, como un mapa de metro.",
-      "Les mêmes corridors redessinés uniquement avec des segments horizontaux, verticaux et à 45 degrés, comme un plan de métro.",
-    ),
-    caption: t(
-      "<b>Esquemático.</b> Os mesmos trechos e larguras, em traçado octilinear.",
-      "<b>Schematic.</b> The same segments and widths, on an octilinear layout.",
-      "<b>Esquemático.</b> Los mismos tramos y grosores, en trazado octolineal.",
-      "<b>Schématique.</b> Les mêmes tronçons et épaisseurs, en tracé octolinéaire.",
-    ),
-  })}
 </div>
+<div class="wrap">${heroFigure}</div>
+</section>
+
+<section class="band alt" aria-labelledby="h-examples"><div class="wrap">
+<h2 id="h-examples">${t("Exemplos com dados reais", "Examples with real data", "Ejemplos con datos reales", "Exemples avec des données réelles")}</h2>
+<p class="sub">${t(
+    "Dados públicos de Pernambuco, desenhados pela linha de comando; o comando de cada figura está na galeria.",
+    "Public data from Pernambuco, drawn by the command line; the command of each figure is in the gallery.",
+    "Datos públicos de Pernambuco, dibujados por la línea de comandos; el comando de cada figura está en la galería.",
+    "Des données publiques du Pernambouc, dessinées par la ligne de commande ; la commande de chaque figure est dans la galerie.",
+  )}</p>
+${showcase}
+<p>${t(
+    `Como uma tabela origem–destino vira esses corredores, passo a passo e numa cidade sintética, do emaranhado de linhas retas ao mapa de metrô: <a href="pipeline.html">Como funciona</a>.`,
+    `How an origin–destination table becomes these corridors, step by step on a synthetic city, from the tangle of straight lines to the metro map: <a href="pipeline.html">How it works</a>.`,
+    `Cómo una tabla origen–destino se convierte en estos corredores, paso a paso y en una ciudad sintética, de la maraña de líneas rectas al mapa de metro: <a href="pipeline.html">Cómo funciona</a>.`,
+    `Comment une table origine–destination devient ces corridors, étape par étape et sur une ville synthétique, de l’écheveau de lignes droites au plan de métro : <a href="pipeline.html">Fonctionnement</a>.`,
+  )}</p>
 </div></section>
 
 <section class="band" aria-labelledby="h-map"><div class="wrap">
 <h2 id="h-map">${t("Sobre um mapa", "Over a map", "Sobre un mapa", "Sur une carte")}</h2>
 <p class="lede">${t(
-    "Os corredores também saem como camadas de um mapa MapLibre GL: a rede de influência das cidades de Pernambuco (REGIC), no desenho geográfico e no de posições fixas. Este mapa carrega o MapLibre GL e o fundo do OpenFreeMap; o resto do site não usa a rede.",
-    "The corridors can also be layers of a MapLibre GL map: the network of urban influence in Pernambuco (REGIC), in the geographic drawing and the pinned one. This map loads MapLibre GL and the OpenFreeMap base map; the rest of the site does not use the network.",
-    "Los corredores también pueden ser capas de un mapa MapLibre GL: la red de influencia de las ciudades de Pernambuco (REGIC), en el dibujo geográfico y en el de posiciones fijas. Este mapa carga MapLibre GL y el mapa base de OpenFreeMap; el resto del sitio no usa la red.",
-    "Les corridors peuvent aussi être des couches d’une carte MapLibre GL : le réseau d’influence des villes du Pernambouc (REGIC), en dessin géographique et à positions fixes. Cette carte charge MapLibre GL et le fond OpenFreeMap ; le reste du site n’utilise pas le réseau.",
+    "Os corredores também saem como camadas de um mapa MapLibre GL: a rede de influência das cidades de Pernambuco (REGIC), uma linha por rede regional (passe o mouse numa cidade para ver os caminhos das ligações dela), e as viagens entre os municípios da Região Metropolitana do Recife, no desenho geográfico e no de posições fixas. Estes mapas carregam o MapLibre GL e o fundo do OpenFreeMap; o resto do site não usa a rede.",
+    "The corridors can also be layers of a MapLibre GL map: the network of urban influence in Pernambuco (REGIC), one line per regional network (hover over a town to see the paths of its own flows), and the journeys between the municipalities of the Recife metropolitan region, in the geographic drawing and the pinned one. These maps load MapLibre GL and the OpenFreeMap base map; the rest of the site does not use the network.",
+    "Los corredores también pueden ser capas de un mapa MapLibre GL: la red de influencia de las ciudades de Pernambuco (REGIC), una línea por red regional (pasa el cursor por una ciudad para ver los caminos de sus flujos), y los viajes entre los municipios de la Región Metropolitana de Recife, en el dibujo geográfico y en el de posiciones fijas. Estos mapas cargan MapLibre GL y el mapa base de OpenFreeMap; el resto del sitio no usa la red.",
+    "Les corridors peuvent aussi être des couches d’une carte MapLibre GL : le réseau d’influence des villes du Pernambouc (REGIC), une ligne par réseau régional (survolez une ville pour voir les chemins de ses flux), et les déplacements entre les communes de la région métropolitaine de Recife, en dessin géographique et à positions fixes. Ces cartes chargent MapLibre GL et le fond OpenFreeMap ; le reste du site n’utilise pas le réseau.",
   )}</p>
 <figure class="map"><iframe src="../${c.galleryDir}/mapa-regic.html" title="${t("REGIC, Pernambuco, sobre um mapa", "REGIC, Pernambuco, over a map", "REGIC, Pernambuco, sobre un mapa", "REGIC, Pernambouc, sur une carte")}" loading="lazy"></iframe>
 <figcaption><a href="../${c.galleryDir}/mapa-regic.html">${t("Abrir em tela cheia", "Open full screen", "Abrir a pantalla completa", "Ouvrir en plein écran")}</a> · <a href="gallery.html#maps">${t("Mais mapas na galeria", "More maps in the gallery", "Más mapas en la galería", "Plus de cartes dans la galerie")}</a></figcaption></figure>
+<figure class="map"><iframe src="../${c.galleryDir}/mapa-rmr.html" title="${t("Região Metropolitana do Recife, sobre um mapa", "Recife metropolitan region, over a map", "Región Metropolitana de Recife, sobre un mapa", "Région métropolitaine de Recife, sur une carte")}" loading="lazy"></iframe>
+<figcaption><a href="../${c.galleryDir}/mapa-rmr.html">${t("Abrir em tela cheia", "Open full screen", "Abrir a pantalla completa", "Ouvrir en plein écran")}</a> · <a href="gallery.html#maps">${t("Mais mapas na galeria", "More maps in the gallery", "Más mapas en la galería", "Plus de cartes dans la galerie")}</a></figcaption></figure>
 </div></section>
 
 <section class="band alt" aria-labelledby="h-what"><div class="wrap">
 <h2 id="h-what">${t("O que a ferramenta faz", "What it does", "Qué hace la herramienta", "Ce que fait l’outil")}</h2>
-<ol class="cards3 grid f3">
+<ol class="cards3 grid f2">
 <li class="card">${t(
     "<b>Simplifica antes de desenhar:</b> agrega lugares por grupo (num nível ou em vários, do mesmo arquivo) e escolhe, para cada lugar, os pares que desenham os corredores.",
     "<b>Simplifies before drawing:</b> merges places by group (at one level or several, from the same file) and picks, for each place, the pairs that design the corridors.",
@@ -206,16 +236,22 @@ ${c.figure({
     "<b>Simplifie avant de dessiner :</b> regroupe les lieux par groupe (à un niveau ou à plusieurs, à partir du même fichier) et choisit, pour chaque lieu, les paires qui dessinent les corridors.",
   )}</li>
 <li class="card">${t(
-    "<b>Encaminha todos os fluxos</b> por um esqueleto de poucos corredores (uma triangulação podada), com a espessura de cada trecho em classes de volume.",
-    "<b>Routes every flow</b> through a skeleton of a few corridors (a pruned triangulation), each segment's width in volume classes.",
-    "<b>Enruta todos los flujos</b> por un esqueleto de pocos corredores (una triangulación podada), con el grosor de cada tramo en clases de volumen.",
-    "<b>Achemine tous les flux</b> par un squelette de quelques corridors (une triangulation élaguée), l’épaisseur de chaque tronçon étant donnée en classes de volume.",
+    "<b>Encaminha todos os fluxos</b> por um esqueleto de poucos corredores (uma triangulação podada), com a espessura de cada trecho em classes de volume ou uma linha colorida por categoria.",
+    "<b>Routes every flow</b> through a skeleton of a few corridors (a pruned triangulation), each segment's width in volume classes or one coloured line per category.",
+    "<b>Enruta todos los flujos</b> por un esqueleto de pocos corredores (una triangulación podada), con el grosor de cada tramo en clases de volumen o una línea de color por categoría.",
+    "<b>Achemine tous les flux</b> par un squelette de quelques corridors (une triangulation élaguée), avec l’épaisseur de chaque tronçon en classes de volume ou une ligne colorée par catégorie.",
   )}</li>
 <li class="card">${t(
-    "<b>Presta contas</b>: cada unidade de volume cai em corredores, interno, filtrado ou sem caminho, e a soma fecha. Opcionalmente, redesenha tudo como mapa de metrô octilinear, e escreve a mesma figura em SVG, numa página interativa ou em TikZ para LaTeX.",
-    "<b>Keeps the books</b>: every unit of volume falls in corridors, internal, filtered or without a path, and the sum closes. Optionally it redraws everything as an octilinear metro map, and writes the same figure as SVG, as an interactive page or as TikZ for LaTeX.",
-    "<b>Rinde cuentas</b>: cada unidad de volumen cae en corredores, interno, filtrado o sin camino, y la suma cuadra. Opcionalmente, lo redibuja todo como un mapa de metro octolineal y escribe la misma figura en SVG, en una página interactiva o en TikZ para LaTeX.",
-    "<b>Tient les comptes</b> : chaque unité de volume tombe dans les corridors, en interne, filtrée ou sans chemin, et la somme est juste. En option, il redessine le tout en plan de métro octolinéaire, et écrit la même figure en SVG, dans une page interactive ou en TikZ pour LaTeX.",
+    "<b>Presta contas:</b> cada unidade de volume cai em corredores, interno, filtrado ou sem caminho, e a soma fecha. Toda figura traz uma linha que diz quanto do volume ela mostra e quanto ficou de fora.",
+    "<b>Keeps the books:</b> every unit of volume falls in corridors, internal, filtered or without a path, and the sum closes. Every figure carries a line that says how much of the volume it shows and how much was left out.",
+    "<b>Rinde cuentas:</b> cada unidad de volumen cae en corredores, interno, filtrado o sin camino, y la suma cuadra. Cada figura lleva una línea que dice cuánto del volumen muestra y cuánto quedó fuera.",
+    "<b>Tient les comptes :</b> chaque unité de volume tombe dans les corridors, en interne, filtrée ou sans chemin, et la somme est juste. Chaque figure porte une ligne qui dit quelle part du volume elle montre et quelle part reste dehors.",
+  )}</li>
+<li class="card">${t(
+    "<b>Redesenha como mapa de metrô:</b> numa grade octilinear ou com cada lugar fixo no seu ponto do mapa, com dobras em 45° ou só horizontais e verticais. A mesma figura sai em SVG, numa página interativa ou em TikZ para LaTeX.",
+    "<b>Redraws as a metro map:</b> on an octilinear grid or with every place pinned at its point of the map, with bends at 45° or horizontal and vertical pieces alone. The same figure comes out as SVG, as an interactive page or as TikZ for LaTeX.",
+    "<b>Redibuja como mapa de metro:</b> en una cuadrícula octolineal o con cada lugar fijo en su punto del mapa, con quiebres a 45° o solo horizontales y verticales. La misma figura sale en SVG, en una página interactiva o en TikZ para LaTeX.",
+    "<b>Redessine en plan de métro :</b> sur une grille octolinéaire ou avec chaque lieu fixé à son point de la carte, avec des coudes à 45° ou uniquement à l’horizontale et à la verticale. La même figure sort en SVG, en page interactive ou en TikZ pour LaTeX.",
   )}</li>
 </ol>
 
@@ -288,10 +324,10 @@ ${c.figure({
     "La ville inventée, étape par étape.",
   )}</p></a>
 <a class="card" href="gallery.html"><h3>${t("Galeria", "Gallery", "Galería", "Galerie")}</h3><p>${t(
-    "Dados públicos e sintéticos, com o comando de cada figura.",
-    "Public and synthetic data, with the command of each figure.",
-    "Datos públicos y sintéticos, con el comando de cada figura.",
-    "Données publiques et synthétiques, avec la commande de chaque figure.",
+    "Dados públicos de Pernambuco, com o comando de cada figura.",
+    "Public data from Pernambuco, with the command of each figure.",
+    "Datos públicos de Pernambuco, con el comando de cada figura.",
+    "Données publiques du Pernambouc, avec la commande de chaque figure.",
   )}</p></a>
 <a class="card" href="reference.html"><h3>${t("Referência", "Reference", "Referencia", "Référence")}</h3><p>${t(
     "Todas as opções, a linha de comando e as APIs.",

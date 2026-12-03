@@ -22,7 +22,7 @@ Writes the figure as a bare \code{tikzpicture}, to be \verb{\\input} in a LaTeX
 document that loads \code{tikz} (\verb{\\usepackage\{tikz\}}; no other package or TikZ
 library). The picture is drawn from the same scene as the SVG figure:
 the same corridors (solid bands, split lanes, rails), the lines of the
-categories and their connectors, junctions, places, the arrows at the
+categories and their connectors, junctions, places, the ends at the
 edge of a map framed on the boundary, the labels in the same positions,
 the legend and the honesty line in the language of the style, with the
 same theme, palette, opacities and corners. The text (labels, title,

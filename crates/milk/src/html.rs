@@ -332,16 +332,20 @@ pub fn page_words(lang: Lang) -> &'static PageWords {
     }
 }
 
-/// The routed pairs and their paths as segment ids.
-fn routed_pairs(run: &Run) -> Pairs {
+/// The routed pairs that are drawn, in the order of `Problem::pairs`: the
+/// index of each in `Problem::pairs` and its path as segment ids, from
+/// origin to destination. The one source of the paths of the page and of
+/// `places` in the GeoJSON (chapter 13).
+pub(crate) fn routed_paths(run: &Run) -> Vec<(usize, Vec<u32>)> {
     let spec = &run.spec;
     let by_ends: BTreeMap<(u32, u32), u32> = spec
         .segments
         .iter()
         .map(|g| ((g.a.min(g.b), g.a.max(g.b)), g.id))
         .collect();
-    let mut out = Pairs::default();
-    for (p, (q, path)) in run.problem.pairs.iter().zip(&run.routing.paths).enumerate() {
+    let mut out = Vec::new();
+    let n = run.problem.pairs.len();
+    for (p, path) in run.routing.paths.iter().take(n).enumerate() {
         let Some(path) = path else { continue };
         if !run.represent.get(p).copied().unwrap_or(false) {
             continue;
@@ -352,6 +356,16 @@ fn routed_pairs(run: &Run) -> Pairs {
             .collect();
         // Every edge of a routed path carries load, so it is drawn (M4, M5).
         let Some(segs) = segs else { continue };
+        out.push((p, segs));
+    }
+    out
+}
+
+/// The routed pairs and their paths as segment ids.
+fn routed_pairs(run: &Run) -> Pairs {
+    let mut out = Pairs::default();
+    for (p, segs) in routed_paths(run) {
+        let q = &run.problem.pairs[p];
         out.o.push(q.o);
         out.d.push(q.d);
         out.v.push(Num(q.value));

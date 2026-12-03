@@ -52,10 +52,10 @@ export default function styles(c) {
     "Le même calcul, dessiné autrement. Chaque figure de cette page a été produite par la bibliothèque lors de la construction du site, et porte en dessous les options exactes qui la produisent : en JSON (la porte commune à Rust, JavaScript, Python et R) et en ligne de commande.",
   )}</p>
 <p>${t(
-    `O dado é a cidade sintética de <a href="pipeline.html">Como funciona</a> (<a href="../data/cidade.json"><code>cidade.json</code></a>), com os lugares agrupados (<code>group: true</code>). As duas formas de cada figura foram conferidas byte a byte ao gerar o site: a opção em JSON e a linha de comando dão o mesmo arquivo. <code>--title ""</code> só tira o título, que a linha de comando põe por padrão e a porta JSON não.`,
-    `The data is the synthetic city of <a href="pipeline.html">How it works</a> (<a href="../data/cidade.json"><code>cidade.json</code></a>), with the places grouped (<code>group: true</code>). Both forms of every figure were checked byte for byte when the site was built: the JSON options and the command line give the same file. <code>--title ""</code> only removes the title, which the command line adds by default and the JSON door does not.`,
-    `El dato es la ciudad sintética de <a href="pipeline.html">Cómo funciona</a> (<a href="../data/cidade.json"><code>cidade.json</code></a>), con los lugares agrupados (<code>group: true</code>). Las dos formas de cada figura se compararon byte a byte al construir el sitio: las opciones en JSON y la línea de comandos dan el mismo archivo. <code>--title ""</code> solo quita el título, que la línea de comandos pone por defecto y la puerta JSON no.`,
-    `Les données sont la ville synthétique de <a href="pipeline.html">Fonctionnement</a> (<a href="../data/cidade.json"><code>cidade.json</code></a>), avec les lieux regroupés (<code>group: true</code>). Les deux formes de chaque figure ont été comparées octet par octet lors de la construction du site : les options JSON et la ligne de commande donnent le même fichier. <code>--title ""</code> retire seulement le titre, que la ligne de commande ajoute par défaut et la porte JSON non.`,
+    `Os dados são reais e públicos: a rede de influência das cidades de Pernambuco (REGIC, <a href="../data/regic_pe.json"><code>regic_pe.json</code></a>), com <code>k = 1</code> e enquadrada no contorno do estado, e as viagens entre os municípios da Região Metropolitana do Recife (<a href="../data/rmr_municipios.json"><code>rmr_municipios.json</code></a>); as fontes estão na <a href="gallery.html">galeria</a>. O comando de cada figura diz qual arquivo ela usa. As duas formas de cada figura foram conferidas byte a byte ao gerar o site: a opção em JSON e a linha de comando dão o mesmo arquivo. <code>--title ""</code> só tira o título, que a linha de comando põe por padrão e a porta JSON não.`,
+    `The data are real and public: the network of urban influence in Pernambuco (REGIC, <a href="../data/regic_pe.json"><code>regic_pe.json</code></a>), with <code>k = 1</code> and framed on the state outline, and the journeys between the municipalities of the Recife metropolitan region (<a href="../data/rmr_municipios.json"><code>rmr_municipios.json</code></a>); the sources are in the <a href="gallery.html">gallery</a>. The command of each figure names the file it uses. Both forms of every figure were checked byte for byte when the site was built: the JSON options and the command line give the same file. <code>--title ""</code> only removes the title, which the command line adds by default and the JSON door does not.`,
+    `Los datos son reales y públicos: la red de influencia de las ciudades de Pernambuco (REGIC, <a href="../data/regic_pe.json"><code>regic_pe.json</code></a>), con <code>k = 1</code> y encuadrada en el contorno del estado, y los viajes entre los municipios de la Región Metropolitana de Recife (<a href="../data/rmr_municipios.json"><code>rmr_municipios.json</code></a>); las fuentes están en la <a href="gallery.html">galería</a>. El comando de cada figura indica qué archivo usa. Las dos formas de cada figura se compararon byte a byte al construir el sitio: las opciones en JSON y la línea de comandos dan el mismo archivo. <code>--title ""</code> solo quita el título, que la línea de comandos pone por defecto y la puerta JSON no.`,
+    `Les données sont réelles et publiques : le réseau d’influence des villes du Pernambouc (REGIC, <a href="../data/regic_pe.json"><code>regic_pe.json</code></a>), avec <code>k = 1</code> et cadré sur le contour de l’État, et les déplacements entre les communes de la région métropolitaine de Recife (<a href="../data/rmr_municipios.json"><code>rmr_municipios.json</code></a>) ; les sources sont dans la <a href="gallery.html">galerie</a>. La commande de chaque figure indique le fichier qu’elle utilise. Les deux formes de chaque figure ont été comparées octet par octet lors de la construction du site : les options JSON et la ligne de commande donnent le même fichier. <code>--title ""</code> retire seulement le titre, que la ligne de commande ajoute par défaut et la porte JSON non.`,
   )}</p>
 <p>${t(
     "Nas seções 1 a 3 só o estilo muda: o <code>FlowSpec</code> é o mesmo e o SVG é função pura dele e do estilo. A seção 4 mexe no cálculo.",
@@ -90,8 +90,27 @@ ${palettes}
     "Cada color se probó con un contraste de al menos 3:1 (WCAG) frente al halo, el fondo y la tierra de cada tema; el más bajo es el ámbar sobre la tierra clara, 4,1. Los rótulos nunca usan el color de realce.",
     "Chaque couleur a été testée avec un contraste d’au moins 3:1 (WCAG) par rapport au halo, au fond et aux terres de chaque thème ; le plus faible est l’ambre sur les terres claires, 4,1. Les étiquettes ne prennent jamais la couleur d’accent.",
   )}</p>
-<h3>${t("Tema claro", "Light theme", "Tema claro", "Thème clair")}</h3>
+<p>${t(
+    "Em <code>print</code> tudo é cinza; uma paleta devolve cor só aos corredores, para impressora colorida. Em <code>basemap</code> não há fundo nem terra preenchida, os halos são brancos e os corredores ficam a 0,85 de opacidade, para sobrepor a um mapa: aqui a figura está sobre um xadrez para mostrar a transparência.",
+    "In <code>print</code> everything is grey; a palette brings colour back to the corridors only, for a colour printer. In <code>basemap</code> there is no background nor filled land, halos are white and corridors sit at 0.85 opacity, to lay over a map: here the figure sits on a checkerboard to show the transparency.",
+    "En <code>print</code> todo es gris; una paleta devuelve el color solo a los corredores, para una impresora a color. En <code>basemap</code> no hay fondo ni tierra rellena, los halos son blancos y los corredores quedan a 0,85 de opacidad, para superponerse a un mapa: aquí la figura está sobre un damero para mostrar la transparencia.",
+    "En <code>print</code>, tout est gris ; une palette rend la couleur aux seuls corridors, pour une imprimante couleur. En <code>basemap</code>, il n’y a ni fond ni terres remplies, les halos sont blancs et les corridors sont à 0,85 d’opacité, pour se superposer à une carte : ici, la figure est posée sur un damier pour montrer la transparence.",
+  )}</p>
 </div>
+${grid(c, [
+    ["fr-boundary", { title: T("<code>light</code> (padrão)", "<code>light</code> (default)", "<code>light</code> (predeterminado)", "<code>light</code> (par défaut)"), numbers: false }],
+    ["th-dark", { title: "<code>dark</code>", numbers: false }],
+    ["th-print", { title: "<code>print</code>", numbers: false }],
+    ["th-basemap", { title: "<code>basemap</code>, " + pal("blue"), numbers: false }],
+  ], 2)}
+<details class="catalogue">
+<summary>${t(
+    "Todas as combinações de tema e paleta (16 figuras, na Região Metropolitana do Recife)",
+    "Every combination of theme and palette (16 figures, on the Recife metropolitan region)",
+    "Todas las combinaciones de tema y paleta (16 figuras, en la Región Metropolitana de Recife)",
+    "Toutes les combinaisons de thème et de palette (16 figures, sur la région métropolitaine de Recife)",
+  )}</summary>
+<div class="prose"><h3>${t("Tema claro", "Light theme", "Tema claro", "Thème clair")}</h3></div>
 ${grid(c, [
     ["t-light", { title: T("Claro, cor do tema", "Light, the theme's colour", "Claro, color del tema", "Clair, couleur du thème"), numbers: false }],
     ["t-light-blue", { title: pal("blue"), numbers: false }],
@@ -109,19 +128,14 @@ ${grid(c, [
     ["t-dark-purple", { title: pal("purple"), numbers: false }],
     ["t-dark-graphite", { title: pal("graphite"), numbers: false }],
   ])}
-<div class="prose"><h3>${t("Impressão e mapa base", "Print and base map", "Impresión y mapa base", "Impression et fond de carte")}</h3>
-<p>${t(
-    "Em <code>print</code> tudo é cinza; uma paleta devolve cor só aos corredores, para impressora colorida. Em <code>basemap</code> não há fundo nem terra preenchida, os halos são brancos e os corredores ficam a 0,85 de opacidade, para sobrepor a um mapa: aqui as figuras estão sobre um xadrez para mostrar a transparência.",
-    "In <code>print</code> everything is grey; a palette brings colour back to the corridors only, for a colour printer. In <code>basemap</code> there is no background nor filled land, halos are white and corridors sit at 0.85 opacity, to lay over a map: here the figures sit on a checkerboard to show the transparency.",
-    "En <code>print</code> todo es gris; una paleta devuelve el color solo a los corredores, para una impresora a color. En <code>basemap</code> no hay fondo ni tierra rellena, los halos son blancos y los corredores quedan a 0,85 de opacidad, para superponerse a un mapa: aquí las figuras están sobre un damero para mostrar la transparencia.",
-    "En <code>print</code>, tout est gris ; une palette rend la couleur aux seuls corridors, pour une imprimante couleur. En <code>basemap</code>, il n’y a ni fond ni terres remplies, les halos sont blancs et les corridors sont à 0,85 d’opacité, pour se superposer à une carte : ici, les figures sont posées sur un damier pour montrer la transparence.",
-  )}</p></div>
+<div class="prose"><h3>${t("Impressão e mapa base", "Print and base map", "Impresión y mapa base", "Impression et fond de carte")}</h3></div>
 ${grid(c, [
     ["t-print", { title: T("Impressão", "Print", "Impresión", "Impression"), numbers: false }],
     ["t-print-blue", { title: T("Impressão, ", "Print, ", "Impresión, ", "Impression, ") + pal("blue"), numbers: false }],
     ["t-basemap", { title: T("Mapa base", "Base map", "Mapa base", "Fond de carte"), numbers: false }],
     ["t-basemap-blue", { title: T("Mapa base, ", "Base map, ", "Mapa base, ", "Fond de carte, ") + pal("blue"), numbers: false }],
-  ], 2)}
+  ])}
+</details>
 
 <div class="prose">
 <h2 id="stroke">2. ${t("Traço e sentidos", "Stroke and directions", "Trazo y sentidos", "Tracé et sens")}</h2>
@@ -141,10 +155,7 @@ ${grid(c, [
 ${grid(c, [
     ["t-light", { title: T("Faixa sólida (padrão)", "Solid band (default)", "Banda sólida (predeterminado)", "Bande pleine (par défaut)"), numbers: false }],
     ["s-rails", { title: T("Trilhos", "Rails", "Rieles", "Rails"), note: T("1,6 px, vão de 1,5 px, até 8 (os padrões).", "1.6 px, 1.5 px gap, up to 8 (the defaults).", "1,6 px, separación de 1,5 px, hasta 8 (los valores predeterminados).", "1,6 px, écart de 1,5 px, jusqu’à 8 (les valeurs par défaut)."), numbers: false }],
-    ["s-rails-wide", { title: T("Trilhos com parâmetros", "Rails with parameters", "Rieles con parámetros", "Rails paramétrés"), note: T("2,5 px, vão de 1 px, no máximo 3.", "2.5 px, 1 px gap, at most 3.", "2,5 px, separación de 1 px, como máximo 3.", "2,5 px, écart de 1 px, au plus 3."), numbers: false }],
-    ["s-split", { title: T("Uma faixa por sentido", "One lane per direction", "Un carril por sentido", "Une voie par sens"), numbers: false }],
-    ["s-split-colours", { title: T("Uma faixa por sentido, duas cores", "One lane per direction, two colours", "Un carril por sentido, dos colores", "Une voie par sens, deux couleurs"), numbers: false }],
-    ["s-rmr-split-colours", { title: T("O mesmo na RMR, entre municípios", "The same in the Recife region, between municipalities", "Lo mismo en la región de Recife, entre municipios", "La même chose dans la région de Recife, entre communes"), note: T("Dado: <a href=\"../data/rmr_municipios.json\"><code>rmr_municipios.json</code></a>.", "Data: <a href=\"../data/rmr_municipios.json\"><code>rmr_municipios.json</code></a>.", "Dato: <a href=\"../data/rmr_municipios.json\"><code>rmr_municipios.json</code></a>.", "Données : <a href=\"../data/rmr_municipios.json\"><code>rmr_municipios.json</code></a>."), numbers: false }],
+    ["s-split-colours", { title: T("Uma faixa por sentido, duas cores", "One lane per direction, two colours", "Un carril por sentido, dos colores", "Une voie par sens, deux couleurs"), note: T("Laranja: rumo ao Recife.", "Orange: towards Recife.", "Naranja: hacia Recife.", "Orange : vers Recife."), numbers: false }],
   ])}
 <div class="prose">
 <p class="small">${t(
@@ -156,10 +167,10 @@ ${grid(c, [
 
 <h2 id="corners">3. ${t("Cantos e lugares", "Corners and places", "Esquinas y lugares", "Angles et lieux")}</h2>
 <p>${t(
-    "<code>corners</code> decide como os traços dobram e terminam, para faixas, trilhos e sentidos: <code>\"round\"</code> (padrão), <code>\"mitre\"</code> (juntas em esquadria, pontas retas, junções quadradas: um ar técnico) ou <code>\"smooth\"</code> (as dobras <b>dentro</b> de um trecho viram arcos de raio <code>corner_radius</code>, 12 px por padrão). O raio é limitado pela metade do pedaço mais curto ao lado de cada dobra, de modo que dois arcos nunca se sobrepõem: em trechos curtos, raios grandes dão o mesmo desenho. No traçado geográfico os trechos são retos e só dobram nos lugares, que o símbolo cobre; por isso as figuras desta seção são esquemáticas (<code>schematic: true</code>).",
-    "<code>corners</code> sets how strokes turn and end, for bands, rails and lanes: <code>\"round\"</code> (default), <code>\"mitre\"</code> (mitred joins, butt ends, square junctions: a technical look) or <code>\"smooth\"</code> (the bends <b>inside</b> a segment become arcs of radius <code>corner_radius</code>, 12 px by default). The radius is limited by half the shorter piece next to each bend, so two arcs never overlap: on short pieces, large radii give the same drawing. In the geographic layout segments are straight and only bend at places, which the symbol covers; that is why the figures of this section are schematic (<code>schematic: true</code>).",
-    "<code>corners</code> decide cómo giran y terminan los trazos, para bandas, rieles y carriles: <code>\"round\"</code> (predeterminado), <code>\"mitre\"</code> (uniones en inglete, extremos rectos, empalmes cuadrados: un aire técnico) o <code>\"smooth\"</code> (los quiebres <b>dentro</b> de un tramo se vuelven arcos de radio <code>corner_radius</code>, 12 px por defecto). El radio queda limitado por la mitad del trozo más corto junto a cada quiebre, de modo que dos arcos nunca se superponen: en trozos cortos, los radios grandes dan el mismo dibujo. En el trazado geográfico los tramos son rectos y solo se quiebran en los lugares, que el símbolo cubre; por eso las figuras de esta sección son esquemáticas (<code>schematic: true</code>).",
-    "<code>corners</code> décide comment les tracés tournent et se terminent, pour les bandes, les rails et les voies : <code>\"round\"</code> (par défaut), <code>\"mitre\"</code> (joints en onglet, extrémités droites, jonctions carrées : un air technique) ou <code>\"smooth\"</code> (les coudes <b>à l’intérieur</b> d’un tronçon deviennent des arcs de rayon <code>corner_radius</code>, 12 px par défaut). Le rayon est limité à la moitié du morceau le plus court de part et d’autre de chaque coude, si bien que deux arcs ne se chevauchent jamais : sur des morceaux courts, de grands rayons donnent le même dessin. Dans le tracé géographique, les tronçons sont droits et ne coudent qu’aux lieux, que le symbole recouvre ; c’est pourquoi les figures de cette section sont schématiques (<code>schematic: true</code>).",
+    "<code>corners</code> decide como os traços dobram e terminam, para faixas, trilhos e sentidos: <code>\"round\"</code> (padrão), <code>\"mitre\"</code> (juntas em esquadria, pontas retas, junções quadradas: um ar técnico), <code>\"smooth\"</code> (as dobras <b>dentro</b> de um trecho viram arcos de raio <code>corner_radius</code>, 12 px por padrão) ou <code>\"bevel\"</code> (cada dobra é cortada por um pedaço reto que começa <code>corner_radius</code> antes dela). O raio é limitado pela metade do pedaço mais curto ao lado de cada dobra, de modo que dois arcos nunca se sobrepõem. No traçado geográfico os trechos são retos e só dobram nos lugares, que o símbolo cobre; por isso as figuras desta seção usam posições fixas (<code>schematic_options: {pin: true}</code>, <code>--pin</code>): cada município fica no seu ponto e os trechos dobram em 0°, 45° e 90°.",
+    "<code>corners</code> sets how strokes turn and end, for bands, rails and lanes: <code>\"round\"</code> (default), <code>\"mitre\"</code> (mitred joins, butt ends, square junctions: a technical look), <code>\"smooth\"</code> (the bends <b>inside</b> a segment become arcs of radius <code>corner_radius</code>, 12 px by default) or <code>\"bevel\"</code> (each bend is cut by a straight piece that starts <code>corner_radius</code> before it). The radius is limited by half the shorter piece next to each bend, so two arcs never overlap. In the geographic layout segments are straight and only bend at places, which the symbol covers; that is why the figures of this section are pinned (<code>schematic_options: {pin: true}</code>, <code>--pin</code>): every municipality stays at its point and the segments bend at 0°, 45° and 90°.",
+    "<code>corners</code> decide cómo giran y terminan los trazos, para bandas, rieles y carriles: <code>\"round\"</code> (predeterminado), <code>\"mitre\"</code> (uniones en inglete, extremos rectos, empalmes cuadrados: un aire técnico), <code>\"smooth\"</code> (los quiebres <b>dentro</b> de un tramo se vuelven arcos de radio <code>corner_radius</code>, 12 px por defecto) o <code>\"bevel\"</code> (cada quiebre se corta con un trozo recto que empieza <code>corner_radius</code> antes). El radio queda limitado por la mitad del trozo más corto junto a cada quiebre, de modo que dos arcos nunca se superponen. En el trazado geográfico los tramos son rectos y solo se quiebran en los lugares, que el símbolo cubre; por eso las figuras de esta sección usan posiciones fijas (<code>schematic_options: {pin: true}</code>, <code>--pin</code>): cada municipio queda en su punto y los tramos se quiebran a 0°, 45° y 90°.",
+    "<code>corners</code> décide comment les tracés tournent et se terminent, pour les bandes, les rails et les voies : <code>\"round\"</code> (par défaut), <code>\"mitre\"</code> (joints en onglet, extrémités droites, jonctions carrées : un air technique), <code>\"smooth\"</code> (les coudes <b>à l’intérieur</b> d’un tronçon deviennent des arcs de rayon <code>corner_radius</code>, 12 px par défaut) ou <code>\"bevel\"</code> (chaque coude est coupé par un morceau droit qui commence <code>corner_radius</code> avant lui). Le rayon est limité à la moitié du morceau le plus court de part et d’autre de chaque coude, si bien que deux arcs ne se chevauchent jamais. Dans le tracé géographique, les tronçons sont droits et ne coudent qu’aux lieux, que le symbole recouvre ; c’est pourquoi les figures de cette section sont à positions fixes (<code>schematic_options: {pin: true}</code>, <code>--pin</code>) : chaque commune reste à son point et les tronçons coudent à 0°, 45° et 90°.",
   )}</p>
 <p>${t(
     "<code>place_shape: \"square\"</code> desenha cada lugar como um quadrado de cantos arredondados com a mesma área do círculo.",
@@ -170,40 +181,38 @@ ${grid(c, [
 </div>
 ${grid(c, [
     ["c-round", { title: T("Redondo (padrão)", "Round (default)", "Redondo (predeterminado)", "Arrondi (par défaut)"), numbers: false }],
-    ["c-mitre", { title: T("Esquadria", "Mitre", "Inglete", "Onglet"), numbers: false }],
-    ["c-mitre-square", { title: T("Esquadria, lugares quadrados", "Mitre, square places", "Inglete, lugares cuadrados", "Onglet, lieux carrés"), numbers: false }],
-    ["c-smooth-6", { title: T("Suave, raio 6", "Smooth, radius 6", "Suave, radio 6", "Adouci, rayon 6"), numbers: false }],
     ["c-smooth-16", { title: T("Suave, raio 16", "Smooth, radius 16", "Suave, radio 16", "Adouci, rayon 16"), numbers: false }],
-    ["c-smooth-40", { title: T("Suave, raio 40", "Smooth, radius 40", "Suave, radio 40", "Adouci, rayon 40"), numbers: false }],
-    ["c-square", { title: T("Redondo, lugares quadrados", "Round, square places", "Redondo, lugares cuadrados", "Arrondi, lieux carrés"), numbers: false }],
-    ["c-smooth-rails", { title: T("Suave (raio 24) com trilhos", "Smooth (radius 24) with rails", "Suave (radio 24) con rieles", "Adouci (rayon 24) avec rails"), numbers: false }],
-  ])}
+    ["c-bevel", { title: T("Chanfro, 12 px", "Bevel, 12 px", "Bisel, 12 px", "Biseau, 12 px"), numbers: false }],
+    ["c-mitre-square", { title: T("Esquadria, lugares quadrados", "Mitre, square places", "Inglete, lugares cuadrados", "Onglet, lieux carrés"), numbers: false }],
+  ], 3).replace('<div class="cards c3">', '<div class="cards c3" style="max-width:46rem">')}
+<div class="prose">
+<p class="small">${t(
+    "O esmaecimento por volume (<code>fade</code>, <code>--fade</code>) clareia cada trecho em direção ao papel conforme o seu volume, para os troncos se destacarem; com cantos chanfrados na REGIC, na <a href=\"gallery.html#regic-orto-chanfro\">galeria</a>.",
+    "Fading by volume (<code>fade</code>, <code>--fade</code>) lightens each segment towards the paper by its volume, so that the trunks stand out; with bevelled corners on REGIC, in the <a href=\"gallery.html#regic-orto-chanfro\">gallery</a>.",
+    "La atenuación por volumen (<code>fade</code>, <code>--fade</code>) aclara cada tramo hacia el papel según su volumen, para que destaquen los troncos; con esquinas biseladas en la REGIC, en la <a href=\"gallery.html#regic-orto-chanfro\">galería</a>.",
+    "L’estompage selon le volume (<code>fade</code>, <code>--fade</code>) éclaircit chaque tronçon vers le papier selon son volume, pour faire ressortir les troncs ; avec des coins biseautés sur la REGIC, dans la <a href=\"gallery.html#regic-orto-chanfro\">galerie</a>.",
+  )}</p>
+</div>
 
 <div class="prose">
 <h2 id="params">4. ${t("Os parâmetros do cálculo: <code>mu</code>, <code>k</code>, <code>max_stretch</code>", "The parameters of the computation: <code>mu</code>, <code>k</code>, <code>max_stretch</code>", "Los parámetros del cálculo: <code>mu</code>, <code>k</code>, <code>max_stretch</code>", "Les paramètres du calcul : <code>mu</code>, <code>k</code>, <code>max_stretch</code>")}</h2>
 <p>${t(
-    "Estes não são estilo: mudam o esqueleto e, portanto, o <code>FlowSpec</code>. <code>mu</code> pesa o desvio contra a tinta (maior, mais trechos e menos desvio); <code>k</code> é quantos pares por lugar desenham o esqueleto (<code>0</code>: todos); <code>max_stretch</code> limita o desvio de cada par de projeto durante a poda. Em todas as figuras o volume nos corredores é o mesmo: todos os pares são encaminhados (<code>represent: \"all\"</code>); o que muda é por onde. Os passos estão em <a href=\"pipeline.html#step-e\">Como funciona</a>.",
-    "These are not style: they change the skeleton and so the <code>FlowSpec</code>. <code>mu</code> weighs the detour against the ink (larger, more segments and less detour); <code>k</code> is how many pairs per place design the skeleton (<code>0</code>: all of them); <code>max_stretch</code> bounds the detour of each design pair during pruning. The volume in corridors is the same in every figure: every pair is routed (<code>represent: \"all\"</code>); what changes is which way. The steps are in <a href=\"pipeline.html#step-e\">How it works</a>.",
-    "Estos no son estilo: cambian el esqueleto y, por lo tanto, el <code>FlowSpec</code>. <code>mu</code> pondera el rodeo frente a la tinta (mayor, más tramos y menos rodeo); <code>k</code> es cuántos pares por lugar diseñan el esqueleto (<code>0</code>: todos); <code>max_stretch</code> limita el rodeo de cada par de diseño durante la poda. En todas las figuras el volumen en los corredores es el mismo: todos los pares se enrutan (<code>represent: \"all\"</code>); lo que cambia es por dónde. Los pasos están en <a href=\"pipeline.html#step-e\">Cómo funciona</a>.",
-    "Ce ne sont pas des styles : ils changent le squelette et donc le <code>FlowSpec</code>. <code>mu</code> pèse le détour contre l’encre (plus grand, plus de tronçons et moins de détour) ; <code>k</code> est le nombre de paires par lieu qui conçoivent le squelette (<code>0</code> : toutes) ; <code>max_stretch</code> borne le détour de chaque paire de conception pendant l’élagage. Le volume dans les corridors est le même sur toutes les figures : toutes les paires sont acheminées (<code>represent: \"all\"</code>) ; ce qui change, c’est par où. Les étapes sont dans <a href=\"pipeline.html#step-e\">Fonctionnement</a>.",
+    "Estes não são estilo: mudam o esqueleto e, portanto, o <code>FlowSpec</code>. <code>mu</code> pesa o desvio contra a tinta (maior, mais trechos e menos desvio); <code>k</code> é quantos pares por lugar desenham o esqueleto (<code>0</code>: todos); <code>max_stretch</code> limita o desvio de cada par de projeto durante a poda. Todos os pares continuam encaminhados (<code>represent: \"all\"</code>): o volume nos corredores é o mesmo, o que muda é por onde ele passa. O efeito de <code>mu</code> e de <code>k</code>, passo a passo, está em <a href=\"pipeline.html#step-e\">Como funciona</a>. Na REGIC, <code>k</code> muda bastante o desenho:",
+    "These are not style: they change the skeleton and so the <code>FlowSpec</code>. <code>mu</code> weighs the detour against the ink (larger, more segments and less detour); <code>k</code> is how many pairs per place design the skeleton (<code>0</code>: all of them); <code>max_stretch</code> bounds the detour of each design pair during pruning. Every pair is still routed (<code>represent: \"all\"</code>): the volume in corridors is the same, what changes is which way it goes. The effect of <code>mu</code> and <code>k</code>, step by step, is in <a href=\"pipeline.html#step-e\">How it works</a>. On REGIC, <code>k</code> changes the drawing a lot:",
+    "Estos no son estilo: cambian el esqueleto y, por lo tanto, el <code>FlowSpec</code>. <code>mu</code> pondera el rodeo frente a la tinta (mayor, más tramos y menos rodeo); <code>k</code> es cuántos pares por lugar diseñan el esqueleto (<code>0</code>: todos); <code>max_stretch</code> limita el rodeo de cada par de diseño durante la poda. Todos los pares se siguen enrutando (<code>represent: \"all\"</code>): el volumen en los corredores es el mismo, lo que cambia es por dónde pasa. El efecto de <code>mu</code> y de <code>k</code>, paso a paso, está en <a href=\"pipeline.html#step-e\">Cómo funciona</a>. En la REGIC, <code>k</code> cambia mucho el dibujo:",
+    "Ce ne sont pas des styles : ils changent le squelette et donc le <code>FlowSpec</code>. <code>mu</code> pèse le détour contre l’encre (plus grand, plus de tronçons et moins de détour) ; <code>k</code> est le nombre de paires par lieu qui conçoivent le squelette (<code>0</code> : toutes) ; <code>max_stretch</code> borne le détour de chaque paire de conception pendant l’élagage. Toutes les paires restent acheminées (<code>represent: \"all\"</code>) : le volume dans les corridors est le même, ce qui change, c’est par où il passe. L’effet de <code>mu</code> et de <code>k</code>, étape par étape, est dans <a href=\"pipeline.html#step-e\">Fonctionnement</a>. Sur la REGIC, <code>k</code> change beaucoup le dessin :",
   )}</p>
 </div>
 ${grid(c, [
-    ["p-mu-1", { title: "mu = 1" }],
-    ["p-mu-4", { title: T("mu = 4 (padrão)", "mu = 4 (default)", "mu = 4 (predeterminado)", "mu = 4 (par défaut)") }],
-    ["p-mu-16", { title: "mu = 16" }],
-    ["p-k-1", { title: "k = 1" }],
-    ["p-k-3", { title: T("k = 3 (padrão)", "k = 3 (default)", "k = 3 (predeterminado)", "k = 3 (par défaut)") }],
-    ["p-k-0", { title: T("k = 0 (todos os pares)", "k = 0 (every pair)", "k = 0 (todos los pares)", "k = 0 (toutes les paires)") }],
-    ["p-stretch-2", { title: "max_stretch = 2" }],
-    ["p-stretch-1.3", { title: "max_stretch = 1.3" }],
-  ])}
+    ["fr-boundary", { title: "k = 1" }],
+    ["f-top_k", { title: T("k = 3 (padrão)", "k = 3 (default)", "k = 3 (predeterminado)", "k = 3 (par défaut)") }],
+  ], 2)}
 <div class="prose">
 <p class="small">${t(
-    "O desvio é o comprimento do caminho no esqueleto dividido pela distância reta; a média é ponderada pelo valor dos pares. <code>max_stretch</code> só vale para os pares de projeto: os demais pares, encaminhados depois, podem desviar mais. O número de trechos não é necessariamente monótono em <code>mu</code>.",
-    "The detour is the path length in the skeleton over the straight distance; the mean is weighted by the value of the pairs. <code>max_stretch</code> only binds the design pairs: the other pairs, routed afterwards, may detour more. The number of segments is not necessarily monotone in <code>mu</code>.",
-    "El rodeo es la longitud del camino en el esqueleto dividida por la distancia en línea recta; la media se pondera por el valor de los pares. <code>max_stretch</code> solo se aplica a los pares de diseño: los demás pares, enrutados después, pueden dar más rodeo. El número de tramos no es necesariamente monótono en <code>mu</code>.",
-    "Le détour est la longueur du chemin dans le squelette divisée par la distance à vol d’oiseau ; la moyenne est pondérée par la valeur des paires. <code>max_stretch</code> ne s’applique qu’aux paires de conception : les autres paires, acheminées ensuite, peuvent faire un plus grand détour. Le nombre de tronçons n’est pas nécessairement monotone en <code>mu</code>.",
+    "Com <code>k = 1</code> cada lugar desenha o esqueleto só com o seu maior vínculo, e os troncos regionais aparecem; com <code>k = 3</code> o esqueleto tem mais trechos e os pares desviam menos. O desvio é o comprimento do caminho no esqueleto dividido pela distância reta; a média é ponderada pelo valor dos pares. <code>max_stretch</code> só vale para os pares de projeto: os demais pares, encaminhados depois, podem desviar mais. O número de trechos não é necessariamente monótono em <code>mu</code>.",
+    "With <code>k = 1</code> each place designs the skeleton with its largest link alone, and the regional trunks show; with <code>k = 3</code> the skeleton has more segments and the pairs detour less. The detour is the path length in the skeleton over the straight distance; the mean is weighted by the value of the pairs. <code>max_stretch</code> only binds the design pairs: the other pairs, routed afterwards, may detour more. The number of segments is not necessarily monotone in <code>mu</code>.",
+    "Con <code>k = 1</code> cada lugar diseña el esqueleto solo con su mayor vínculo, y aparecen los troncos regionales; con <code>k = 3</code> el esqueleto tiene más tramos y los pares dan menos rodeo. El rodeo es la longitud del camino en el esqueleto dividida por la distancia en línea recta; la media se pondera por el valor de los pares. <code>max_stretch</code> solo se aplica a los pares de diseño: los demás pares, enrutados después, pueden dar más rodeo. El número de tramos no es necesariamente monótono en <code>mu</code>.",
+    "Avec <code>k = 1</code>, chaque lieu conçoit le squelette avec son seul lien le plus fort, et les troncs régionaux apparaissent ; avec <code>k = 3</code>, le squelette a plus de tronçons et les paires font moins de détour. Le détour est la longueur du chemin dans le squelette divisée par la distance à vol d’oiseau ; la moyenne est pondérée par la valeur des paires. <code>max_stretch</code> ne s’applique qu’aux paires de conception : les autres paires, acheminées ensuite, peuvent faire un plus grand détour. Le nombre de tronçons n’est pas nécessairement monotone en <code>mu</code>.",
   )}</p>
 
 <h2 id="lang">5. ${t("Idioma", "Language", "Idioma", "Langue")}</h2>
@@ -214,7 +223,7 @@ ${grid(c, [
     "<code>lang</code> (<code>\"pt\"</code>, par défaut, <code>\"en\"</code>, <code>\"es\"</code> ou <code>\"fr\"</code>) choisit la langue des textes fixes : légende, ligne d’honnêteté, infobulles et page interactive. Les nombres suivent la langue : <code>12.345</code> et <code>4,5 mil</code> en portugais et en espagnol, <code>12,345</code> et <code>4.5k</code> en anglais, <code>12 345</code> et <code>4,5 k</code> en français. Les figures de chaque version de ce site ont été produites avec le <code>lang</code> de sa langue. Le résumé qu’imprime la ligne de commande reste en portugais.",
   )}</p>
 </div>
-<div class="row two">
+<div class="row two" style="max-width:40rem">
 ${c.figure({
     src: "fig/s/t-light.pt.svg",
     alt: t("A figura de corredores com a legenda em português.", "The corridor figure with the legend in Portuguese.", "La figura de corredores con la leyenda en portugués.", "La figure de corridors avec la légende en portugais."),
@@ -245,21 +254,21 @@ ${grid(c, [
   ], 2)}
 ${c.figure({
     src: `fig/s/fr-boundary-detail.${c.lang}.svg`,
-    alt: t(`Detalhe ampliado da figura enquadrada: os trechos que saem pela borda de baixo terminam em setas (${detail.exits.join("; ")}).`, `Enlarged detail of the framed figure: the segments that leave through the bottom edge end in arrows (${detail.exits.join("; ")}).`, `Detalle ampliado de la figura encuadrada: los tramos que salen por el borde inferior terminan en flechas (${detail.exits.join("; ")}).`, `Détail agrandi de la figure cadrée : les tronçons qui sortent par le bord inférieur se terminent par des flèches (${detail.exits.join(" ; ")}).`),
+    alt: t(`Detalhe ampliado da figura enquadrada: os trechos que saem pela borda de baixo se apagam depois do contorno (${detail.exits.join("; ")}).`, `Enlarged detail of the framed figure: the segments that leave through the bottom edge fade out past the boundary (${detail.exits.join("; ")}).`, `Detalle ampliado de la figura encuadrada: los tramos que salen por el borde inferior se desvanecen tras el contorno (${detail.exits.join("; ")}).`, `Détail agrandi de la figure cadrée : les tronçons qui sortent par le bord inférieur s’effacent après le contour (${detail.exits.join(" ; ")}).`),
     caption: t(
-      `Detalhe da figura da direita (o mesmo SVG, recortado e ampliado 1,6 vez): os trechos para fora do estado são cortados na borda e terminam numa seta, aqui ${detail.exits.map(c.esc).join(" e ")}.`,
-      `Detail of the figure on the right (the same SVG, cropped and enlarged 1.6 times): the segments leaving the state are cut at the edge and end in an arrow, here ${detail.exits.map(c.esc).join(" and ")}.`,
-      `Detalle de la figura de la derecha (el mismo SVG, recortado y ampliado 1,6 veces): los tramos que salen del estado se cortan en el borde y terminan en una flecha, aquí ${detail.exits.map(c.esc).join(" y ")}.`,
-      `Détail de la figure de droite (le même SVG, recadré et agrandi 1,6 fois) : les tronçons qui quittent l’État sont coupés au bord et se terminent par une flèche, ici ${detail.exits.map(c.esc).join(" et ")}.`,
+      `Detalhe da figura da direita (o mesmo SVG, recortado e ampliado 1,6 vez): os trechos para fora do estado seguem um pouco além do contorno e se apagam no papel (<code>exits: \"fade\"</code>, o padrão), aqui ${detail.exits.map(c.esc).join(" e ")}.`,
+      `Detail of the figure on the right (the same SVG, cropped and enlarged 1.6 times): the segments leaving the state go on a little past the boundary and fade into the paper (<code>exits: \"fade\"</code>, the default), here ${detail.exits.map(c.esc).join(" and ")}.`,
+      `Detalle de la figura de la derecha (el mismo SVG, recortado y ampliado 1,6 veces): los tramos que salen del estado siguen un poco más allá del contorno y se desvanecen en el papel (<code>exits: \"fade\"</code>, el predeterminado), aquí ${detail.exits.map(c.esc).join(" y ")}.`,
+      `Détail de la figure de droite (le même SVG, recadré et agrandi 1,6 fois) : les tronçons qui quittent l’État continuent un peu au-delà du contour et s’effacent dans le papier (<code>exits: \"fade\"</code>, par défaut), ici ${detail.exits.map(c.esc).join(" et ")}.`,
     ),
     lazy: true,
   }).replace("<figure", '<figure style="max-width:30rem"')}
 <div class="prose">
 <p class="small">${t(
-    "A seta diz “sai por aqui”, não para onde vai: o destino está no spec e na dica do trecho (e na página interativa). Os rótulos não evitam o contorno.",
-    "The arrow says “leaves this way”, not where to: the destination is in the spec and in the segment's tooltip (and in the interactive page). Labels do not avoid the boundary.",
-    "La flecha dice “sale por aquí”, no adónde va: el destino está en el spec y en la descripción emergente del tramo (y en la página interactiva). Los rótulos no evitan el contorno.",
-    "La flèche dit « sort par ici », pas où elle va : la destination est dans le spec et dans l’infobulle du tronçon (et dans la page interactive). Les étiquettes n’évitent pas le contour.",
+    "Cada linha sai na sua cor e se apaga: “sai por aqui”, sem sugerir um sentido (o trecho soma os dois). <code>exits: \"dashed\"</code> a continua tracejada e <code>\"arrow\"</code> põe a seta de antes. Para onde vai está no spec e na dica do trecho (e na página interativa). Os rótulos não evitam o contorno.",
+    "Each line leaves in its own colour and fades: “leaves this way”, without suggesting a direction (the segment sums both). <code>exits: \"dashed\"</code> continues it dashed and <code>\"arrow\"</code> draws the former arrowhead. Where it goes is in the spec and in the segment's tooltip (and in the interactive page). Labels do not avoid the boundary.",
+    "Cada línea sale en su color y se desvanece: “sale por aquí”, sin sugerir un sentido (el tramo suma los dos). <code>exits: \"dashed\"</code> la continúa discontinua y <code>\"arrow\"</code> dibuja la flecha de antes. Adónde va está en el spec y en la descripción emergente del tramo (y en la página interactiva). Los rótulos no evitan el contorno.",
+    "Chaque ligne sort dans sa couleur et s’efface : « sort par ici », sans suggérer de sens (le tronçon somme les deux). <code>exits: \"dashed\"</code> la prolonge en tirets et <code>\"arrow\"</code> dessine la flèche d’avant. Où elle va est dans le spec et dans l’infobulle du tronçon (et dans la page interactive). Les étiquettes n’évitent pas le contour.",
   )}</p>
 
 <h2 id="tikz">7. TikZ</h2>

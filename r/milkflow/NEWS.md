@@ -39,11 +39,21 @@
   scene as the SVG figure: lines of the categories, split lanes, rails,
   junctions, themes, palettes, opacities, corners, title, legend and
   honesty line in the language of the style; LaTeX typesets the text.
+* GeoJSON output: `flowmap(geojson = TRUE)` adds `$geojson` and
+  `$schematic_geojson`, written to a file by `write_geojson()`: the drawn figure as GeoJSON — each paint operation in paint order, in the input's coordinates (reproject before using it as RFC 7946 lon/lat); `places[].uses` tells which segments/categories each place's flows use.
 * Groups at several levels: `group` names a column of `nodes`, passed to
   the core as a level of the nodes' `groups`, so that one table can hold
   nested levels (`group = "district"`, then `group = "region"`);
   `$spec$meta$params$group` records the level. `group = TRUE` still takes
   the column `"group"`. A level column without any value is an error.
+* Automatic aggregation: `flowmap(aggregate = 30)` merges the places by
+  proximity (near neighbours only) until 30 remain, each group drawn at
+  and named after its heaviest place; places without a near neighbour
+  stay alone and do not count; `method = "ward"` (default, compact
+  groups) or `"gravity"` (the lightest group joins its heaviest near
+  neighbour); `aggregate = list(to = 30, keep = ids)` protects
+  nodes. `$spec$meta$aggregation$members` lists the ids merged into each
+  place. Not combined with `group`.
 * Junctions: with `skeleton_source = "input"`, the nodes of the user's
   skeleton where no flow starts or ends have `kind = "junction"` in
   `$spec$nodes` (the others `"place"`), are drawn as dots, and are counted

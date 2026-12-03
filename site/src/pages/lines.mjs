@@ -4,6 +4,7 @@
 // options.
 import { esc } from "../util.mjs";
 import { card, grid } from "./cards.mjs";
+import { jsonLine } from "../figs.mjs";
 
 const f = (v) => (Math.round(v * 10) / 10).toString();
 function svg(w, h, title, body, cls = "") {
@@ -21,9 +22,10 @@ const CAT = ["cat1", "cat2", "cat3"];
 /** One segment with its lines, left to right for a traveller from a to b. */
 function segmentDiagram(t, seg) {
   const n = seg.lines.length;
-  const W = 400;
-  const y0 = 64;
-  const gap = 11;
+  const W = 520;
+  const gap = 14;
+  const half = ((n - 1) * gap) / 2;
+  const y0 = 46 + half;
   const xa = 92;
   const xb = 300;
   let b = "";
@@ -34,15 +36,15 @@ function segmentDiagram(t, seg) {
   seg.lines.forEach((l, i) => {
     const y = y0 + (i - (n - 1) / 2) * gap;
     b += line(xa, y, xb, y, CAT[i % 3], 8);
-    b += text(xb + 16, y + 4, `${i + 1}. ${l.label}`, "", "start", 9.5);
+    b += text(xb + 16, y + 4, `${i + 1}. ${l.label}`, "", "start", 11);
   });
   b += text(xa - 14, y0 - (n - 1) * gap * 0.5 + 3, t("esquerda", "left", "izquierda", "gauche"), "soft", "end", 10);
   b += text(xa - 14, y0 + (n - 1) * gap * 0.5 + 3, t("direita", "right", "derecha", "droite"), "soft", "end", 10);
   b += station(xa, y0, 7) + station(xb, y0, 7);
-  b += text(xa, y0 + 34, "a: " + seg.a, "", "middle", 11) + text(xb, y0 + 34, "b: " + seg.b, "", "middle", 11);
+  b += text(xa, y0 + half + 26, "a: " + seg.a, "", "middle", 11) + text(xb, y0 + half + 26, "b: " + seg.b, "", "middle", 11);
   return svg(
     W,
-    112,
+    y0 + half + 40,
     t(
       `O trecho ${seg.a} – ${seg.b} com ${n} linhas, na ordem de lines: a primeira à esquerda de quem vai de a para b.`,
       `The segment ${seg.a} – ${seg.b} with ${n} lines, in the order of lines: the first one on the left of a traveller from a to b.`,
@@ -171,10 +173,15 @@ export default function lines(c) {
     )
     .join("");
   const sum = (k) => seg.lines.reduce((s, l) => s + l[k], 0);
-  const segJson = JSON.stringify(JSON.parse(seg.json), null, 1)
-    .replace(/\n\s+(?=[\]\d}])/g, " ")
-    .replace(/\[\n\s+/g, "[")
-    .replace(/,\n\s+"(flow_ba|next_a|next_b)"/g, ', "$1"');
+  // The segment as the spec has it, one line per entry of `lines`; the
+  // sums of three-decimal values are shown with three decimals.
+  const segJson = (() => {
+    const o = JSON.parse(seg.json);
+    const r = (v) => (typeof v === "number" ? Number(v.toFixed(3)) : v);
+    const one = (x) => jsonLine(Object.fromEntries(Object.entries(x).map(([k, v]) => [k, r(v)])));
+    const head = ["id", "a", "b", "flow_ab", "flow_ba", "class"].map((k) => `"${k}": ${JSON.stringify(r(o[k]))}`).join(", ");
+    return `{\n  ${head},\n  "lines": [\n${o.lines.map((l) => `    ${one(l)}`).join(",\n")}\n  ]\n}`;
+  })();
 
   const body = `
 <div class="prose">
@@ -203,27 +210,27 @@ export default function lines(c) {
     "Le champ <code>category</code> des flux suffit. Avec <code>lines: \"auto\"</code> (la valeur par défaut) et au moins un flux doté d’une catégorie, le mode lignes s’active de lui-même ; <code>lines: \"off\"</code> ignore les catégories et rend exactement le dessin sans elles. Une même paire origine–destination peut apparaître une fois par catégorie ; répétée avec la même catégorie, elle est additionnée et le spec le signale.",
   )}</p>
 ${c.code(`{
-  "nodes": [ { "id": "c00", "x": 280000, "y": 9110000, "label": "Centro Velho" }, … ],
+  "nodes": [ { "id": "2600054", "x": 952274, "y": 9124131, "label": "Abreu e Lima" }, … ],
   "flows": [
-    { "origin": "c00", "destination": "c01", "value": 2742, "category": "carro" },
-    { "origin": "c00", "destination": "c02", "value": 2388, "category": "ônibus" },
+    { "origin": "2600054", "destination": "2609600", "value": 11815.44, "category": "Recife" },
+    { "origin": "2600302", "destination": "2604106", "value": 14719.201, "category": "Caruaru" },
     …
   ]
 }`)}
 <p>${t(
-    `O dado desta página é uma cidade sintética com quatro modos (<a href="../data/cidade_linhas.json"><code>cidade_linhas.json</code></a>, gerada por um modelo gravitacional em <code>tools/cidade.py</code>): ${geo.metrics.places} lugares, ${c.nf(geo.accounting.pairs)} pares. O volume encaminhado de cada categoria, como a legenda o conta (cada par uma vez):`,
-    `The data of this page is a synthetic city with four modes (<a href="../data/cidade_linhas.json"><code>cidade_linhas.json</code></a>, made by a gravity model in <code>tools/cidade.py</code>): ${geo.metrics.places} places, ${c.nf(geo.accounting.pairs)} pairs. The routed volume of each category, as the legend counts it (each pair once):`,
-    `Los datos de esta página son una ciudad sintética con cuatro modos (<a href="../data/cidade_linhas.json"><code>cidade_linhas.json</code></a>, generada por un modelo gravitacional en <code>tools/cidade.py</code>): ${geo.metrics.places} lugares, ${c.nf(geo.accounting.pairs)} pares. El volumen enrutado de cada categoría, tal como lo cuenta la leyenda (cada par una vez):`,
-    `Les données de cette page sont une ville synthétique à quatre modes (<a href="../data/cidade_linhas.json"><code>cidade_linhas.json</code></a>, produite par un modèle gravitaire dans <code>tools/cidade.py</code>) : ${geo.metrics.places} lieux, ${c.nf(geo.accounting.pairs)} paires. Le volume acheminé de chaque catégorie, tel que la légende le compte (chaque paire une fois) :`,
+    `O dado desta página é a rede de influência das cidades de Pernambuco (REGIC 2018, IBGE), a mesma da <a href="gallery.html#regic-redes">galeria</a>, com uma categoria por ligação (<a href="../data/regic_pe_redes.json"><code>regic_pe_redes.json</code></a>): o centro regional a que o município de origem pertence na hierarquia da REGIC. São ${geo.metrics.places} lugares, ${c.nf(geo.accounting.pairs)} pares e ${cats.length} redes. As figuras usam <code>k = 1</code>, o enquadramento no contorno do estado e <code>max_categories: 12</code>, para que nenhuma rede vá para “other”. O volume encaminhado de cada categoria, em pessoas-equivalentes, como a legenda o conta (cada par uma vez):`,
+    `The data of this page is the network of urban influence in Pernambuco (REGIC 2018, IBGE), the same as in the <a href="gallery.html#regic-redes">gallery</a>, with one category per link (<a href="../data/regic_pe_redes.json"><code>regic_pe_redes.json</code></a>): the regional centre that the origin municipality belongs to in the REGIC hierarchy. That is ${geo.metrics.places} places, ${c.nf(geo.accounting.pairs)} pairs and ${cats.length} networks. The figures use <code>k = 1</code>, the frame on the state outline and <code>max_categories: 12</code>, so that no network goes to “other”. The routed volume of each category, in person-equivalents, as the legend counts it (each pair once):`,
+    `Los datos de esta página son la red de influencia de las ciudades de Pernambuco (REGIC 2018, IBGE), la misma de la <a href="gallery.html#regic-redes">galería</a>, con una categoría por vínculo (<a href="../data/regic_pe_redes.json"><code>regic_pe_redes.json</code></a>): el centro regional al que pertenece el municipio de origen en la jerarquía de la REGIC. Son ${geo.metrics.places} lugares, ${c.nf(geo.accounting.pairs)} pares y ${cats.length} redes. Las figuras usan <code>k = 1</code>, el encuadre en el contorno del estado y <code>max_categories: 12</code>, para que ninguna red vaya a «otros». El volumen enrutado de cada categoría, en personas equivalentes, tal como lo cuenta la leyenda (cada par una vez):`,
+    `Les données de cette page sont le réseau d’influence des villes du Pernambouc (REGIC 2018, IBGE), le même que dans la <a href="gallery.html#regic-redes">galerie</a>, avec une catégorie par lien (<a href="../data/regic_pe_redes.json"><code>regic_pe_redes.json</code></a>) : le centre régional auquel la commune d’origine appartient dans la hiérarchie de la REGIC. Cela fait ${geo.metrics.places} lieux, ${c.nf(geo.accounting.pairs)} paires et ${cats.length} réseaux. Les figures utilisent <code>k = 1</code>, le cadrage sur le contour de l’État et <code>max_categories: 12</code>, pour qu’aucun réseau ne passe dans « autres ». Le volume acheminé de chaque catégorie, en équivalents-personnes, tel que la légende le compte (chaque paire une fois) :`,
   )}</p>
 <div class="table"><table>
 <thead><tr><th scope="col"><code>legend.categories[].id</code></th><th scope="col" class="n">total</th><th scope="col" class="n">${t("parcela", "share", "fracción", "part")}</th></tr></thead>
 <tbody>${catRows}</tbody></table></div>
 <p class="small">${t(
-    "“a pé” só aparece em viagens dentro do próprio lugar (fluxo interno, o anel em volta do símbolo): não tem volume encaminhado e por isso não ganha linha nem entrada na legenda da figura.",
-    "“a pé” (on foot) only appears in trips inside a place (internal flow, the ring around the symbol): it has no routed volume, so it gets no line and no entry in the figure's legend.",
-    "«a pé» (a pie) solo aparece en viajes dentro del propio lugar (flujo interno, el anillo alrededor del símbolo): no tiene volumen enrutado, así que no recibe línea ni entrada en la leyenda de la figura.",
-    "« a pé » (à pied) n’apparaît que dans des déplacements à l’intérieur d’un même lieu (flux interne, l’anneau autour du symbole) : il n’a pas de volume acheminé, donc ni ligne ni entrée dans la légende de la figure.",
+    "“Centros de outros estados” junta as ligações de municípios cujo centro regional fica fora de Pernambuco. As cores das figuras são as da galeria (<code>line_colours</code>, uma por rede); a seção 7 mostra a paleta padrão.",
+    "“Centros de outros estados” (centres in other states) gathers the links of municipalities whose regional centre lies outside Pernambuco. The colours of the figures are the gallery's (<code>line_colours</code>, one per network); section 7 shows the default palette.",
+    "«Centros de outros estados» (centros de otros estados) reúne los vínculos de municipios cuyo centro regional queda fuera de Pernambuco. Los colores de las figuras son los de la galería (<code>line_colours</code>, uno por red); la sección 7 muestra la paleta predeterminada.",
+    "« Centros de outros estados » (centres d’autres États) regroupe les liens des communes dont le centre régional se trouve hors du Pernambouc. Les couleurs des figures sont celles de la galerie (<code>line_colours</code>, une par réseau) ; la section 7 montre la palette par défaut.",
   )}</p>
 </div>
 ${grid(c, [
@@ -240,10 +247,10 @@ ${grid(c, [
     "L’acheminement est le même que d’habitude : chaque paire suit le plus court chemin du squelette. La différence est que la charge de chaque tronçon est aussi conservée par catégorie. Chaque tronçon du <code>FlowSpec</code> reçoit <code>lines</code> : une entrée par catégorie qui l’emprunte, avec la charge dans chaque sens. Les charges des lignes d’un tronçon totalisent exactement les <code>flow_ab</code> et <code>flow_ba</code> du tronçon.",
   )}</p>
 <p>${t(
-    `O trecho mais carregado entre os que têm mais linhas nesta cidade, ${c.esc(seg.a)} – ${c.esc(seg.b)}:`,
-    `The most loaded of the segments with the most lines in this city, ${c.esc(seg.a)} – ${c.esc(seg.b)}:`,
-    `El más cargado de los tramos con más líneas en esta ciudad, ${c.esc(seg.a)} – ${c.esc(seg.b)}:`,
-    `Le plus chargé des tronçons qui ont le plus de lignes dans cette ville, ${c.esc(seg.a)} – ${c.esc(seg.b)} :`,
+    `O trecho mais carregado entre os que têm mais linhas nesta rede, ${c.esc(seg.a)} – ${c.esc(seg.b)}:`,
+    `The most loaded of the segments with the most lines in this network, ${c.esc(seg.a)} – ${c.esc(seg.b)}:`,
+    `El más cargado de los tramos con más líneas en esta red, ${c.esc(seg.a)} – ${c.esc(seg.b)}:`,
+    `Le plus chargé des tronçons qui ont le plus de lignes dans ce réseau, ${c.esc(seg.a)} – ${c.esc(seg.b)} :`,
   )}</p>
 <figure>${segmentDiagram(t, seg)}<figcaption>${t(
     "A ordem de <code>lines</code> é <b>da esquerda para a direita de quem vai de <code>a</code> para <code>b</code></b> (coordenadas com y para cima). Num trecho desenhado de oeste para leste, a primeira linha é a de cima.",
@@ -296,18 +303,18 @@ ${c.code(segJson)}
     "La condition de périphérie : une ligne qui va quitter le faisceau d’un côté doit arriver de ce côté. Il existe aussi des croisements forcés, entre cordes de quatre tronçons différents, qu’aucun ordre n’évite.",
   )}</figcaption></figure>
 <p>${t(
-    `O algoritmo parte de duas ordens iniciais (uma trivial e uma por travessia das cadeias de trechos, das mais carregadas às menos), melhora cada uma por descida em blocos (a melhor ordem de um trecho, com todo o resto fixo, é resolvida exatamente) e por trocas de duas linhas ao longo de um feixe inteiro, e fica com a de menos cruzamentos. Nos testes, em instâncias minúsculas aleatórias, chega ao ótimo em 99% dos casos. Nesta cidade: <b>${c.nf(geo.metrics.line_crossings)} cruzamentos</b> com ${geo.lines} linhas em ${geo.metrics.segments} trechos; o esquemático mantém a ordem cíclica em volta de cada nó, então tem os mesmos ${c.nf(esq.metrics.line_crossings)}.`,
-    `The algorithm starts from two orders (a trivial one and a traversal of the chains of segments, from the most to the least loaded), improves each one by block descent (the best order of one segment, with everything else fixed, is solved exactly) and by swapping two lines along a whole bundle, and keeps the one with fewer crossings. In the tests, on tiny random instances, it reaches the optimum in 99% of the cases. In this city: <b>${c.nf(geo.metrics.line_crossings)} crossings</b> with ${geo.lines} lines on ${geo.metrics.segments} segments; the schematic layout keeps the cyclic order around every node, so it has the same ${c.nf(esq.metrics.line_crossings)}.`,
-    `El algoritmo parte de dos órdenes iniciales (uno trivial y otro por recorrido de las cadenas de tramos, de las más cargadas a las menos), mejora cada uno por descenso por bloques (el mejor orden de un tramo, con todo lo demás fijo, se resuelve de forma exacta) y por intercambios de dos líneas a lo largo de todo un haz, y se queda con el de menos cruces. En las pruebas, con instancias minúsculas aleatorias, alcanza el óptimo en el 99% de los casos. En esta ciudad: <b>${c.nf(geo.metrics.line_crossings)} cruces</b> con ${geo.lines} líneas en ${geo.metrics.segments} tramos; el esquemático mantiene el orden cíclico alrededor de cada nodo, así que tiene los mismos ${c.nf(esq.metrics.line_crossings)}.`,
-    `L’algorithme part de deux ordres initiaux (un ordre trivial et un parcours des chaînes de tronçons, des plus chargées aux moins chargées), améliore chacun par descente par blocs (le meilleur ordre d’un tronçon, tout le reste étant fixé, est résolu exactement) et par échanges de deux lignes le long d’un faisceau entier, puis garde celui qui a le moins de croisements. Dans les tests, sur de minuscules instances aléatoires, il atteint l’optimum dans 99% des cas. Dans cette ville : <b>${c.nf(geo.metrics.line_crossings)} croisements</b> avec ${geo.lines} lignes sur ${geo.metrics.segments} tronçons ; le schématique conserve l’ordre cyclique autour de chaque nœud, il en a donc les mêmes ${c.nf(esq.metrics.line_crossings)}.`,
+    `O algoritmo parte de duas ordens iniciais (uma trivial e uma por travessia das cadeias de trechos, das mais carregadas às menos), melhora cada uma por descida em blocos (a melhor ordem de um trecho, com todo o resto fixo, é resolvida exatamente) e por trocas de duas linhas ao longo de um feixe inteiro, e fica com a de menos cruzamentos. Nos testes, em instâncias minúsculas aleatórias, chega ao ótimo em 99% dos casos. Nesta rede: <b>${c.nf(geo.metrics.line_crossings)} cruzamentos</b> com ${geo.lines} linhas em ${geo.metrics.segments} trechos; o desenho de posições fixas da seção 5 herda a mesma ordem e aqui tem os mesmos ${c.nf(esq.metrics.line_crossings)}.`,
+    `The algorithm starts from two orders (a trivial one and a traversal of the chains of segments, from the most to the least loaded), improves each one by block descent (the best order of one segment, with everything else fixed, is solved exactly) and by swapping two lines along a whole bundle, and keeps the one with fewer crossings. In the tests, on tiny random instances, it reaches the optimum in 99% of the cases. In this network: <b>${c.nf(geo.metrics.line_crossings)} crossings</b> with ${geo.lines} lines on ${geo.metrics.segments} segments; the pinned drawing of section 5 inherits the same order and here has the same ${c.nf(esq.metrics.line_crossings)}.`,
+    `El algoritmo parte de dos órdenes iniciales (uno trivial y otro por recorrido de las cadenas de tramos, de las más cargadas a las menos), mejora cada uno por descenso por bloques (el mejor orden de un tramo, con todo lo demás fijo, se resuelve de forma exacta) y por intercambios de dos líneas a lo largo de todo un haz, y se queda con el de menos cruces. En las pruebas, con instancias minúsculas aleatorias, alcanza el óptimo en el 99% de los casos. En esta red: <b>${c.nf(geo.metrics.line_crossings)} cruces</b> con ${geo.lines} líneas en ${geo.metrics.segments} tramos; el dibujo de posiciones fijas de la sección 5 hereda el mismo orden y aquí tiene los mismos ${c.nf(esq.metrics.line_crossings)}.`,
+    `L’algorithme part de deux ordres initiaux (un ordre trivial et un parcours des chaînes de tronçons, des plus chargées aux moins chargées), améliore chacun par descente par blocs (le meilleur ordre d’un tronçon, tout le reste étant fixé, est résolu exactement) et par échanges de deux lignes le long d’un faisceau entier, puis garde celui qui a le moins de croisements. Dans les tests, sur de minuscules instances aléatoires, il atteint l’optimum dans 99% des cas. Dans ce réseau : <b>${c.nf(geo.metrics.line_crossings)} croisements</b> avec ${geo.lines} lignes sur ${geo.metrics.segments} tronçons ; le dessin à positions fixes de la section 5 hérite du même ordre et en a ici les mêmes ${c.nf(esq.metrics.line_crossings)}.`,
   )}</p>
 
 <h2 id="connectors">4. ${t("Conectores nos nós", "Connectors at the nodes", "Conectores en los nodos", "Connecteurs aux nœuds")}</h2>
 <p>${t(
-    "Para a linha parecer contínua, cada faixa que continua é recuada antes do nó, para além do feixe mais largo ali, e um conector a liga à mesma categoria no trecho seguinte. O conector fica sobre um contorno da cor do papel, de modo que uma linha que cruza outra num nó aparece cortada com limpeza, e passa por baixo do símbolo do lugar. Uma linha que termina num nó vai até a borda do símbolo.",
-    "For a line to look continuous, every lane that continues is trimmed back before the node, past the widest bundle there, and a connector joins it to the same category on the next segment. The connector lies on a casing of paper colour, so that a line crossing another at a node shows a clean cut, and it runs under the place symbol. A line that ends at a node runs up to the edge of the symbol.",
-    "Para que la línea parezca continua, cada carril que continúa se recorta antes del nodo, más allá del haz más ancho que llega allí, y un conector lo une a la misma categoría en el tramo siguiente. El conector va sobre un contorno del color del papel, de modo que una línea que cruza otra en un nodo aparece cortada con limpieza, y pasa por debajo del símbolo del lugar. Una línea que termina en un nodo llega hasta el borde del símbolo.",
-    "Pour qu’une ligne paraisse continue, chaque voie qui continue est raccourcie avant le nœud, au-delà du faisceau le plus large qui y arrive, et un connecteur la relie à la même catégorie sur le tronçon suivant. Le connecteur repose sur un liseré couleur papier, de sorte qu’une ligne qui en croise une autre à un nœud apparaît nettement coupée, et il passe sous le symbole du lieu. Une ligne qui s’arrête à un nœud va jusqu’au bord du symbole.",
+    "Para a linha parecer contínua, cada faixa que continua é recuada antes do nó, para além do feixe mais largo ali, e um conector a liga à mesma categoria no trecho seguinte. O conector fica sobre um contorno da cor do papel, de modo que uma linha que cruza outra num nó aparece cortada com limpeza, e passa por baixo do símbolo do lugar. Uma linha que termina num lugar converge numa curva até o centro do símbolo. Uma linha que para num lugar e também segue ganha ali um ramo até o centro quando o que para é ao menos 5% do seu volume no trecho; é um ramo só por linha e lugar, o do trecho em que ela mais para (no empate, o trecho de menor índice).",
+    "For a line to look continuous, every lane that continues is trimmed back before the node, past the widest bundle there, and a connector joins it to the same category on the next segment. The connector lies on a casing of paper colour, so that a line crossing another at a node shows a clean cut, and it runs under the place symbol. A line that ends at a place converges in a curve to the centre of the symbol. A line that stops at a place and also goes on gets a branch into the centre there when what stops is at least 5% of its volume on the segment; there is one branch per line and place, from the segment where it stops the most (on a tie, the segment with the lowest index).",
+    "Para que la línea parezca continua, cada carril que continúa se recorta antes del nodo, más allá del haz más ancho que llega allí, y un conector lo une a la misma categoría en el tramo siguiente. El conector va sobre un contorno del color del papel, de modo que una línea que cruza otra en un nodo aparece cortada con limpieza, y pasa por debajo del símbolo del lugar. Una línea que termina en un lugar converge en una curva hasta el centro del símbolo. Una línea que se detiene en un lugar y también sigue recibe allí un ramal hasta el centro cuando lo que se detiene es al menos el 5% de su volumen en el tramo; hay un solo ramal por línea y lugar, el del tramo en que más se detiene (en caso de empate, el tramo de menor índice).",
+    "Pour qu’une ligne paraisse continue, chaque voie qui continue est raccourcie avant le nœud, au-delà du faisceau le plus large qui y arrive, et un connecteur la relie à la même catégorie sur le tronçon suivant. Le connecteur repose sur un liseré couleur papier, de sorte qu’une ligne qui en croise une autre à un nœud apparaît nettement coupée, et il passe sous le symbole du lieu. Une ligne qui se termine en un lieu converge en courbe jusqu’au centre du symbole. Une ligne qui s’arrête en un lieu et continue aussi y reçoit une branche jusqu’au centre lorsque ce qui s’arrête fait au moins 5 % de son volume sur le tronçon ; il y a une seule branche par ligne et par lieu, celle du tronçon où elle s’arrête le plus (en cas d’égalité, le tronçon d’indice le plus petit).",
   )}</p>
 <figure>${connectorDiagram(t)}<figcaption>${t(
     "Com <code>corners: \"mitre\"</code> o conector é o canto em que as duas faixas se encontram; nos demais, uma curva tangente às duas.",
@@ -316,25 +323,25 @@ ${c.code(segJson)}
     "Avec <code>corners: \"mitre\"</code>, le connecteur est l’angle où les deux voies se rejoignent ; sinon, une courbe tangente aux deux.",
   )}</figcaption></figure>
 </div>
-${grid(c, [
-    ["l-esq", { title: t("Redondo (padrão)", "Round (default)", "Redondo (predeterminado)", "Arrondi (par défaut)"), numbers: false }],
-    ["l-mitre", { title: t("Esquadria", "Mitre", "Inglete", "Onglet"), numbers: false }],
-    ["l-smooth", { title: t("Suave, raio 16", "Smooth, radius 16", "Suave, radio 16", "Adouci, rayon 16"), numbers: false }],
-  ])}
+<div class="prose">
+<p class="small">${t(
+    "Os cantos (<code>corners</code>) valem também para as linhas; as figuras de <a href=\"styles.html#corners\">Estilos</a> mostram cada um.",
+    "The corners (<code>corners</code>) apply to the lines too; the figures of <a href=\"styles.html#corners\">Styles</a> show each one.",
+    "Las esquinas (<code>corners</code>) valen también para las líneas; las figuras de <a href=\"styles.html#corners\">Estilos</a> muestran cada una.",
+    "Les angles (<code>corners</code>) valent aussi pour les lignes ; les figures de <a href=\"styles.html#corners\">Styles</a> les montrent un par un.",
+  )}</p>
+</div>
 
 <div class="prose">
 <h2 id="maps">5. ${t("Geográfico e esquemático", "Geographic and schematic", "Geográfico y esquemático", "Géographique et schématique")}</h2>
 <p>${t(
-    "As mesmas linhas no traçado geográfico e no esquemático. O esquemático é uma cópia do spec geográfico com outras posições: herda as linhas na mesma ordem, que continua certa porque o traçado preserva a ordem dos trechos em volta de cada nó.",
-    "The same lines on the geographic and on the schematic layout. The schematic spec is a copy of the geographic one with other positions: it inherits the lines in the same order, which stays right because the layout keeps the order of the segments around every node.",
-    "Las mismas líneas en el trazado geográfico y en el esquemático. El esquemático es una copia del spec geográfico con otras posiciones: hereda las líneas en el mismo orden, que sigue siendo correcto porque el trazado conserva el orden de los tramos alrededor de cada nodo.",
-    "Les mêmes lignes sur le tracé géographique et sur le tracé schématique. Le spec schématique est une copie du spec géographique avec d’autres positions : il hérite des lignes dans le même ordre, qui reste juste parce que le tracé conserve l’ordre des tronçons autour de chaque nœud.",
+    "As mesmas linhas da seção 1, agora com posições fixas (<code>schematic_options: {pin: true}</code>, <code>--pin</code>): cada município fica no seu ponto do mapa e os trechos dobram em 0°, 45° e 90°, com cantos suaves. O desenho esquemático é uma cópia do spec geográfico com outras posições: herda as linhas na mesma ordem, que continua certa porque o traçado preserva a ordem dos trechos em volta de cada nó. É a figura da <a href=\"gallery.html#regic-redes\">galeria</a>.",
+    "The same lines as in section 1, now pinned (<code>schematic_options: {pin: true}</code>, <code>--pin</code>): every municipality stays at its point of the map and the segments bend at 0°, 45° and 90°, with smooth corners. The schematic spec is a copy of the geographic one with other positions: it inherits the lines in the same order, which stays right because the layout keeps the order of the segments around every node. It is the figure of the <a href=\"gallery.html#regic-redes\">gallery</a>.",
+    "Las mismas líneas de la sección 1, ahora con posiciones fijas (<code>schematic_options: {pin: true}</code>, <code>--pin</code>): cada municipio queda en su punto del mapa y los tramos se quiebran a 0°, 45° y 90°, con esquinas suaves. El esquemático es una copia del spec geográfico con otras posiciones: hereda las líneas en el mismo orden, que sigue siendo correcto porque el trazado conserva el orden de los tramos alrededor de cada nodo. Es la figura de la <a href=\"gallery.html#regic-redes\">galería</a>.",
+    "Les mêmes lignes qu’à la section 1, cette fois à positions fixes (<code>schematic_options: {pin: true}</code>, <code>--pin</code>) : chaque commune reste à son point de la carte et les tronçons coudent à 0°, 45° et 90°, avec des angles adoucis. Le spec schématique est une copie du spec géographique avec d’autres positions : il hérite des lignes dans le même ordre, qui reste juste parce que le tracé conserve l’ordre des tronçons autour de chaque nœud. C’est la figure de la <a href=\"gallery.html#regic-redes\">galerie</a>.",
   )}</p>
 </div>
-${grid(c, [
-    ["l-geo", { title: t("Geográfico", "Geographic", "Geográfico", "Géographique"), lines: true }],
-    ["l-esq", { title: t("Esquemático", "Schematic", "Esquemático", "Schématique"), lines: true }],
-  ], 2)}
+${card(c, "l-esq", { title: t("Posições fixas, cantos suaves", "Pinned, smooth corners", "Posiciones fijas, esquinas suaves", "Positions fixes, angles adoucis"), lines: true })}
 
 <div class="prose">
 <h2 id="width">6. ${t("Largura: fixa ou pelo volume", "Width: fixed or by volume", "Ancho: fijo o según el volumen", "Largeur : fixe ou selon le volume")}</h2>
@@ -345,10 +352,7 @@ ${grid(c, [
     "<code>line_width: \"fixed\"</code> (par défaut) : chaque ligne a la largeur de la classe 1, comme sur un plan de métro ; le faisceau s’élargit avec le nombre de lignes, et le volume se lit dans les infobulles de la page interactive, pas dans la largeur. <code>line_width: \"flow\"</code> : la largeur de classe du tronçon est répartie entre ses lignes selon leur volume, aucune sous 0,8 px, et la légende garde les classes. La valeur par défaut est <code>fixed</code> car, avec <code>flow</code>, trois ou quatre lignes dans une classe fine deviennent des filets dont on ne distingue plus la couleur.",
   )}</p>
 </div>
-${grid(c, [
-    ["l-flow-geo", { title: t("<code>flow</code>, geográfico", "<code>flow</code>, geographic", "<code>flow</code>, geográfico", "<code>flow</code>, géographique"), numbers: false }],
-    ["l-flow-esq", { title: t("<code>flow</code>, esquemático", "<code>flow</code>, schematic", "<code>flow</code>, esquemático", "<code>flow</code>, schématique"), numbers: false }],
-  ], 2)}
+${card(c, "l-flow-esq", { title: t("<code>line_width: \"flow\"</code>, posições fixas", "<code>line_width: \"flow\"</code>, pinned", "<code>line_width: \"flow\"</code>, posiciones fijas", "<code>line_width: \"flow\"</code>, positions fixes"), numbers: false })}
 
 <div class="prose">
 <h2 id="categories">7. ${t("Quantas categorias, e as cores", "How many categories, and the colours", "Cuántas categorías, y los colores", "Combien de catégories, et les couleurs")}</h2>
@@ -366,11 +370,16 @@ ${grid(c, [
 <tr><td>${t("claro", "light", "claro", "clair")}</td>${["#0072B2", "#D55E00", "#009E73", "#882255", "#332288", "#AA4499", "#7A5500", "#1D1E20", "#80868D"].map((h) => `<td><span class="swatch" style="--c:${h}" aria-hidden="true"></span><code>${h}</code></td>`).join("")}</tr>
 <tr><td>${t("escuro", "dark", "oscuro", "sombre")}</td>${["#56B4E9", "#E69F00", "#00B486", "#E08AC0", "#F0E442", "#F26B1D", "#7C83F0", "#F4F1EA", "#6B737B"].map((h) => `<td><span class="swatch on-dark" style="--c:${h}" aria-hidden="true"></span><code>${h}</code></td>`).join("")}</tr>
 </tbody></table></div>
-${grid(c, [
-    ["l-max3", { title: "max_categories = 3", note: t("carro, ônibus e “other” (metrô).", "car, bus and “other” (metro).", "carro (coche), ônibus (autobús) y «otros» (metrô, el metro).", "carro (voiture), ônibus (bus) et « autres » (metrô, le métro)."), lines: true }],
-    ["l-colours", { title: t("Cores escolhidas", "Chosen colours", "Colores elegidos", "Couleurs choisies"), note: t("Na ordem da legenda: a pé, carro, metrô, ônibus.", "In the order of the legend: on foot, car, metro, bus.", "En el orden de la leyenda: a pie, coche, metro, autobús.", "Dans l’ordre de la légende : à pied, voiture, métro, bus."), numbers: false }],
-    ["l-dark", { title: t("Tema escuro", "Dark theme", "Tema oscuro", "Thème sombre"), numbers: false }],
-  ])}
+${card(c, "l-max4", {
+    title: t("<code>max_categories: 4</code>, paleta padrão", "<code>max_categories: 4</code>, the default palette", "<code>max_categories: 4</code>, paleta predeterminada", "<code>max_categories: 4</code>, palette par défaut"),
+    note: t(
+      "Recife, Caruaru, Petrolina e “other”: as outras oito redes, em cinza.",
+      "Recife, Caruaru, Petrolina and “other”: the other eight networks, in grey.",
+      "Recife, Caruaru, Petrolina y «otros»: las otras ocho redes, en gris.",
+      "Recife, Caruaru, Petrolina et « autres » : les huit autres réseaux, en gris.",
+    ),
+    lines: true,
+  })}
 
 <div class="prose">
 <h2 id="limits">8. ${t("O que as linhas não dizem", "What the lines do not say", "Lo que las líneas no dicen", "Ce que les lignes ne disent pas")}</h2>

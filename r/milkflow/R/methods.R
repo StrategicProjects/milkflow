@@ -5,7 +5,7 @@
 #' out by the filter and without a path; the number of places and segments
 #' (and of junctions, when there are any);
 #' in the lines mode, the categories with their share of the volume drawn;
-#' the outputs asked for (TikZ, interactive page), the warnings of the core
+#' the outputs asked for (TikZ, GeoJSON, interactive page), the warnings of the core
 #' and the state of the schematic layout.
 #'
 #' `plot()` shows the SVG in the RStudio Viewer or in the web browser. It uses
@@ -73,6 +73,7 @@ format.milkflow <- function(x, ...) {
     out <- c(out, sprintf("Detour: mean %.2f, max %.2f", m$stretch_mean, m$stretch_max))
   }
   if (!is.null(x$tikz)) out <- c(out, "TikZ: yes")
+  if (!is.null(x$geojson)) out <- c(out, "GeoJSON: yes")
   if (!is.null(x$html)) out <- c(out, "Interactive page: yes")
   if (!is.null(x$schematic_svg)) {
     out <- c(out, "Schematic layout: yes")
@@ -133,7 +134,7 @@ write_svg <- function(x, file, schematic = FALSE) {
 #' document that loads `tikz` (`\usepackage{tikz}`; no other package or TikZ
 #' library). The picture is drawn from the same scene as the SVG figure:
 #' the same corridors (solid bands, split lanes, rails), the lines of the
-#' categories and their connectors, junctions, places, the arrows at the
+#' categories and their connectors, junctions, places, the ends at the
 #' edge of a map framed on the boundary, the labels in the same positions,
 #' the legend and the honesty line in the language of the style, with the
 #' same theme, palette, opacities and corners. The text (labels, title,
@@ -162,6 +163,43 @@ write_tikz <- function(x, file, schematic = FALSE) {
   if (!inherits(x, "milkflow")) abort("`x` must be a milkflow object (see `flowmap()`).")
   scalar_chr(file, "file")
   write_utf8(pick_tikz(x, schematic), file)
+  invisible(file)
+}
+
+#' Write the GeoJSON of a flow map to a file
+#'
+#' Writes the figure as one GeoJSON `FeatureCollection`, for a web map
+#' (MapLibre, Leaflet, OpenLayers) or a GIS: each paint operation of the
+#' figure (bands of the corridors, lines of the categories and their
+#' connectors, junctions, places, the ends at the edge of a framed map) is
+#' a feature, in paint order (`properties.order`), with its colour, width
+#' and what it carries (segment, flows, category, place). Labels, the title
+#' and the legend are not written; what a legend needs is in the members of
+#' the collection (`categories`, `width_classes`, `honesty`), and
+#' `places[].uses` tells which segments and categories the flows of each
+#' place use. The coordinates and lengths are in the input's coordinates
+#' (`crs_name`), not longitude and latitude unless the input is: reproject
+#' before using it as RFC 7946 GeoJSON. Needs `flowmap(..., geojson =
+#' TRUE)`.
+#'
+#' @inheritParams write_svg
+#' @param schematic Write the schematic layout instead of the geographic
+#'   one; an error when there is none.
+#' @return `file`, invisibly.
+#' @seealso [write_svg()], [write_tikz()], [write_html()].
+#' @export
+#' @examples
+#' m <- flowmap(demo_nodes, demo_flows, geojson = TRUE)
+#' f <- tempfile(fileext = ".geojson")
+#' write_geojson(m, f)
+#' g <- jsonlite::fromJSON(f, simplifyVector = FALSE)
+#' g$type
+#' length(g$features)
+#' unlink(f)
+write_geojson <- function(x, file, schematic = FALSE) {
+  if (!inherits(x, "milkflow")) abort("`x` must be a milkflow object (see `flowmap()`).")
+  scalar_chr(file, "file")
+  write_utf8(pick_geojson(x, schematic), file)
   invisible(file)
 }
 
@@ -206,6 +244,22 @@ pick_tikz <- function(x, schematic) {
     })
   }
   x$schematic_tikz
+}
+
+pick_geojson <- function(x, schematic) {
+  check_flag(schematic, "schematic")
+  if (is.null(x$geojson)) abort("There is no GeoJSON: call `flowmap(..., geojson = TRUE)`.")
+  if (!schematic) {
+    return(x$geojson)
+  }
+  if (is.null(x$schematic_geojson)) {
+    abort(if (!is.null(x$schematic_error)) {
+      paste("There is no schematic layout:", x$schematic_error)
+    } else {
+      "There is no schematic layout: call `flowmap(..., schematic = TRUE, geojson = TRUE)`."
+    })
+  }
+  x$schematic_geojson
 }
 
 pick_svg <- function(x, schematic) {

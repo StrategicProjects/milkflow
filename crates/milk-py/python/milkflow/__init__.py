@@ -38,8 +38,9 @@ def flowmap_json(input_json: str, options_json: str = "") -> str:
     Returns the outputs as JSON text, ``{"spec", "svg", "schematic_spec",
     "schematic_svg", "schematic_error"}``, plus ``"tikz"`` and
     ``"schematic_tikz"`` (LaTeX ``tikzpicture`` source) only when the
-    options ask for ``"tikz": true``, and ``"html"`` (the interactive
-    page) only with ``"html": true``: byte for byte what the native
+    options ask for ``"tikz": true``, ``"geojson"`` and
+    ``"schematic_geojson"`` (GeoJSON text) only with ``"geojson": true``,
+    and ``"html"`` (the interactive page) only with ``"html": true``: byte for byte what the native
     library returns. ``options_json`` may be empty. Raises ``ValueError``
     with the library's message when the input or the options are refused.
     The GIL is released while the computation runs.
@@ -68,13 +69,21 @@ class Result:
         The figures as LaTeX ``tikzpicture`` source, when asked for
         (``tikz=True``); ``None`` otherwise. The same figures as the SVG;
         what could not be drawn as asked is a ``% Note:`` line.
+    geojson, schematic_geojson : str or None
+        The figures as GeoJSON text (a ``FeatureCollection``), when asked
+        for (``geojson=True``); ``None`` otherwise. Each paint operation of
+        the figure in paint order (``properties.order``), in the input's
+        coordinates (not longitude and latitude unless the input is:
+        reproject before using it as RFC 7946); ``places[].uses`` tells which
+        segments and categories the flows of each place use.
+        ``schematic_geojson`` only with a schematic layout.
     html : str or None
         The self-contained interactive page (tooltips, focus on a place,
         zoom, geographic/schematic switch), when asked for (``html=True``);
         ``None`` otherwise. ``_repr_html_`` does not use it.
     """
 
-    __slots__ = ("spec", "svg", "schematic_spec", "schematic_svg", "schematic_error", "tikz", "schematic_tikz", "html")
+    __slots__ = ("spec", "svg", "schematic_spec", "schematic_svg", "schematic_error", "tikz", "schematic_tikz", "html", "geojson", "schematic_geojson")
 
     def __init__(
         self,
@@ -86,6 +95,8 @@ class Result:
         tikz: Optional[str] = None,
         schematic_tikz: Optional[str] = None,
         html: Optional[str] = None,
+        geojson: Optional[str] = None,
+        schematic_geojson: Optional[str] = None,
     ) -> None:
         self.spec = spec
         self.svg = svg
@@ -95,6 +106,8 @@ class Result:
         self.tikz = tikz
         self.schematic_tikz = schematic_tikz
         self.html = html
+        self.geojson = geojson
+        self.schematic_geojson = schematic_geojson
 
     @classmethod
     def _from_json(cls, text: str) -> "Result":
@@ -108,6 +121,8 @@ class Result:
             out.get("tikz"),
             out.get("schematic_tikz"),
             out.get("html"),
+            out.get("geojson"),
+            out.get("schematic_geojson"),
         )
 
     def save(self, path: PathLike, *, schematic: bool = False) -> None:
@@ -331,6 +346,7 @@ def flowmap(
     units: Optional[str] = None,
     additive: bool = True,
     group: Union[bool, str] = False,
+    aggregate: Optional[Union[int, Mapping[str, Any]]] = None,
     k: int = 3,
     filter: Optional[Union[str, Mapping[str, Any]]] = None,
     mu: float = 4.0,
@@ -355,6 +371,7 @@ def flowmap(
     destination: str = "destination",
     value: str = "value",
     category: Optional[str] = "category",
+    geojson: bool = False,
 ) -> Result:
     """Simplify and draw a flow map.
 
@@ -383,6 +400,26 @@ def flowmap(
         …}``) or, when it lacks the level, from the column of that name. One
         table of nodes then gives the figure at every level. A level that no
         node has is refused.
+    aggregate : int or dict, optional
+        Automatic spatial aggregation: merge neighbouring places until this
+        many remain (``30``), or ``{"to": 30, "keep": ["id", …], "method":
+        "ward"}`` with the ids of nodes that are never absorbed (they may
+        absorb others, and then represent their group) and the step:
+        ``"ward"`` (the default) merges the neighbouring pair of least
+        ``m_a·m_b/(m_a+m_b)·d²``, ``d`` between the groups' mass-weighted
+        centroids (compact groups of similar weight; Recife and Olinda merge
+        early); ``"gravity"`` sends the lightest group to the neighbour of
+        largest ``mass / distance²`` (heavy neighbours stay apart to the
+        end). The mass is the volume that starts or ends at a place;
+        neighbours are the Gabriel edges of the Delaunay triangulation no
+        longer than 4 times their median (then contracted). A place
+        without one (an island, a far capital) stays alone and does not
+        count in ``to``; ``spec["meta"]["warnings"]`` says so, and says when
+        no merge is left before ``to``. Each group is drawn at, and named
+        after, its heaviest place. Both methods are spatial: they ignore who
+        exchanges flow with whom. With ``to`` at least the number of places nothing
+        changes; otherwise ``spec["meta"]["aggregation"]["members"]`` lists
+        the node ids of each merged place. Not with ``group``.
     k : int
         Pairs per place that design the skeleton (0: all), with the default
         filter (``top_k``). With another filter it must stay 3.
@@ -426,6 +463,9 @@ def flowmap(
     tikz : bool
         Also write the figures as LaTeX ``tikzpicture`` source
         (``Result.tikz``, ``Result.schematic_tikz``).
+    geojson : bool
+        Also write the figures as GeoJSON (``Result.geojson``,
+        ``Result.schematic_geojson``), in the input's coordinates.
     lines : {"auto", "off"}
         ``"auto"``: when the flows have a ``category``, one line per
         category along the corridors (the lines mode: ``segments[].lines``,
@@ -447,7 +487,9 @@ def flowmap(
         ``fade`` (0 to 0.9: the segments fade towards the paper by volume,
         the largest not at all),
         ``corner_radius`` (px, >= 0), ``place_shape`` (``"circle"``,
-        ``"square"``), ``rail_width`` (px, > 0), ``rail_gap`` (px, >= 0),
+        ``"square"``), ``exits`` (``"fade"``, ``"dashed"``, ``"arrow"``:
+        how a segment cut at the edge of a map framed on the boundary
+        ends), ``rail_width`` (px, > 0), ``rail_gap`` (px, >= 0),
         ``max_rails`` (>= 1), ``lines`` (``"auto"``: draw one line per
         category when the flows have one; ``"off"``), ``line_width``
         (``"fixed"``, ``"flow"``), ``line_colours`` (list of ``"#RGB"`` or
@@ -498,8 +540,12 @@ def flowmap(
     }
     if tikz:
         options["tikz"] = True
+    if geojson:
+        options["geojson"] = True
     if html:
         options["html"] = True
+    if aggregate is not None:
+        options["aggregate"] = {"to": aggregate} if isinstance(aggregate, int) else dict(aggregate)
     if filter is not None:
         options["filter"] = {"kind": filter} if isinstance(filter, str) else dict(filter)
     if schematic_options is not None:

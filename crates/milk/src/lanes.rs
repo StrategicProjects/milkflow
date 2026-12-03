@@ -40,6 +40,12 @@
 //!   `c` on `t`. A line that branches (continues from `s` to `t₁` and to
 //!   `t₂`) gives two chords with a common port; a line that ends at `v`
 //!   gives no chord.
+//! - Line `c` **stops** at `v` on `s` for the volume of its pairs that
+//!   start or end at `v` through `s` (chapter 8, [`CategoryEnd`]): [`stops`]
+//!   records it as `ends_a` (or `ends_b`) of the line `c` of `s`. A line
+//!   may both continue and stop at the same node (a hub of its category);
+//!   stopping gives no chord, and the drawing uses it to run the line into
+//!   the place (chapter 7).
 //! - Two chords at `v` **cross** when their four ports are distinct and
 //!   alternate around the circle. The number of crossings of a drawing is
 //!   the number of crossing pairs of chords, summed over the nodes
@@ -165,7 +171,7 @@
 //!
 //! (Cited from memory, not reread: plan, section 12.)
 
-use crate::flowmodel::CategoryTurn;
+use crate::flowmodel::{CategoryEnd, CategoryTurn};
 use crate::model::FlowSpec;
 use std::collections::BTreeMap;
 
@@ -394,6 +400,36 @@ pub fn connect(spec: &mut FlowSpec, turns: &[CategoryTurn]) {
             l.next_a.dedup();
             l.next_b.sort_unstable();
             l.next_b.dedup();
+        }
+    }
+}
+
+/// Write into every line of `spec` the volume it stops at each end
+/// (`ends_a`, `ends_b`), from the category ends of the routing (chapter
+/// 8). Replaces what was there.
+pub fn stops(spec: &mut FlowSpec, ends: &[CategoryEnd]) {
+    let index = segment_index(spec);
+    for s in &mut spec.segments {
+        for l in &mut s.lines {
+            l.ends_a = 0.0;
+            l.ends_b = 0.0;
+        }
+    }
+    for e in ends {
+        if e.flow.is_nan() || e.flow <= 0.0 || e.node == e.other {
+            continue;
+        }
+        let Some(&k) = index.get(&(e.node.min(e.other), e.node.max(e.other))) else {
+            continue;
+        };
+        let seg = &mut spec.segments[k as usize];
+        let at_a = seg.a == e.node;
+        if let Some(l) = seg.lines.iter_mut().find(|l| l.category == e.category) {
+            if at_a {
+                l.ends_a += e.flow;
+            } else {
+                l.ends_b += e.flow;
+            }
         }
     }
 }

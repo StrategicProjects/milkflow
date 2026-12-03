@@ -134,6 +134,8 @@ fn bad_options() {
         ("--corner-radius", "NaN"),
         ("--corner-radius", "x"),
         ("--place-shape", "pill"),
+        ("--exits", "dots"),
+        ("--exits", "Arrow"),
         ("--rail-width", "0"),
         ("--rail-width", "-1"),
         ("--rail-width", "inf"),
@@ -432,6 +434,45 @@ fn style_options() {
     assert!(rails.contains("stroke-width=\"2.50\"") && !rails.contains("stroke-width=\"1.60\""));
 }
 
+/// `--exits`: how a segment cut at the edge of a map framed on the
+/// boundary ends.
+#[test]
+fn exits_option() {
+    let d = scratch("exits");
+    let far = GOOD.replace(
+        r#"{"id": "d", "x": 20, "y": 6, "label": "Delta & <Cia>"}"#,
+        r#"{"id": "d", "x": 90, "y": 60, "label": "Delta & <Cia>"}"#,
+    );
+    assert_ne!(far, GOOD);
+    let p = write(&d, "longe.json", &far);
+    let o = d.join("out");
+    let (p, o) = (p.to_str().unwrap(), o.to_str().unwrap());
+    let svg = |exits: Option<&str>, name: &str| {
+        let mut args = vec![p, "--out", o, "--name", name, "--frame", "boundary"];
+        if let Some(e) = exits {
+            args.extend(["--exits", e]);
+        }
+        let out = milk(&args);
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        std::fs::read_to_string(d.join("out").join(format!("{name}-corredores.svg")))
+            .unwrap()
+            .replace(name, "X")
+    };
+    let arrow = svg(Some("arrow"), "arrow");
+    assert!(arrow.contains("<g class=\"exits\""));
+    let dashed = svg(Some("dashed"), "dashed");
+    assert!(dashed.contains("class=\"exit\"") && dashed.contains("stroke-dasharray"));
+    assert!(!dashed.contains("<g class=\"exits\""));
+    let fade = svg(Some("fade"), "fade");
+    assert!(fade.contains("class=\"exit\"") && !fade.contains("stroke-dasharray"));
+    assert_eq!(svg(None, "default"), fade, "fade is the default");
+    fails_cleanly(&milk(&[p, "--out", o, "--exits", "dots"]), "--exits");
+}
+
 #[test]
 fn html_writes_one_self_contained_page() {
     let d = scratch("html");
@@ -480,6 +521,219 @@ fn html_writes_one_self_contained_page() {
         page,
         std::fs::read_to_string(again.join("pagina.html")).unwrap()
     );
+}
+
+#[test]
+fn aggregate_options() {
+    let d = scratch("aggregate");
+    let p = write(&d, "agregado.json", GOOD);
+    let p = p.to_str().unwrap();
+    let out_dir = d.join("out");
+    let o = out_dir.to_str().unwrap();
+    // a: 19, b: 15, c: 10, d: 10 of volume; to 3 places, d kept.
+    let out = milk(&[
+        p,
+        "--out",
+        o,
+        "--html",
+        "--aggregate",
+        "3",
+        "--aggregate-keep",
+        "d",
+    ]);
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let summary = String::from_utf8_lossy(&out.stdout);
+    assert!(summary.contains("agregação    3 lugares"), "{summary}");
+    let spec: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(out_dir.join("agregado-spec.json")).unwrap())
+            .unwrap();
+    let ids: Vec<&str> = spec["nodes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|n| n["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(ids.len(), 3);
+    assert!(ids.contains(&"d"));
+    assert_eq!(
+        spec["meta"]["params"]["aggregate"],
+        serde_json::json!({"to": 3, "keep": ["d"], "method": "ward"})
+    );
+    // The other method is recorded too.
+    let g = d.join("gravity");
+    assert!(
+        milk(&[
+            p,
+            "--out",
+            g.to_str().unwrap(),
+            "--aggregate",
+            "3",
+            "--aggregate-method",
+            "gravity"
+        ])
+        .status
+        .success()
+    );
+    let spec_g: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(g.join("agregado-spec.json")).unwrap())
+            .unwrap();
+    assert_eq!(spec_g["meta"]["params"]["aggregate"]["method"], "gravity");
+    // The page names the members of the merged place.
+    let page = std::fs::read_to_string(out_dir.join("agregado.html")).unwrap();
+    let members = spec["meta"]["aggregation"]["members"].as_object().unwrap();
+    assert_eq!(members.len(), 1);
+    // Nothing to merge: the same files as without the option.
+    let plain = d.join("plain");
+    let same = d.join("same");
+    assert!(
+        milk(&[p, "--out", plain.to_str().unwrap()])
+            .status
+            .success()
+    );
+    assert!(
+        milk(&[p, "--out", same.to_str().unwrap(), "--aggregate", "4"])
+            .status
+            .success()
+    );
+    for f in ["agregado-spec.json", "agregado-corredores.svg"] {
+        assert_eq!(
+            std::fs::read(plain.join(f)).unwrap(),
+            std::fs::read(same.join(f)).unwrap(),
+            "{f}"
+        );
+    }
+    assert!(page.contains("\"names\":[["));
+    // Refusals.
+    fails_cleanly(&milk(&[p, "--aggregate", "3", "--group"]), "--group");
+    fails_cleanly(&milk(&[p, "--aggregate-keep", "a"]), "needs --aggregate");
+    fails_cleanly(&milk(&[p, "--aggregate", "x"]), "--aggregate");
+    fails_cleanly(
+        &milk(&[p, "--aggregate-method", "ward"]),
+        "needs --aggregate",
+    );
+    fails_cleanly(
+        &milk(&[p, "--aggregate", "3", "--aggregate-method", "nearest"]),
+        "--aggregate-method",
+    );
+    fails_cleanly(&milk(&[p, "--aggregate", "0"]), "at least 1");
+    fails_cleanly(
+        &milk(&[p, "--aggregate", "1", "--aggregate-keep", "a,d"]),
+        "`keep`",
+    );
+    fails_cleanly(
+        &milk(&[p, "--aggregate", "2", "--aggregate-keep", "zz"]),
+        "`zz`",
+    );
+}
+
+/// Without the `pdf` feature, `--pdf` is refused before any work, and the
+/// message says how to build with it.
+#[cfg(not(feature = "pdf"))]
+#[test]
+fn pdf_without_the_feature_says_how_to_build_it() {
+    let d = scratch("pdf-off");
+    let p = write(&d, "entrada.json", GOOD);
+    let o = d.join("out");
+    let out = milk(&[p.to_str().unwrap(), "--out", o.to_str().unwrap(), "--pdf"]);
+    fails_cleanly(&out, "--features pdf");
+    assert!(!o.exists(), "nothing is written");
+}
+
+/// The text between `key` and the next `]`, as numbers (`/MediaBox [...]`).
+#[cfg(feature = "pdf")]
+fn pdf_numbers(pdf: &[u8], key: &str) -> Vec<f64> {
+    let text = String::from_utf8_lossy(pdf);
+    let at = text.find(key).unwrap_or_else(|| panic!("no {key}"));
+    let rest = &text[at + key.len()..];
+    rest[..rest.find(']').unwrap()]
+        .trim_start_matches([' ', '['])
+        .split_whitespace()
+        .map(|v| v.parse().unwrap())
+        .collect()
+}
+
+/// `--pdf` writes one vector page per figure, the size of the SVG drawn
+/// with the Go widths, with its labels as text; the `.svg` files are the
+/// same bytes as without `--pdf`.
+#[cfg(feature = "pdf")]
+#[test]
+fn pdf_writes_one_page_the_size_of_the_figure() {
+    let d = scratch("pdf");
+    let p = write(&d, "entrada.json", GOOD);
+    let o = d.join("out");
+    let plain = d.join("plain");
+    let args = |dir: &Path, pdf: bool| {
+        let mut v = vec![
+            p.to_str().unwrap().to_string(),
+            "--out".into(),
+            dir.to_str().unwrap().to_string(),
+            "--schematic".into(),
+        ];
+        if pdf {
+            v.push("--pdf".into());
+        }
+        v
+    };
+    for (dir, pdf) in [(&o, true), (&plain, false)] {
+        let a = args(dir, pdf);
+        let out = milk(&a.iter().map(String::as_str).collect::<Vec<_>>());
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+    assert!(!plain.join("entrada.pdf").exists());
+    for (stem, figure) in [
+        ("entrada", "entrada-corredores"),
+        ("entrada-esquematico", "entrada-esquematico"),
+    ] {
+        let pdf = std::fs::read(o.join(format!("{stem}.pdf"))).expect("the PDF is written");
+        assert!(pdf.starts_with(b"%PDF-"), "{stem}");
+        let text = String::from_utf8_lossy(&pdf);
+        let pages = text.matches("/Type /Page").count() - text.matches("/Type /Pages").count();
+        assert_eq!(pages, 1, "{stem}: one page");
+        assert!(text.contains("/Count 1"), "{stem}");
+        // The page is the SVG's width and height, 1 px = 1 pt. The PDF's
+        // figure is laid out with the Go widths, so its height may differ
+        // from the Helvetica SVG's by the legend rows; the width is the
+        // canvas the fitting chose, the same for both here.
+        let svg = std::fs::read_to_string(o.join(format!("{figure}.svg"))).unwrap();
+        let vb: Vec<f64> = {
+            let at = svg.find("viewBox=\"").unwrap() + 9;
+            svg[at..at + svg[at..].find('"').unwrap()]
+                .split_whitespace()
+                .map(|v| v.parse().unwrap())
+                .collect()
+        };
+        let mb = pdf_numbers(&pdf, "/MediaBox");
+        assert_eq!(mb.len(), 4, "{stem}: {mb:?}");
+        assert_eq!((mb[0], mb[1]), (0.0, 0.0));
+        assert!((mb[2] - vb[2]).abs() < 0.5, "{stem}: {mb:?} vs {vb:?}");
+        assert!(
+            mb[3] > 0.0 && (mb[3] - vb[3]).abs() <= 60.0,
+            "{stem}: {mb:?} vs {vb:?}"
+        );
+        // The labels are text in the embedded Go font, not outlines.
+        assert!(
+            text.contains("/FontFile2") && text.contains("Go-Regular"),
+            "{stem}"
+        );
+        // The SVG files do not change with --pdf.
+        for f in std::fs::read_dir(&plain).unwrap() {
+            let f = f.unwrap().path();
+            let name = f.file_name().unwrap();
+            assert_eq!(
+                std::fs::read(&f).unwrap(),
+                std::fs::read(o.join(name)).unwrap(),
+                "{name:?}"
+            );
+        }
+    }
 }
 
 #[test]

@@ -291,6 +291,18 @@ pub struct SpecLine {
     pub next_a: Vec<u32>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub next_b: Vec<u32>,
+    /// The volume of this line on this segment (both directions) whose
+    /// pairs start or end at node `a` / at node `b`: the line stops there
+    /// for that much, whether or not it also continues (chapter 11). Zero,
+    /// and then absent from the JSON, where everything goes through.
+    #[serde(skip_serializing_if = "no_volume")]
+    pub ends_a: f64,
+    #[serde(skip_serializing_if = "no_volume")]
+    pub ends_b: f64,
+}
+
+fn no_volume(x: &f64) -> bool {
+    *x == 0.0
 }
 
 /// A category of the legend.
@@ -327,6 +339,20 @@ pub struct Meta {
     pub accounting: Accounting,
     pub metrics: Metrics,
     pub warnings: Vec<String>,
+    /// With the option `aggregate`, when it merged places (chapter 2b):
+    /// the provenance of the places. Absent from the JSON otherwise, so a
+    /// run that merged nothing gives the bytes of a run without the option.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub aggregation: Option<Aggregation>,
+}
+
+/// The provenance of an automatic aggregation (chapter 2b).
+#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+pub struct Aggregation {
+    /// For every place that stands for more than one input node, by place
+    /// id: the ids of those nodes, in increasing byte order. The place id
+    /// is that of its representative, one of them.
+    pub members: std::collections::BTreeMap<String, Vec<String>>,
 }
 
 /// The drawing contract: everything a renderer needs, nothing it must compute.

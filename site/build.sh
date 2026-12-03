@@ -40,7 +40,7 @@ cp "$pkg/wasm/milkflow.js" "$pkg/wasm/milkflow_bg.wasm" "$dist/pkg/wasm/"
 step "figures of 'How it works' (site/tools/figuras) and the synthetic city"
 "$bin/milkflow-site-figuras" "$dist"
 mv "$dist/cidade.json" "$dist/data/cidade.json"
-cp "$here/data/rmr_municipios.json" "$here/data/regic_pe.json" "$here/data/regic_pe_redes.json" "$here/data/cidade_linhas.json" "$dist/data/"
+cp "$here/data/rmr_municipios.json" "$here/data/regic_pe.json" "$here/data/regic_pe_redes.json" "$here/data/rmr_municipios_linhas.json" "$here/data/cidade_linhas.json" "$dist/data/"
 "$bin/examples/etapas" "$dist/data/cidade.json"
 
 step "minimal example: Rust and JavaScript must write the same bytes"
@@ -67,15 +67,21 @@ for lang in pt en es fr; do
   esac
   mkdir -p "$dir" "$tmp/map"
   for name in regic rmr; do
+    # The drawn figure, exported by the core (--geojson), with one line per
+    # category in the colours of the gallery's figures. On the map,
+    # hovering over a place highlights the paths of its own flows.
     case "$name" in
-      regic) data="regic_pe.json"; what="REGIC, Pernambuco" ;;
-      rmr) data="rmr_municipios.json"; what="RMR" ;;
+      regic) data="regic_pe_redes.json"; what="REGIC, Pernambuco"; faint=()
+        draw=(--k 1 --frame boundary --max-categories 12 --line-colours "#1F77B4,#E66100,#7F7F7F,#9C2A6B,#3F2B96,#D45FB3,#8C5A00,#1D1E20,#17A2B8,#C9372C,#2CA02C") ;;
+      # The municipal limits kept faint.
+      rmr) data="rmr_municipios_linhas.json"; what="RMR"; faint=(--faint-boundary)
+        draw=(--line-colours "#1F77B4,#2CA02C,#C9372C,#E66100") ;;
     esac
     if [[ "$lang" == pt ]]; then
-      "$bin/milkflow" "$dist/data/$data" --k 1 --pin --out "$tmp/map" --name "$name" >/dev/null
+      "$bin/milkflow" "$dist/data/$data" --pin --corners smooth --place-shape square --geojson "${draw[@]}" --out "$tmp/map" --name "$name" >/dev/null
     fi
-    python3 "$root/tools/maplibre.py" --lang "$lang" "$dir/mapa-$name.html" "$what $over" \
-      "$geo=$tmp/map/$name-spec.json" "$pin=$tmp/map/$name-esquematico-spec.json"
+    python3 "$root/tools/maplibre.py" --lang "$lang" ${faint[@]+"${faint[@]}"} "$dir/mapa-$name.html" "$what $over" \
+      "$geo=$tmp/map/$name.geojson" "$pin=$tmp/map/$name-esquematico.geojson"
   done
 done
 

@@ -18,7 +18,7 @@ of ids) and \code{boundary} (a list of polylines).}
 
 \item{options}{JSON text with the options (\code{group}, \code{k}, \code{filter}, \code{mu},
 \code{max_stretch}, \code{skeleton}, \code{represent}, \code{schematic},
-\code{schematic_options}, \code{tikz}, \code{html}, \code{lines}, \code{max_categories},
+\code{schematic_options}, \code{tikz}, \code{geojson}, \code{html}, \code{lines}, \code{max_categories},
 \code{style}; see \code{\link[=flowmap]{flowmap()}}); \code{""} or \code{"{}"} for the defaults. \code{filter} is
 an object such as \code{{"kind": "dominant"}}; \code{group} is \code{true}, \code{false} or
 the name of a level of the nodes' \code{groups}.}
@@ -28,7 +28,8 @@ the name of a level of the nodes' \code{groups}.}
 \value{
 One string: a JSON object with \code{spec}, \code{svg}, \code{schematic_spec},
 \code{schematic_svg}, \code{schematic_error}, with \code{"tikz": true} also \code{tikz} and
-\code{schematic_tikz}, and with \code{"html": true} also \code{html}. Errors of the core are signalled as conditions of
+\code{schematic_tikz}, with \code{"geojson": true} also \code{geojson} and
+\code{schematic_geojson}, and with \code{"html": true} also \code{html}. Errors of the core are signalled as conditions of
 class \code{milkflow_error}, with the core's message unchanged (positions
 such as \code{flow #0} count from 0 in the JSON arrays).
 }

@@ -126,3 +126,36 @@ json_filter <- function(filter) {
   # `kind` first, as the core writes it back in `params`.
   json_fields(c(filter["kind"], filter[names(filter) != "kind"]), "filter")
 }
+
+# The automatic aggregation: NULL (none), a number of places, or a list
+# with `to`, `keep` (always sent as an array) and `method` (a string the
+# core checks: "ward" or "gravity").
+json_aggregate <- function(aggregate) {
+  if (is.null(aggregate)) {
+    return(NULL)
+  }
+  if (is.numeric(aggregate) && length(aggregate) == 1L) aggregate <- list(to = aggregate)
+  if (!is_named_list(aggregate) || is.null(aggregate$to) ||
+      !all(names(aggregate) %in% c("to", "keep", "method"))) {
+    abort(paste(
+      "`aggregate` must be a number of places, e.g. `30`, or a list with `to` and",
+      "optionally `keep` and `method`, e.g.",
+      "`list(to = 30, keep = c(\"A\", \"B\"), method = \"gravity\")`."
+    ))
+  }
+  if (!is.null(aggregate$method) &&
+      !(is.character(aggregate$method) && length(aggregate$method) == 1L && !is.na(aggregate$method))) {
+    abort("`aggregate$method` must be \"ward\" or \"gravity\".")
+  }
+  check_count(aggregate$to, "aggregate$to")
+  if (!is.null(aggregate$keep)) {
+    keep <- aggregate$keep
+    if (!(is.character(keep) || is.numeric(keep) || is.factor(keep)) || anyNA(keep)) {
+      abort("`aggregate$keep` must be a vector of node ids without NA.")
+    }
+    aggregate$keep <- as.character(keep)
+    if (!length(keep)) aggregate$keep <- NULL
+  }
+  fields <- c("to", if (!is.null(aggregate$keep)) "keep", if (!is.null(aggregate$method)) "method")
+  json_fields(aggregate[fields], "aggregate", arrays = "keep")
+}

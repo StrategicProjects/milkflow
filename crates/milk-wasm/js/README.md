@@ -58,7 +58,7 @@ first, for example to Web Mercator or to a UTM zone.
 | Function | Returns |
 |---|---|
 | `init(source?)` | `Promise<void>`. Loads the module; needed once in browsers. `source` overrides where the `.wasm` comes from (URL, `Response`, bytes or `WebAssembly.Module`). |
-| `flowmap(input, options?)` | `{ spec, svg, schematicSpec, schematicSvg, schematicError }`. Throws an `Error` with the library's message when the input or the options are refused. |
+| `flowmap(input, options?)` | `{ spec, svg, schematicSpec, schematicSvg, schematicError, tikz, schematicTikz, geojson, schematicGeojson, html }` (the last five `null` unless asked for). Throws an `Error` with the library's message when the input or the options are refused. |
 | `flowmapJson(inputJson, optionsJson?)` | The same as JSON text (`schematic_spec` etc.), byte for byte the native output. |
 | `version()` | The package version. |
 
@@ -82,6 +82,7 @@ Every option is optional; unknown names are an error.
 | `skeleton` | `"delaunay"` | `"input"` uses the corridors given in `input.skeleton`. |
 | `represent` | `"all"` | `"design"` draws only the pairs that designed the corridors. |
 | `schematic` | `false` | Also compute the schematic (octilinear) drawing. |
+| `geojson` | `false` | Also `geojson` and `schematicGeojson` (JSON text): the drawn figure as GeoJSON — each paint operation in paint order, in the input's coordinates (reproject before using it as RFC 7946 lon/lat); `places[].uses` tells which segments/categories each place's flows use. |
 | `style` | see below | How the figures look. |
 
 | `style` field | Default | Meaning |

@@ -67,6 +67,24 @@ jobs:
         with:
           python-version: "3.12"
       - run: cargo check --workspace
+      - name: the pdf feature (rpic-render, svg2pdf)
+        run: cargo check -p milkflow-cli --features pdf
+
+  # The optional `pdf` feature of the command line (`--pdf`, rpic-render):
+  # off by default, so the jobs above do not build it. One platform: the PDF
+  # bytes are not compared, only its structure (crates/milk-cli/tests/cli.rs).
+  pdf:
+    name: command line with --features pdf
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: tests
+        run: cargo test -p milkflow-cli --release --features pdf
+      - name: clippy
+        run: cargo clippy -p milkflow-cli --all-targets --features pdf -- -D warnings
 
   wasm32:
     name: wasm32 (Node)

@@ -14,6 +14,15 @@
 //!   group level (`"group": "municipio"`), on the input of
 //!   `problem::at_level` (chapter 2, "Levels"), and `params.group` records
 //!   the level name instead of `true`.
+//!   With `aggregate` (chapter 2b), R1 is three steps: the problem without
+//!   grouping, Algorithm A on its places, and the problem of the groups
+//!   (`problem::build_gathered` with `Gather::Merge`). When A merges
+//!   nothing (`to` at least the number of places, the isolated ones not
+//!   counted) the run is exactly the run without the option, bytes
+//!   included (with a warning only when `to` was not reached); otherwise `params.aggregate`
+//!   records the option and `meta.aggregation` the members of each place,
+//!   and the warnings say how many places stayed isolated and whether the
+//!   merges stopped above `to`. `aggregate` and `group` together are refused.
 //! - R2. Design pairs: the mask of `filter` (chapter 3); without it, top-`k`
 //!   per place, or all when `k = 0`. Represented pairs: all (default) or the
 //!   design pairs.
@@ -73,17 +82,24 @@
 //! default [`TikzOptions`]. Without it those keys are absent, not `null`.
 //! In the same way `"html": true` adds `html`, the interactive page of
 //! `html::page` (the interactive page) with the default [`PageOptions`] and the
-//! member names of the groups.
+//! member names of the groups. And `"geojson": true` adds `geojson` (and
+//! `schematic_geojson` when there is a layout): the drawn figure as GeoJSON
+//! in the coordinates of the input (chapter 13), with the same fitted
+//! style as the SVG.
 
+use crate::aggregate::{self, Aggregate};
 use crate::filter::Filter;
 use crate::flowmodel::{self, CategoryTurn, Turn};
+use crate::geojson;
 use crate::html::{self, PageOptions};
-use crate::model::{Categories, Error, FlowSpec, Input, Problem, Routing, Skeleton};
+use crate::model::{Aggregation, Categories, Error, FlowSpec, Input, Problem, Routing, Skeleton};
+use crate::problem::Gather;
 use crate::schematize::{self, SchematicOptions};
 use crate::svg::{self, Style};
 use crate::tikz::{self, TikzOptions};
 use crate::{filter, lanes, problem, route, skeleton, spec};
 use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Where the skeleton comes from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize, Serialize)]
@@ -132,6 +148,10 @@ pub struct Options {
     /// (with `group` true). From JSON: a string in `group`.
     #[serde(skip)]
     pub group_level: Option<String>,
+    /// Automatic spatial aggregation to `to` places besides the isolated
+    /// ones (chapter 2b);
+    /// not with `group`.
+    pub aggregate: Option<Aggregate>,
     /// Pairs per place that design the skeleton (0: all), when `filter` is
     /// absent or `top_k` without its own `k`.
     pub k: usize,
@@ -152,6 +172,9 @@ pub struct Options {
     /// Also write the figures as TikZ pictures (chapter 12), in
     /// [`Outputs::tikz`] and [`Outputs::schematic_tikz`].
     pub tikz: bool,
+    /// Also write the figures as GeoJSON (chapter 13), in
+    /// [`Outputs::geojson`] and [`Outputs::schematic_geojson`].
+    pub geojson: bool,
     /// Also write the interactive page, in [`Outputs::html`] (JSON door
     /// only; [`Run`] has everything `html::page` needs).
     pub html: bool,
@@ -187,6 +210,7 @@ impl Default for Options {
         Options {
             group: false,
             group_level: None,
+            aggregate: None,
             k: filter::DEFAULT_K,
             filter: None,
             mu: 4.0,
@@ -196,6 +220,7 @@ impl Default for Options {
             schematic: false,
             schematic_options: None,
             tikz: false,
+            geojson: false,
             html: false,
             lines: Lines::Auto,
             max_categories: problem::MAX_CATEGORIES,
@@ -225,6 +250,14 @@ impl Options {
         self.design_filter()?.validate()?;
         if let Some(s) = &self.schematic_options {
             s.validate()?;
+        }
+        if let Some(a) = &self.aggregate {
+            if self.group {
+                return Err(Error(
+                    "options `aggregate` and `group` cannot be combined: choose the automatic aggregation or the groups of the input".into(),
+                ));
+            }
+            a.validate()?;
         }
         if self.group_level.as_deref() == Some("") {
             return Err(Error(
@@ -299,14 +332,115 @@ pub struct Run {
     pub style: Style,
 }
 
+/// R1: the problem, its categories and, when `aggregate` merged places,
+/// their provenance and the ids of the isolated places (A5).
+#[allow(clippy::type_complexity)]
+fn build_problem(
+    input: &Input,
+    opts: &Options,
+) -> Result<
+    (
+        Problem,
+        Option<Categories>,
+        Option<(Aggregation, Vec<String>)>,
+    ),
+    Error,
+> {
+    let max = match opts.lines {
+        Lines::Auto => Some(opts.max_categories),
+        Lines::Off => None,
+    };
+    let plain = |gather| problem::build_gathered(input, gather, max).map(|(p, c, _)| (p, c, None));
+    let Some(agg) = &opts.aggregate else {
+        return plain(Gather::Group(opts.group));
+    };
+    // Chapter 2b, on the places without grouping nor categories.
+    let (base, _, base_of) = problem::build_gathered(input, Gather::Group(false), None)?;
+    let index: BTreeMap<&str, usize> = input
+        .nodes
+        .iter()
+        .enumerate()
+        .map(|(i, n)| (n.id.as_str(), i))
+        .collect();
+    let mut keep = Vec::with_capacity(agg.keep.len());
+    for id in &agg.keep {
+        let i = index
+            .get(id.as_str())
+            .ok_or_else(|| Error(format!("option `aggregate`: unknown node `{id}` in `keep`")))?;
+        keep.push(base_of[*i]);
+    }
+    if base.places.len() <= agg.to {
+        return plain(Gather::Group(false));
+    }
+    let part = aggregate::partition(&base, agg.to, &keep, agg.method);
+    let counted = part.groups - part.isolated;
+    let mut notes = Vec::new();
+    if counted > agg.to {
+        notes.push(format!(
+            "aggregate: {counted} places remain besides the isolated ones, more than {}: no other merge is possible along the near neighbours",
+            agg.to
+        ));
+    }
+    if part.isolated > 0 {
+        notes.push(format!(
+            "aggregate: {} place(s) without a near neighbour (every edge of the triangulation to them longer than {} times the median, or with a place in between) stay alone and do not count in `to`",
+            part.isolated,
+            aggregate::SHORT
+        ));
+    }
+    let merge: BTreeMap<String, String> = part
+        .rep
+        .iter()
+        .enumerate()
+        .filter(|&(p, &r)| p as u32 != r)
+        .map(|(p, &r)| {
+            (
+                base.places[p].id.clone(),
+                base.places[r as usize].id.clone(),
+            )
+        })
+        .collect();
+    if merge.is_empty() {
+        // Nothing merged: the run without the option, and why when `to`
+        // was not reached.
+        let (mut problem, categories, _) =
+            problem::build_gathered(input, Gather::Group(false), max)?;
+        if counted > agg.to {
+            problem.warnings.extend(notes);
+        }
+        return Ok((problem, categories, None));
+    }
+    let (mut problem, categories, place_of) =
+        problem::build_gathered(input, Gather::Merge(&merge), max)?;
+    problem.warnings.extend(notes);
+    let mut nodes: Vec<(&str, u32)> = input
+        .nodes
+        .iter()
+        .zip(&place_of)
+        .map(|(n, &p)| (n.id.as_str(), p))
+        .collect();
+    nodes.sort_unstable();
+    let mut members: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for (id, p) in nodes {
+        members
+            .entry(problem.places[p as usize].id.clone())
+            .or_default()
+            .push(id.to_string());
+    }
+    members.retain(|_, ids| ids.len() > 1);
+    let alone = part
+        .alone
+        .iter()
+        .map(|&p| base.places[p as usize].id.clone())
+        .collect();
+    Ok((problem, categories, Some((Aggregation { members }, alone))))
+}
+
 /// Algorithm R.
 pub fn run(input: &Input, opts: &Options) -> Result<Run, Error> {
     opts.validate()?;
     let input = &*opts.grouped_input(input)?;
-    let (problem, categories) = match opts.lines {
-        Lines::Auto => problem::build_categorized(input, opts.group, opts.max_categories)?,
-        Lines::Off => (problem::build(input, opts.group)?, None),
-    };
+    let (problem, categories, aggregation) = build_problem(input, opts)?;
     let chosen = opts.design_filter()?;
     let design = chosen.mask(&problem);
     let represent = match opts.represent {
@@ -354,6 +488,14 @@ pub fn run(input: &Input, opts: &Options) -> Result<Run, Error> {
         params["lines"] = serde_json::json!(opts.lines);
         params["max_categories"] = serde_json::json!(opts.max_categories);
     }
+    if let (Some(a), Some(_)) = (&opts.aggregate, &aggregation) {
+        let keep: std::collections::BTreeSet<&String> = a.keep.iter().collect();
+        params["aggregate"] = serde_json::json!(Aggregate {
+            to: a.to,
+            keep: keep.into_iter().cloned().collect(),
+            method: a.method,
+        });
+    }
     let mut spec = spec::build(
         &problem,
         &skeleton,
@@ -362,6 +504,16 @@ pub fn run(input: &Input, opts: &Options) -> Result<Run, Error> {
         input.nodes.len(),
         params,
     );
+    if let Some((_, alone)) = &aggregation {
+        let alone: BTreeSet<&str> = alone.iter().map(String::as_str).collect();
+        let core: Vec<bool> = spec
+            .nodes
+            .iter()
+            .map(|n| !alone.contains(n.id.as_str()))
+            .collect();
+        spec::fit_classes(&mut spec, &core);
+    }
+    spec.meta.aggregation = aggregation.map(|(a, _)| a);
     if opts.skeleton == SkeletonSource::Input {
         spec::mark_junctions(&mut spec, &problem);
     }
@@ -384,6 +536,7 @@ pub fn run(input: &Input, opts: &Options) -> Result<Run, Error> {
         spec::add_lines(&mut spec, c, &skeleton, by, &represent, &routing);
         category_turns = flowmodel::category_turns(&problem, c, &routing);
         lanes::connect(&mut spec, &category_turns);
+        lanes::stops(&mut spec, &flowmodel::category_ends(&problem, c, &routing));
         lanes::apply(&mut spec);
     }
     let schematic_options = opts.schematic_options.clone().unwrap_or_default();
@@ -449,6 +602,68 @@ impl Run {
         Some(tikz::render(drawn, &Style::fitted(drawn, &base), opts))
     }
 
+    /// The corridor figure as GeoJSON (chapter 13), with the same fitted
+    /// style as [`Run::svg`].
+    pub fn geojson(&self) -> String {
+        let uses = geojson::place_uses(self);
+        geojson::render_with_uses(
+            &self.spec,
+            &Style::fitted(&self.spec, &self.style),
+            Some(&uses),
+        )
+    }
+
+    /// The schematic figure as GeoJSON, when there is a valid layout; the
+    /// same style as [`Run::schematic_svg`].
+    pub fn schematic_geojson(&self) -> Option<String> {
+        let drawn = self.schematic.as_ref()?.as_ref().ok()?;
+        let base = Style {
+            frame_on_boundary: self.style.frame_on_boundary && !drawn.boundary.is_empty(),
+            ..self.style.clone()
+        };
+        let uses = geojson::place_uses(self);
+        Some(geojson::render_with_uses(
+            drawn,
+            &Style::fitted(drawn, &base),
+            Some(&uses),
+        ))
+    }
+
+    /// The names (label, or id) of the input nodes that each place stands
+    /// for, in the order of the places, for the tooltips of the page
+    /// (`PageOptions::members`): with `aggregate`, from the provenance of
+    /// the spec (`meta.aggregation`); otherwise from the groups of the
+    /// input, as `html::group_members`. `input` and `opts` are those of
+    /// the run.
+    pub fn page_members(&self, input: &Input, opts: &Options) -> Result<Vec<Vec<String>>, Error> {
+        let Some(agg) = &self.spec.meta.aggregation else {
+            let grouped = opts.grouped_input(input)?;
+            return Ok(html::group_members(&grouped, &self.problem, opts.group));
+        };
+        let name: BTreeMap<&str, &str> = input
+            .nodes
+            .iter()
+            .map(|n| (n.id.as_str(), n.label.as_deref().unwrap_or(n.id.as_str())))
+            .collect();
+        Ok(self
+            .problem
+            .places
+            .iter()
+            .map(|p| match agg.members.get(&p.id) {
+                Some(ids) => ids
+                    .iter()
+                    .map(|id| name.get(id.as_str()).copied().unwrap_or(id).to_string())
+                    .collect(),
+                None => vec![
+                    name.get(p.id.as_str())
+                        .copied()
+                        .unwrap_or(&p.id)
+                        .to_string(),
+                ],
+            })
+            .collect())
+    }
+
     /// The pairs of `show` as straight lines, on the canvas of the corridor
     /// figure (the comparison figures).
     pub fn pairs_svg(&self, show: &[bool]) -> String {
@@ -481,6 +696,13 @@ pub struct Outputs<'a> {
     /// The interactive page, only with `options.html` (absent otherwise).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub html: Option<String>,
+    /// The figures as GeoJSON (chapter 13), only with `options.geojson`:
+    /// absent otherwise, so the output without the option is the one of
+    /// before.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geojson: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub schematic_geojson: Option<String>,
 }
 
 /// The pipeline from JSON to JSON. `options` may be empty (`""` or `"{}"`).
@@ -503,9 +725,15 @@ pub fn run_json(input: &str, options: &str) -> Result<String, Error> {
     } else {
         (None, None)
     };
+    let (geojson, schematic_geojson) = if opts.geojson {
+        (Some(run.geojson()), run.schematic_geojson())
+    } else {
+        (None, None)
+    };
     let page = opts.html.then(|| {
-        let grouped = opts.grouped_input(&input).expect("validated by the run");
-        let members = html::group_members(&grouped, &run.problem, opts.group);
+        let members = run
+            .page_members(&input, &opts)
+            .expect("validated by the run");
         html::page(
             &run,
             &PageOptions {
@@ -523,6 +751,8 @@ pub fn run_json(input: &str, options: &str) -> Result<String, Error> {
         tikz,
         schematic_tikz,
         html: page,
+        geojson,
+        schematic_geojson,
     };
     serde_json::to_string(&out).map_err(|e| Error(e.to_string()))
 }

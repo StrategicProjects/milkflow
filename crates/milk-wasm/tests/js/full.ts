@@ -30,6 +30,7 @@ export const FULL_STYLE = {
   corner_radius: 18,
   fade: 0.4,
   place_shape: "square",
+  exits: "dashed",
   rail_width: 2,
   rail_gap: 1,
   max_rails: 4,
@@ -55,6 +56,8 @@ export const FULL_SCHEMATIC = {
 
 export const FULL_OPTIONS = {
   group: true,
+  // Not with `group` (refused); the key is still checked by the core.
+  aggregate: null,
   k: 2,
   filter: { kind: "top_k", k: 2 },
   mu: 3,
@@ -65,6 +68,7 @@ export const FULL_OPTIONS = {
   schematic_options: FULL_SCHEMATIC,
   html: true,
   tikz: true,
+  geojson: true,
   lines: "auto",
   max_categories: 2,
   style: FULL_STYLE,
