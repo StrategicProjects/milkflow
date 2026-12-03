@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Manual",
+  header = "To cite milkflow in publications, please use:",
+  title = paste0("milkflow: ", meta$Title),
+  author = person("André", "Leite"),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  doi = "10.5281/zenodo.24779953",
+  url = "https://strategicprojects.github.io/milkflow/r/"
+)

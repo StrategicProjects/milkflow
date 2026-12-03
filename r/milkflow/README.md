@@ -148,6 +148,13 @@ Rscript tools/reference/inputs.R     # inputs of the cases built from it
 cargo run --manifest-path tools/reference/Cargo.toml -- tests/testthat/ref
 ```
 
+## Citing
+
+`citation("milkflow")` gives the reference. Each release of milkflow is
+archived at Zenodo, and the DOI
+[10.5281/zenodo.24779953](https://doi.org/10.5281/zenodo.24779953) always
+points to the latest version.
+
 ## Licence
 
 MIT OR Apache-2.0. The bundled Rust crates keep their own licences, listed
