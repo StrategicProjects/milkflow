@@ -16,10 +16,10 @@ export default function home(c) {
       label: "Rust",
       html: c.code("cargo add milkflow serde_json") +
         `<p class="small">${t(
-          "A biblioteca. O programa de linha de comando <code>milkflow</code> compila-se da fonte: <code>cargo install --path crates/milk-cli</code>.",
-          "The library. The command-line program <code>milkflow</code> builds from source: <code>cargo install --path crates/milk-cli</code>.",
-          "La biblioteca. El programa de línea de comandos <code>milkflow</code> se compila desde el código fuente: <code>cargo install --path crates/milk-cli</code>.",
-          "La bibliothèque. Le programme en ligne de commande <code>milkflow</code> se compile depuis les sources : <code>cargo install --path crates/milk-cli</code>.",
+          "A biblioteca. O programa de linha de comando <code>milkflow</code> é o crate <code>milkflow-cli</code>: veja a aba Linha de comando.",
+          "The library. The command-line program <code>milkflow</code> is the crate <code>milkflow-cli</code>: see the Command line tab.",
+          "La biblioteca. El programa de línea de comandos <code>milkflow</code> es el crate <code>milkflow-cli</code>: véase la pestaña Línea de comandos.",
+          "La bibliothèque. Le programme en ligne de commande <code>milkflow</code> est le crate <code>milkflow-cli</code> : voir l’onglet Ligne de commande.",
         )}</p>`,
     },
     {
@@ -53,6 +53,17 @@ export default function home(c) {
           "For now, from source: needs Rust (rustc and cargo) 1.85 or later. CRAN or r-universe are planned.",
           "Por ahora, desde el código fuente: requiere Rust (rustc y cargo) 1.85 o posterior. Están previstos CRAN o r-universe.",
           "Pour l’instant, depuis les sources : il faut Rust (rustc et cargo) 1.85 ou plus récent. CRAN ou r-universe sont prévus.",
+        )}</p>`,
+    },
+    {
+      key: "cli",
+      label: t("Linha de comando", "Command line", "Línea de comandos", "Ligne de commande"),
+      html: c.code("brew install strategicprojects/tap/milkflow") +
+        `<p class="small">${t(
+          "Homebrew, no macOS e no Linux. Ou, com Rust 1.85 ou mais novo: <code>cargo install milkflow-cli</code>. Os dois compilam da fonte e instalam o programa <code>milkflow</code>.",
+          "Homebrew, on macOS and Linux. Or, with Rust 1.85 or later: <code>cargo install milkflow-cli</code>. Both build from source and install the program <code>milkflow</code>.",
+          "Homebrew, en macOS y Linux. O, con Rust 1.85 o posterior: <code>cargo install milkflow-cli</code>. Los dos compilan desde el código fuente e instalan el programa <code>milkflow</code>.",
+          "Homebrew, sous macOS et Linux. Ou, avec Rust 1.85 ou plus récent : <code>cargo install milkflow-cli</code>. Les deux compilent depuis les sources et installent le programme <code>milkflow</code>.",
         )}</p>`,
     },
   ]);

@@ -51,13 +51,15 @@ Français).
 | Python | `milkflow` | `crates/milk-py` |
 | R | `milkflow` | `r/milkflow` |
 
-The packages are **not yet published** to crates.io, npm, PyPI or CRAN; for
-now, build from this repository.
+The Rust, JavaScript and Python packages are on crates.io, npm and PyPI
+(`cargo add milkflow`, `npm install milkflow`, `pip install milkflow`); the
+R package is not on CRAN yet and installs from this repository.
 
 ## Command line
 
 ```sh
-cargo install --git https://github.com/StrategicProjects/milkflow milkflow-cli
+brew install strategicprojects/tap/milkflow    # Homebrew, macOS and Linux
+cargo install milkflow-cli                     # or with Rust 1.85 or later
 
 milkflow exemplos/cidade.json --schematic --html --out out --name city
 # out/city-corredores.svg   the corridors, geographic
@@ -99,7 +101,7 @@ they ignore who exchanges flow with whom.
 font embedded, no system dependency), with the labels laid out again for the
 Go font's widths. `tools/pdf.sh` remains the LaTeX route (`--tikz standalone`).
 
-With Homebrew: `brew install strategicprojects/tap/milkflow` (the formula is in `packaging/homebrew/`).
+The Homebrew formula is in `packaging/homebrew/`.
 
 ## Library
 
