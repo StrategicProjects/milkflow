@@ -3,7 +3,8 @@ Title: Simplified Flow Maps in the Style of Transit Maps
 Version: 0.1.0
 Authors@R: c(
     person("André", "Leite", role = c("aut", "cre", "cph"),
-           email = "leite@castlab.org"),
+           email = "leite@castlab.org",
+           comment = c(ORCID = "0000-0002-4718-9766")),
     person("The authors of the dependency Rust crates", role = c("ctb", "cph"),
            comment = "Rust crates bundled in src/rust/vendor.tar.xz; see inst/AUTHORS and LICENSE.note"))
 Description: Draws origin-destination flows (commuting, migration, trade)
